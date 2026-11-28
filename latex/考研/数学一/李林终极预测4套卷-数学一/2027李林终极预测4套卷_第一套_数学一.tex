@@ -1,0 +1,158 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.65cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+% --- 分页美观：禁止孤行、寡行；标题块整体不可分割 ---
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{1.05}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+
+% ---- 填空 ----
+\newcommand{\bk}{\underline{\hspace{3.2em}}}
+
+% ---- 选项：自适应分列（四列等宽对齐 -> 两列 -> 单列悬挂） ----
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.06em}\hangindent=1.4em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.1em}\begingroup
+  \setlength{\tabcolsep}{0.5em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-6\tabcolsep}\divide\optColW by 4 \addtolength{\optColW}{-0.35em}%
+  \ifdim\optMax>\optColW
+    \setlength{\optColW}{\linewidth}%
+    \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.35em}%
+    \ifdim\optMax>\optColW
+      \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+    \else
+      \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+    \fi
+  \else
+    \begin{tabularx}{\linewidth}{@{}XXXX@{}}#1&#2&#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+% ---- 一~五级标题 ----
+\newcommand{\Hone}[1]{\par\addvspace{0.4em}\begin{center}{\LARGE\bfseries #1}\end{center}\addvspace{0.1em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.9em plus 0.6em}\fi\noindent{\large\bfseries #1}\par\vspace{0.05em}\nobreak\hrule height 0.7pt\nobreak\vspace{0.3em}\nobreak\justheadingtrue}
+\newcommand{\Hthree}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.7em plus 0.6em}\fi\noindent{\normalsize\bfseries #1}\par\addvspace{0.3em plus 0.2em}\nobreak\justheadingtrue}
+\newcommand{\Hfour}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.55em plus 0.5em}\fi\noindent{\bfseries #1\enskip #2}\par\addvspace{0.25em plus 0.2em}\nobreak\justheadingtrue}
+\newcommand{\Hfive}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.4em plus 0.5em}\fi\noindent\hspace{0.7em}{\small\bfseries #1\enskip #2}\par\nobreak\justheadingtrue}
+
+% ---- 题目：\Q{题号}{出处} / \Qn{题号} ----
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}{\small［#2］}\hspace{0.25em}}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}\hspace{0.25em}}
+
+\begin{document}
+
+\Hone{2027 考研数学终极预测 4 套卷 · 第一套（数学一）}
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}设 $\displaystyle\lim_{x \to 0} \frac{\mathrm{e}^{ax^n} - \cos x^2}{x^8}$ 存在，则（　）。
+\opts{A. $n=4,\ a=-\dfrac{1}{2}$}{B. $n=8,\ a=-\dfrac{1}{2}$}{C. $n=4,\ a=\dfrac{1}{2}$}{D. $n=8,\ a=\dfrac{1}{2}$}
+
+\Qn{2}设 $f(x)$ 在 $[a,b]$ 上有连续的导数，$x_0$ 是 $f(x)$ 在 $(a,b)$ 内唯一的驻点，且 $f'_+(a) > 0$，$f'_-(b) < 0$，则 $x = x_0$ 是（　）。
+\opts{A. $f(x)$ 的极小值点，但不是 $f(x)$ 在 $[a,b]$ 上的最小值点}{B. $f(x)$ 在 $[a,b]$ 上的最小值点}{C. $f(x)$ 在 $[a,b]$ 上的最大值点}{D. $f(x)$ 的极大值点，但不是 $f(x)$ 在 $[a,b]$ 上的最大值点}
+
+\Qn{3}设 $\displaystyle I_k = \int_{(k-1)\pi}^{k\pi} \mathrm{e}^{-x^2} \cos^2 x \, \mathrm{d}x \ (k=1,2,3)$，则下列选项中正确的是（　）。
+\opts{A. $I_1 < I_2 < I_3$}{B. $I_3 < I_2 < I_1$}{C. $I_2 < I_1 < I_3$}{D. $I_2 < I_3 < I_1$}
+
+\Qn{4}设幂级数 $\displaystyle\sum_{n=0}^{\infty} a_n x^n$ 的收敛域为 $(-4, 4]$，则幂级数 $\displaystyle\sum_{n=0}^{\infty} a_n x^{2n+1}$ 的收敛域为（　）。
+\opts{A. $(-4, 4]$}{B. $[-4, 4]$}{C. $[-2, 2]$}{D. $(-2, 2]$}
+
+\Qn{5}设 $A$ 为 $n (n \geqslant 3)$ 阶矩阵，将 $A$ 的第 $i$ 列乘以 $2$ 加到第 $j (j \neq i)$ 列得 $B$，且 $|A| = \dfrac{1}{2}$，则 $|A^{-1} + B^{-1}| =$（　）。
+\opts{A. $2^n$}{B. $2^{n+1}$}{C. $2^{n+2}$}{D. $2^{n-1}$}
+
+\Qn{6}设 $3$ 阶实对称矩阵 $A$ 的特征值为 $-1, 1, 0$，$A$ 的属于特征值 $-1$ 与 $1$ 的特征向量分别为 $\boldsymbol{\alpha}_1 = (2, 3, -1)^{\mathrm{T}}$ 与 $\boldsymbol{\alpha}_2 = (1, a, 2a)^{\mathrm{T}}$，$k$ 为任意常数，则方程组 $A\boldsymbol{X} = \boldsymbol{0}$ 的通解为（　）。
+\opts{A. $k(2, 1, 1)^{\mathrm{T}}$}{B. $k(2, -1, 1)^{\mathrm{T}}$}{C. $k(2, -1, -1)^{\mathrm{T}}$}{D. $k(2, 1, -1)^{\mathrm{T}}$}
+
+\Qn{7}设 $A$ 是 $n$ 阶实矩阵，且有 $n$ 个线性无关的特征向量，则下列命题中正确的个数是（　）。\\
+① $A$ 的行向量组与 $A^2$ 的行向量组等价。\quad ② $A$ 的列向量组与 $A^2$ 的列向量组等价。\\
+③ $A$ 的行向量组与 $A^3$ 的行向量组等价。\quad ④ $A$ 的列向量组与 $A^3$ 的列向量组等价。
+\opts{A. $0$}{B. $2$}{C. $3$}{D. $4$}
+
+\Qn{8}设二维随机变量 $(X, Y) \sim N\left(0, 0; 1, 1; \dfrac{\sqrt{3}}{2}\right)$，则在 $X=x$ 的条件下，$Y$ 的条件分布为（　）。
+\opts{A. $N\left(\dfrac{\sqrt{3}}{2}x,\ \dfrac{1}{2}\right)$}{B. $N(\sqrt{3}x,\ 1)$}{C. $N\left(\sqrt{3}x,\ \dfrac{1}{2}\right)$}{D. $N\left(\dfrac{\sqrt{3}}{2}x,\ \dfrac{1}{4}\right)$}
+
+\Qn{9}设随机变量 $X$ 的概率密度为 $f(x) = k\mathrm{e}^{-x^2+x}, \ x \in \mathbf{R}$，记 $Y = \sqrt{2}\left(X - \dfrac{1}{2}\right)$，则 $D(Y^2) =$（　）。
+\opts{A. $1$}{B. $2$}{C. $\dfrac{1}{2}$}{D. $\sqrt{2}$}
+
+\Qn{10}设 $X_1, X_2, X_3, X_4$ 为来自总体 $N(1, \sigma^2) \ (\sigma > 0)$ 的简单随机样本，$\overline{X}$ 为样本均值，$S^2$ 为样本方差，则下列选项中正确的是（　）。
+\opts{A. $\dfrac{X_1 - X_2}{|X_3 + X_4 - 2|} \sim t(2)$}{B. $\dfrac{4(\overline{X} - 1)^2}{\sigma^2} \sim \chi^2(2)$}{C. $\dfrac{1}{2\sigma^2}\left[(X_1 - X_2)^2 + (X_3 - X_4)^2\right] \sim \chi^2(2)$}{D. $\dfrac{4(\overline{X} - 1)^2}{S^2} \sim F(3, 1)$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}已知 $\displaystyle\int_{0}^{+\infty} \frac{\ln(ax)}{a(1+x^2)} \, \mathrm{d}x \ (a > 0) = \frac{\pi}{2\mathrm{e}}$，则 $a =$ \bk。
+
+\Qn{12}设 $\mathrm{d}f(x, y) = (2xy^3 + k\mathrm{e}^y \sin x) \, \mathrm{d}x + (3x^2 y^2 + \mathrm{e}^y \cos x) \, \mathrm{d}y$，$k$ 为常数，则 $f(x, y)$ 在点 $\left(\dfrac{\pi}{4}, 0\right)$ 处的方向导数的最大值为 \bk。
+
+\Qn{13}设 $\displaystyle f(x) = \int_{0}^{x^2} \frac{\ln(1+t)}{t} \, \mathrm{d}t = \sum_{n=1}^{\infty} a_{2n} x^{2n}$，则 $a_{2n} =$ \bk。
+
+\Qn{14}设有一质点在力场 $\boldsymbol{F}(x,y,z) = y\boldsymbol{i} + x\boldsymbol{j} + (x-y+z)\boldsymbol{k}$ 作用下从点 $A(1,0,0)$ 沿直线运动到点 $B(2,2,1)$，则力场 $\boldsymbol{F}$ 对质点所做的功为 \bk。
+
+\Qn{15}设 $(\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2, \cdots, \boldsymbol{\alpha}_n)$ 与 $(\boldsymbol{\beta}_1, \boldsymbol{\beta}_2, \cdots, \boldsymbol{\beta}_n)$ 为空间 $\mathbf{R}^n$ 的两组基，且满足
+\begin{align}
+(\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2, \cdots, \boldsymbol{\alpha}_n) &= (\boldsymbol{\beta}_1, \boldsymbol{\beta}_2, \cdots, \boldsymbol{\beta}_n)A \\
+\boldsymbol{\alpha} = x_1 \boldsymbol{\alpha}_1 + x_2 \boldsymbol{\alpha}_2 + \cdots + x_n \boldsymbol{\alpha}_n &= y_1 \boldsymbol{\beta}_1 + y_2 \boldsymbol{\beta}_2 + \cdots + y_n \boldsymbol{\beta}_n \\
+(x_1, x_2, \cdots, x_n) &= (y_1, y_2, \cdots, y_n)B
+\end{align}
+其中 $\boldsymbol{\alpha} \in \mathbf{R}^n$，则 $B =$ \bk。
+
+\Qn{16}设随机变量 $X$ 服从参数为 $p \ (0 < p < 1)$ 的几何分布，则 $E\left(\dfrac{DX}{X}\right) =$ \bk。
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）设 $a, b$ 均为非零的常数，且 $\displaystyle\lim_{x \to 0} \frac{\int_{0}^{x} \left[(1+t)^{\frac{a}{t}} - \mathrm{e}(2 - \mathrm{e}^{at})\right] \mathrm{d}t}{x^2} = b$。求 $a, b$ 的值。
+
+\Qn{18}（本题满分 12 分）设圆周 $(x-1)^2 + y^2 = 1$ 位于椭圆 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1 \ (a > b > 0)$ 内，若使椭圆的面积最小，求 $a, b$ 的值。
+
+\Qn{19}（本题满分 12 分）设 $f(x)$ 有连续的导数，曲面 $\Sigma$ 为 $z^2 + 1 = x^2 + y^2$ 介于 $z = 0$ 与 $z = 1$ 之间部分的外侧。计算
+\[
+I = \iint_{\Sigma} [xf(xy) - x] \, \mathrm{d}y\mathrm{d}z + [y^2 - yf(xy)] \, \mathrm{d}z\mathrm{d}x + (z^2 + z) \, \mathrm{d}x\mathrm{d}y.
+\]
+
+\Qn{20}（本题满分 12 分）设 $f(x)$ 在 $[0, a] \ (a > 0)$ 上有二阶连续的导数，且 $f''(x)$ 严格单调增加。\\
+(1) 若 $f(0) = f'(0) = 0$，比较 $\displaystyle 4 \int_{0}^{a} x f(x) \, \mathrm{d}x$ 与 $\displaystyle 3a \int_{0}^{a} f(x) \, \mathrm{d}x$ 的大小，并说明理由；\\
+(2) 证明：对 $\forall h \in (0, a)$，有 $f(h) - f(0) < \dfrac{h}{2}[f'(h) + f'(0)]$。
+
+\Qn{21}（本题满分 12 分）设 $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$。\\
+(1) 求正交矩阵 $P_1$ 及 $C = \mathrm{diag}(\mu_1, \mu_2, \mu_3), \ \mu_i > 0 \ (i=1,2,3)$，使得 $P_1^{\mathrm{T}}(AA^{\mathrm{T}})P_1 = C^2$；\\
+(2) 对于 (1) 中的 $P_1$，求正交矩阵 $P_2$ 及对角矩阵 $\Lambda$，使得 $P_1^{-1} A P_2 = \Lambda$。
+
+\Qn{22}（本题满分 12 分）设随机变量 $Y_1$ 与 $Y_2$ 相互独立，$Y_1 \sim E\left(\dfrac{2}{\theta}\right), \ Y_2 \sim E\left(\dfrac{1}{\theta}\right), \ \theta > 0$。记 $X = \min(Y_1, Y_2)$，$X_1, X_2, \cdots, X_n$ 为总体 $X$ 的简单随机样本。\\
+(1) 求 $X$ 的分布函数 $F_X(x)$；\\
+(2) $\displaystyle T = \frac{1}{2(n-1)} \sum_{i=1}^{n-1} (X_{i+1} - X_i)^2$ 是否为 $DX$ 的无偏估计量？请说明理由。\\
+(3) 求 $\mathrm{Cov}(\overline{X}, X_i - \overline{X})$。
+
+\end{document}

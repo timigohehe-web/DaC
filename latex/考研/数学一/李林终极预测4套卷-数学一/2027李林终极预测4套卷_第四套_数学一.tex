@@ -1,0 +1,161 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.65cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+% --- 分页美观：禁止孤行、寡行；标题块整体不可分割 ---
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{1.05}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+
+% ---- 填空 ----
+\newcommand{\bk}{\underline{\hspace{3.2em}}}
+
+% ---- 选项：自适应分列（四列等宽对齐 -> 两列 -> 单列悬挂） ----
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.06em}\hangindent=1.4em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.1em}\begingroup
+  \setlength{\tabcolsep}{0.5em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-6\tabcolsep}\divide\optColW by 4 \addtolength{\optColW}{-0.35em}%
+  \ifdim\optMax>\optColW
+    \setlength{\optColW}{\linewidth}%
+    \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.35em}%
+    \ifdim\optMax>\optColW
+      \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+    \else
+      \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+    \fi
+  \else
+    \begin{tabularx}{\linewidth}{@{}XXXX@{}}#1&#2&#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+% ---- 一~五级标题 ----
+\newcommand{\Hone}[1]{\par\addvspace{0.4em}\begin{center}{\LARGE\bfseries #1}\end{center}\addvspace{0.1em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.9em plus 0.6em}\fi\noindent{\large\bfseries #1}\par\vspace{0.05em}\nobreak\hrule height 0.7pt\nobreak\vspace{0.3em}\nobreak\justheadingtrue}
+\newcommand{\Hthree}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.7em plus 0.6em}\fi\noindent{\normalsize\bfseries #1}\par\addvspace{0.3em plus 0.2em}\nobreak\justheadingtrue}
+\newcommand{\Hfour}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.55em plus 0.5em}\fi\noindent{\bfseries #1\enskip #2}\par\addvspace{0.25em plus 0.2em}\nobreak\justheadingtrue}
+\newcommand{\Hfive}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.4em plus 0.5em}\fi\noindent\hspace{0.7em}{\small\bfseries #1\enskip #2}\par\nobreak\justheadingtrue}
+
+% ---- 题目：\Q{题号}{出处} / \Qn{题号} ----
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}{\small［#2］}\hspace{0.25em}}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}\hspace{0.25em}}
+
+\begin{document}
+
+\Hone{2027 考研数学终极预测 4 套卷 · 第四套（数学一）}
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}已知 $\displaystyle\lim_{x \to +\infty} \left(\ln\frac{x+\sqrt{x^2+1}}{x+\sqrt{x^2-1}}\right) \cdot \left[\ln\left(\frac{x+a}{x-a}\right)\right]^{-2} = \frac{1}{8} \ (a > 0)$，则 $a =$（　）。
+\opts{A. $1$}{B. $\dfrac{1}{2}$}{C. $2$}{D. $\mathrm{e}$}
+
+\Qn{2}设 $f(x)$ 在 $[0, +\infty)$ 上可导，且 $f'(x) < 0$，则当 $0 < a < x < b$ 时，有（　）。
+\opts{A. $b\displaystyle\int_{0}^{x} f(t) \, \mathrm{d}t > x\int_{0}^{b} f(t) \, \mathrm{d}t$}{B. $a\displaystyle\int_{0}^{x} f(t) \, \mathrm{d}t > x\int_{0}^{a} f(t) \, \mathrm{d}t$}{C. $x\displaystyle\int_{0}^{x} f(t) \, \mathrm{d}t > b\int_{0}^{b} f(t) \, \mathrm{d}t$}{D. $x\displaystyle\int_{0}^{x} f(t) \, \mathrm{d}t > a\int_{0}^{a} f(t) \, \mathrm{d}t$}
+
+\Qn{3}下列命题中正确的个数为（　）。\\
+① 若 $f(x)$ 在 $(-\infty, +\infty)$ 内连续，且 $\displaystyle\lim_{h \to +\infty} \int_{-h}^{h} f(x) \, \mathrm{d}x$ 存在，则 $\displaystyle\int_{-\infty}^{+\infty} f(x) \, \mathrm{d}x$ 必收敛。\\
+② 若无穷区间上积分 $\displaystyle\int_{-\infty}^{+\infty} f(x) \, \mathrm{d}x$ 与 $\displaystyle\int_{-\infty}^{+\infty} g(x) \, \mathrm{d}x$ 均发散，则 $\displaystyle\int_{-\infty}^{+\infty} [f(x)+g(x)] \, \mathrm{d}x$ 必发散。\\
+③ 若无穷区间上积分 $\displaystyle\int_{-\infty}^{0} f(x) \, \mathrm{d}x$ 与 $\displaystyle\int_{0}^{+\infty} f(x) \, \mathrm{d}x$ 均发散，则 $\displaystyle\lim_{h \to +\infty} \int_{-h}^{h} f(x) \, \mathrm{d}x$ 必不存在。\\
+④ 若无穷区间上积分 $\displaystyle\int_{0}^{+\infty} f(x) \, \mathrm{d}x$ 收敛，且 $\displaystyle\lim_{x \to +\infty} f(x) = a$，则必有 $a = 0$。
+\opts{A. $0$}{B. $1$}{C. $2$}{D. $3$}
+
+\Qn{4}设级数 $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}$ 发散，且 $\displaystyle\sum_{n=1}^{\infty} (-1)^{n-1} \left(\frac{1}{n^p} - \arctan\frac{1}{n^p}\right)$ 条件收敛，其中 $p > 0$，则 $p$ 的取值范围为（　）。
+\opts{A. $0 < p < 1$}{B. $0 < p \leqslant \dfrac{1}{3}$}{C. $\dfrac{1}{3} \leqslant p < 1$}{D. $\dfrac{1}{3} < p \leqslant 1$}
+
+\Qn{5}设 $n(n > 3)$ 维列向量组 $\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2, \boldsymbol{\alpha}_3$ 线性无关，$n$ 维列向量 $\boldsymbol{\beta}$ 可由 $\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2, \boldsymbol{\alpha}_3$ 中的任何两个向量线性表示，记 $A = (\boldsymbol{\beta} + \boldsymbol{\alpha}_1,\ \boldsymbol{\beta} + \boldsymbol{\alpha}_2,\ \boldsymbol{\beta} + \boldsymbol{\alpha}_3)$，则下列命题中正确的个数为（　）。\\
+① $\boldsymbol{\beta}$ 是齐次线性方程组 $A\boldsymbol{X} = \boldsymbol{0}$ 的解。\quad ② 非齐次线性方程组 $A^{\mathrm{T}}\boldsymbol{X} = \boldsymbol{b}$ 有唯一解。\\
+③ 非齐次线性方程组 $A\boldsymbol{X} = \boldsymbol{b}$ 有唯一解。\quad ④ 非齐次线性方程组 $A^{\mathrm{T}}\boldsymbol{X} = \boldsymbol{b}$ 有无穷多解。
+\opts{A. $0$}{B. $1$}{C. $2$}{D. $3$}
+
+\Qn{6}设 $A = \begin{pmatrix} 1 & a & -1 \\ 1 & 5 & 1 \\ 4 & 12 & 6 \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & b \end{pmatrix}$ 相似，则（　）。
+\opts{A. $a + b = 5$}{B. $a + b = -5$}{C. $a + b = 1$}{D. $a + b = -1$}
+
+\Qn{7}设 $y = f(x)$ 连续，$A(a, f(a)),\ B(b, f(b)),\ C(c, f(c))$ 为曲线 $y = f(x)$ 上三个不同的点，$A = \begin{pmatrix} 1 & a & f(a) \\ 1 & b & f(b) \\ 1 & c & f(c) \end{pmatrix}$，$A^*$ 是 $A$ 的伴随矩阵，则（　）。
+\opts{A. $r(A^*) = 3$}{B. $r(A^*) = 2$}{C. $r(A^*) = 3$ 或 $1$}{D. $r(A^*) = 3$ 或 $2$}
+
+\Qn{8}设 $A, B$ 为随机事件，则下列选项中错误的是（　）。
+\opts{A. 若 $P(A) > 0$，则 $P(B|A) \geqslant 1 - \dfrac{P(\overline{B})}{P(A)}$}{B. 若 $0 < P(A) < 1,\ 0 < P(B) < 1,\ P(A|B) > P(A|\overline{B})$，则 $P(B|A) > P(B|\overline{A})$}{C. 若 $0 < P(A) < 1,\ P(B) > 0,\ P(A|B) = 1$，则 $P(\overline{B}|\overline{A}) = 1$}{D. 若 $P(B) > 0$，则 $P(A|B) \leqslant \dfrac{P(A) + P(B) - 1}{P(B)}$}
+
+\Qn{9}设 $X_1, X_2, \cdots, X_n$ 为来自总体 $X \sim N(0,1)$ 的简单随机样本，$\Phi(x)$ 为 $N(0,1)$ 的分布函数，则下列选项中正确的是（　）。
+\opts{A. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - n}{\sqrt{n}} \leqslant x\right\} = \Phi(x)$}{B. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sqrt{2}\left(\sum\limits_{i=1}^{n} X_i^2 - n\right)}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{C. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{D. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{2n}} \leqslant x\right\} = \Phi(x)$}
+
+\Qn{10}设 $X_1, X_2, \cdots, X_n$ 为来自总体 $X$ 的简单随机样本，$X$ 的概率分布为 $P\{X = k\} = \dfrac{-\theta^k}{k\ln(1-\theta)} \ (k=1,2,\cdots) \ (0 < \theta < 1)$，$\theta$ 为未知参数，$A_1 = \dfrac{1}{n}\sum\limits_{i=1}^{n} X_i,\ A_2 = \dfrac{1}{n}\sum\limits_{i=1}^{n} X_i^2$ 分别为样本的 $1, 2$ 阶原点矩，则可作为 $\theta$ 的矩估计量的是（　）。
+\opts{A. $\hat{\theta} = 1 - \dfrac{A_1}{A_2}$}{B. $\hat{\theta} = 1 - \dfrac{A_2}{A_1}$}{C. $\hat{\theta} = 1 + \dfrac{A_1}{A_2}$}{D. $\hat{\theta} = 1 + \dfrac{A_2}{A_1}$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 $f(x)$ 在 $x = 1$ 处可导，且 $\displaystyle\lim_{x \to 1} \frac{f(x) + x^x - 1}{\sqrt{x} - 1} = -2$，则 $f'(1) =$ \bk。
+
+\Qn{12}$f(x,y) = x^3 - 4x^2 + 2xy - y^2$ 的极大值为 \bk。
+
+\Qn{13}级数 $\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n n^2}{(n+1)!}$ 的和为 \bk。
+
+\Qn{14}设曲面 $\Sigma$ 为 $x^2 + y^2 + z^2 = 1 \ (z \geqslant 0)$，$\Sigma$ 上任一点处的外法线方向余弦为 $\cos\alpha, \cos\beta, \cos\gamma$，则 $\displaystyle I = \iint_{\Sigma} z(x\cos\alpha + y\cos\beta + z\cos\gamma) \, \mathrm{d}S =$ \bk。
+
+\Qn{15}设实正交矩阵 $A = (a_{ij})_{3\times 3}, \ a_{11} = 1, \ \boldsymbol{b} = (1, 0, 0)^{\mathrm{T}}$，则方程组 $A\boldsymbol{X} = \boldsymbol{b}$ 的解为 \bk。
+
+\Qn{16}设随机变量 $Y$ 服从参数为 $\lambda = 1$ 的指数分布，随机变量 $X_k = \begin{cases} 0, & Y \leqslant k, \\ 1, & Y > k, \end{cases} \ k = 1, 2$，则 $\mathrm{Cov}(X_2, X_2 - X_1) =$ \bk。
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）设 $f(u,v)$ 有一阶连续的偏导数，且 $f(tu, tv) = t^2 f(u,v), \ t \in \mathbf{R}, \ f(1,2) = 0, \ f'_u(1,2) = 2$。\\
+(1) 求 $\mathrm{d}f|_{(1,2)}$；\\
+(2) 求 $\displaystyle\lim_{x \to 0} \left[1 + f(x - \sin x + 1, \sqrt{x^3 + 1} + 1)\right]^{\frac{1}{x^3}}$。
+
+\Qn{18}（本题满分 12 分）设 $f(t)$ 在 $t \in (0, +\infty)$ 内有二阶连续导数，$f(1) = f'(1) = 0$，$z = f(xy)$ 满足
+\[
+\frac{\partial^2 z}{\partial x \partial y} - \frac{1}{y}\frac{\partial z}{\partial x} - \frac{1}{x}\frac{\partial z}{\partial y} = xy \quad (xy > 0)
+\]
+求 $f(t)$ 及 $f(t)$ 的极值。
+
+\Qn{19}（本题满分 12 分）设 $L$ 是从点 $A\left(1 - \dfrac{\sqrt{2}}{2}, 1 - \dfrac{\sqrt{2}}{2}\right)$ 沿 $(x-1)^2 + (y-1)^2 = 1$ 按逆时针方向到点 $B\left(1 + \dfrac{\sqrt{2}}{2}, 1 + \dfrac{\sqrt{2}}{2}\right)$ 的半圆周，计算
+\[
+I = \int_{L} \frac{(y^2 - x^2 y)\mathrm{d}x + (xy^2 - x^2)\mathrm{d}y}{(x-1)^2 + (y-1)^2}.
+\]
+
+\Qn{20}（本题满分 12 分）设 $f(x)$ 在 $x \in [0, 1]$ 上有二阶连续导数，$f(0) = f(1), \ 0 < f(x) < 1, \ |f''(x)| < 2$。\\
+(1) 证明：当 $x \in [0, 1]$ 时，有 $|f'(x)| < 1$；\\
+(2) 设 $x_0 \in (0, 1)$，数列 $\{x_n\}$ 满足 $2x_{n+1} = x_n + f(x_n) \ (n = 0, 1, 2, \cdots)$。证明 $\displaystyle\lim_{n \to \infty} x_n$ 存在。
+
+\Qn{21}（本题满分 12 分）设矩阵 $A = \begin{pmatrix} -a & 1-a & 1 \\ 0 & a & 0 \\ 1 & 1-a & -a \end{pmatrix}$ 的秩为 $2$，且存在正交矩阵 $Q$，使得 $Q^{\mathrm{T}}AQ = \mathrm{diag}(\lambda_1, \lambda_2, \lambda_3)$，其中 $\lambda_1 \geqslant \lambda_2 \geqslant \lambda_3$。\\
+(1) 求 $a$ 及 $Q$；\\
+(2) 求 $(A - \boldsymbol{\alpha}_1 \boldsymbol{\alpha}_1^{\mathrm{T}})^8$，其中 $\boldsymbol{\alpha}_1$ 为 $Q$ 的第一列。
+
+\Qn{22}（本题满分 12 分）设随机变量 $X$ 在区间 $(1, 2)$ 内服从均匀分布，在 $X = x$ 的条件下，$Y$ 服从参数为 $x$ 的指数分布，$U = XY$，$V$ 服从参数为 $2$ 的指数分布，且 $U$ 与 $V$ 相互独立。\\
+(1) 求 $U$ 的概率密度 $f_U(u)$；\\
+(2) 求 $P\left\{1 \leqslant \dfrac{U}{V} \leqslant 2\right\}$。
+
+\end{document}
