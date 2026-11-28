@@ -1,22 +1,24 @@
 % !TEX program = xelatex
-\documentclass[11pt,a4paper]{ctexart}
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=1.65cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[C]{\small\thepage}
-\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-% --- 分页美观：禁止孤行、寡行；标题块整体不可分割 ---
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=5000
@@ -24,58 +26,49 @@
 \newif\ifjustheading
 \justheadingfalse
 
-\linespread{1.05}
-\setlength{\abovedisplayskip}{3pt}
-\setlength{\belowdisplayskip}{3pt}
-\setlength{\abovedisplayshortskip}{2pt}
-\setlength{\belowdisplayshortskip}{2pt}
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
 \allowdisplaybreaks
 
 % ---- 填空 ----
-\newcommand{\bk}{\underline{\hspace{3.2em}}}
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
 
-% ---- 选项：自适应分列（四列等宽对齐 -> 两列 -> 单列悬挂） ----
+% ---- 选项：自适应分列（双栏下：两列 -> 单列悬挂） ----
 \newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
 \newlength{\optMax}\newlength{\optColW}
-\newcommand{\optline}[1]{\par\addvspace{0.06em}\hangindent=1.4em\hangafter=1\noindent #1\par}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
 \newcommand{\opts}[4]{%
-  \par\addvspace{0.1em}\begingroup
-  \setlength{\tabcolsep}{0.5em}%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
   \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
   \setlength{\optMax}{\optA}%
   \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
   \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
   \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
   \setlength{\optColW}{\linewidth}%
-  \addtolength{\optColW}{-6\tabcolsep}\divide\optColW by 4 \addtolength{\optColW}{-0.35em}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
   \ifdim\optMax>\optColW
-    \setlength{\optColW}{\linewidth}%
-    \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.35em}%
-    \ifdim\optMax>\optColW
-      \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
-    \else
-      \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
-    \fi
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
   \else
-    \begin{tabularx}{\linewidth}{@{}XXXX@{}}#1&#2&#3&#4\end{tabularx}\par
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
   \fi
   \endgroup
 }
 
-% ---- 一~五级标题 ----
-\newcommand{\Hone}[1]{\par\addvspace{0.4em}\begin{center}{\LARGE\bfseries #1}\end{center}\addvspace{0.1em}}
-\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.9em plus 0.6em}\fi\noindent{\large\bfseries #1}\par\vspace{0.05em}\nobreak\hrule height 0.7pt\nobreak\vspace{0.3em}\nobreak\justheadingtrue}
-\newcommand{\Hthree}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.7em plus 0.6em}\fi\noindent{\normalsize\bfseries #1}\par\addvspace{0.3em plus 0.2em}\nobreak\justheadingtrue}
-\newcommand{\Hfour}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.55em plus 0.5em}\fi\noindent{\bfseries #1\enskip #2}\par\addvspace{0.25em plus 0.2em}\nobreak\justheadingtrue}
-\newcommand{\Hfive}[2]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.4em plus 0.5em}\fi\noindent\hspace{0.7em}{\small\bfseries #1\enskip #2}\par\nobreak\justheadingtrue}
+% ---- 标题 ----
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
 
-% ---- 题目：\Q{题号}{出处} / \Qn{题号} ----
-\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}{\small［#2］}\hspace{0.25em}}
-\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.42em plus 0.6em}\fi\noindent\textbf{【#1】}\hspace{0.25em}}
+% ---- 题目 ----
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}{\scriptsize［#2］}\hspace{0.15em}}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
 
 \begin{document}
 
-\Hone{2027 考研数学终极预测 4 套卷 · 第三套（数学一）}
+\twocolumn[\Hone{2027 考研数学终极预测 4 套卷 · 第三套（数学一）}]
 
 \Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
 
