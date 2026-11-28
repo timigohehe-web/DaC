@@ -1,0 +1,144 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2027 考研数学六套卷 · 第五套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}设函数 $f(x) = x - \ln x - ax^2 (a \neq 0)$ 有唯一零点，则 $a$ 的取值范围为（）.
+\opts{A. (0,2)}{B. (0,+∞)}{C. (2,+∞)}{D. (2,e)}
+
+\Qn{2}设 $z = z(x, y)$ 由方程 $\frac{x}{z} = f\left(\frac{y}{z}\right)$ 确定，其中 $f$ 为可微函数，则 $x\frac{\partial z}{\partial x} + y\frac{\partial z}{\partial y} = (\quad)$ .
+\opts{A. 0}{B. $x$}{C. $y$}{D. $z$}
+
+\Qn{3}设 L 为 $2x^{2} + 3y^{2} = 1$ ，取逆时针方向，则 $I = \oint_{L} \frac{x \, dy - y \, dx}{3x^{2} + 4y^{2}} = (\quad)$ .
+\opts{A. $\frac{\pi}{\sqrt{2}}$}{B. $\frac{\pi}{2}$}{C. 1}{D. $\frac{\pi}{\sqrt{3}}$}
+
+\Qn{4}设可导函数 $y = f(x)$ 在 $[a, b]$ 上严格单调递增， $g(y)$ 是 $f(x)$ 的反函数，则 $\int_{a}^{b} f(x) \, dx + \int_{f(a)}^{f(b)} g(y) \, dy = (\quad)$ .
+\opts{A. $f(b)-f(a)$}{B. $bf(b)-af(a)$}{C. $af(b)-bf(a)$}{D. $af(a)-bf(b)$}
+
+\Qn{5}设 4 维实列向量 $\beta_{1}, \beta_{2}, \beta_{3}$ 线性无关, 非零实列向量 $\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4}$ 与 $\beta_{1}, \beta_{2}, \beta_{3}$ 均正交, 记 $A = (\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4})$ , $A^{*}$ 是 $A$ 的伴随矩阵, 则下列选项正确的是 ( ) .
+\opts{A. 方程组 $A^{*}X = 0$ 的解均是方程组 $AX = 0$ 的解}{B. 方程组 $A^{*}X = 0$ 与方程组 $AX = 0$ 同解}{C. 方程组 $AX = 0$ 的解均是方程组 $A^{*}X = 0$ 的解}{D. 方程组 $AX = 0$ 的解不是方程组 $A^{*}X = 0$ 的解}
+
+\Qn{6}设 A 与 B 相似， $\lambda \in R$ ，则（）.
+\opts{A. $\lambda E - A = \lambda E - B$}{B. A 与 B 均与同一个对角矩阵相似}{C. $\lambda E - A \sim \lambda E - B$}{D. 对于 A 与 B 的同一个特征值，A 与 B 均有相同的特征向量}
+
+\Qn{7}设 $\boldsymbol{\alpha} = (1,1)^{\mathrm{T}}$ ，4 阶矩阵 A 相似于 $B = \begin{pmatrix} \boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}} & O \\ O & 2\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}} \end{pmatrix}$ ， $r_{1} = r(A)$ ， $r_{2} = r(A - E)$ ， $r_{3} = r(A - 2E)$ ，则（）A. $r_{1}<r_{2}<r_{3}$ B. $r_{2}<r_{3}<r_{1}$ C. $r_{3}<r_{1}<r_{2}$ D. $r_{1}<r_{3}<r_{2}$
+
+\Qn{8}设随机变量 $X$ 与 $Y$ 相互独立，且 $X \sim P(\lambda_1), Y \sim P(\lambda_2)$ 。在已知 $X + Y = n$ （ $n$ 为正整数）的条件下， $X$ 服从的分布为（）.
+\opts{A. $B\left(n, \frac{\lambda_1}{\lambda_1 + \lambda_2}\right)$}{B. $B\left(n, \frac{\lambda_1}{\lambda_1 + \lambda_2}\right)$}{C. $B\left(n, \frac{\lambda_1 \lambda_2}{(\lambda_1 + \lambda_2)^2}\right)$}{D. $B\left(n, \frac{\lambda_1}{(\lambda_1 + \lambda_2)^2}\right)$}
+
+\Qn{9}设 $\hat{\theta}$ 是参数 $\theta$ 的无偏估计量，则 “ $D(\hat{\theta}) > 0$ ” 是 “ $\hat{\theta}^{2}$ 不是 $\theta^{2}$ 的无偏估计量” 的（）.
+\opts{A. 充分不必要条件}{B. 必要不充分条件}{C. 充分必要条件}{D. 既不充分也不必要条件}
+
+\Qn{10}设 X 与 Y 分别表示 100 次独立重复试验成功的次数与失败的次数。当 $D(X)$ 和 $D(Y)$ 取得最大值时， $\mathrm{Cov}(X,Y)=(\quad)$ .
+\opts{A. 5}{B. 25}{C. -25}{D. -5}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设常数 $a, b$ 使得 $\lim_{x \to +\infty} \left( \sqrt{4x^2 + \frac{a}{2}x + 1} - ax - b \right) = 0$ , 则在 $(0, +\infty)$ 内 $y = \sqrt{4x^2 + \frac{a}{2}x + 1}$ 的斜渐近线为 \_\_\_\_。
+
+\Qn{12}设曲线 L 为 $\left\{\begin{aligned}x^{2}+y^{2}+z^{2}=1,\\ x+y+z=0,\end{aligned}\right.$ 则 $I=\oint_{L}(xy-2yz+3zx)\mathrm{d}s=$ \_\_\_\_。
+
+\Qn{13}设函数 $f(x, y) = \begin{cases} (x^2 + y^2)^a \sin \frac{1}{x^2 + y^2}, & (x, y) \neq (0, 0), \\ 0, & (x, y) = (0, 0), \end{cases}$ 若 $f$ 在点 $(0, 0)$ 处可微，则 $a$ 的取值范围为 \_\_\_\_。
+
+\Qn{14}$\lim_{n\to \infty}\sum_{j = 1}^{2n}\sum_{i = 1}^{n}\frac{2}{n^2}\left[\frac{2i + j}{n}\right] = \_$ . （这里 $[x]$ 表示不超过 $x$ 的最大整数）
+
+\Qn{15}设二次型 $f(x_{1}, x_{2}, x_{3}) = \mathbf{X}^{\mathrm{T}} A\mathbf{X} (A^{\mathrm{T}} = A)$ 在正交变换下的标准形为 $-2y_{1}^{2} + 8y_{2}^{2}$ ，且 $E + B = AB$ ，其中 $B$ 为 3 阶矩阵，则行列式 $|B^{-1} + 2E| =$ \_\_\_\_。
+
+\Qn{16}设 $(X, Y) \sim N(0, 0; 4, 16; -0.5)$ , 记 $Z = (aX + 3Y)^2$ , 则 $E(Z)$ 的最小值为 \_\_\_\_。
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）求函数 $f(x,y)=(x-y)e^{-x^{2}-y^{2}}$ 的极值。
+
+\Qn{18}（本题满分 12 分）设 $y = f(x) = \frac{1}{2} x^2$ 与 $y = g(x) = \sqrt{x - \frac{3}{4}}$ 相切于点 $P$ ， $y = g(x)$ 与 $x$ 轴交于点 $A, O$ 为坐标原点。
+
+(I) 求曲边图形 OPA 绕 y 轴旋转一周所得旋转体的体积;
+
+(II) 求曲边图形 OPA 绕 x 轴旋转一周所得旋转体的侧面积。
+
+\Qn{19}（本题满分 12 分）设函数 $z = f(x,y)$ 由方程 $F(x + z,y + z) = 0$ 确定，其中 $F$ 为可微函数，计算 $I = \iint_{D}\frac{xy}{y^{2} - x^{2} - 1}\left(\frac{\partial z}{\partial x} +\frac{\partial z}{\partial y}\right)\mathrm{d}x\mathrm{d}y,$ 其中 $D = \{(x,y)\mid x^2 +y^2\leq 1,0\leq y\leq x\}$
+
+\Qn{20}（本题满分 12 分）设二阶线性微分方程 $(1 - x^{2})\frac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}} + (2\sqrt{1 - x^{2}} - x)\frac{\mathrm{d}y}{\mathrm{d}x} + y = 2x.$
+
+(I) 作变换 $x = \sin t$ $\left(-\frac{\pi}{2} \leq t \leq \frac{\pi}{2}\right)$ , 把原方程变换成 $y$ 关于 $t$ 的微分方程;
+
+(II) 求原方程的通解。
+
+\Qn{21}（本题满分 12 分）设正定二次型 $f(x_{1},x_{2},x_{3}) = 2x_{1}^{2} + ax_{2}^{2} + ax_{3}^{2} - 4x_{2}x_{3}$ 在正交变换 $X = QY$ 下的标准形为 $\lambda (y_1^2 +y_2^2) + \mu y_3^2$ 。
+
+(I) 求正交矩阵 $Q$ ;
+
+(II) 若存在可逆矩阵 $P$ ，对任意 $\mathbf{X} = (x_1, x_2, x_3)^{\mathrm{T}}$ ，有 $f(x_1, x_2, x_3) = |P\mathbf{X}|^2$ ，求 $P$ 。
+
+\Qn{22}（本题满分 12 分）设随机变量 $X_{1}$ 与 $X_{2}$ 相互独立，且均服从 $N(0,1)$ 。记 $X = \max (X_1,X_2),\quad Y =$ $\min (X_1,X_2),\quad Z = X - Y.$
+
+(I) 求 Z 的概率密度 $f_{Z}(z)$ 和 $E(Z)$ ;
+
+(II) 求二维随机变量 $(X, Y)$ 的分布函数。
+
+\end{document}

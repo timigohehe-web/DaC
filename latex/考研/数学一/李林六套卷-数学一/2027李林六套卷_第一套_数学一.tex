@@ -1,0 +1,138 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2027 考研数学六套卷 · 第一套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}当 $x\to 0$ 时， $ax + bx^{2} + \ln (1 + x)$ 与 $e^{x^2} - \cos x$ 是等价无穷小，则正确的是（）A. $a = -1,b = 2$ B. $a = -1,b = -2$ C. $a = 1,b = 2$ D. $a = 1,b = -2$
+
+\Qn{2}设 $a, b, k$ 均为不为零的常数，则 $\lim_{x \to a} \frac{f(x) - b}{x - a} = k$ 是 $\lim_{x \to a} \frac{e^{f(x)} - e^b}{x - a} = ke^b$ 的（）
+\opts{A. 充分非必要条件}{B. 必要非充分条件}{C. 充分必要条件}{D. 既非充分又非必要条件}
+
+\Qn{3}设连续函数 $f(x, y)$ 满足 $\lim_{(x, y) \to (1, 0)} \frac{f(x, y) - x + 2y + 2}{\sqrt{(x - 1)^2 + y^2}} = 0$ ，则 $\lim_{u \to 0} \frac{f(1 + 3u, 0) - f(1, 2u)}{u} = (\quad)$
+\opts{A. 1}{B. 3}{C. 5}{D. 7}
+
+\Qn{4}设 $a_{n} > 0 (n = 1, 2, \cdots)$ ， $S_{n} = \sum_{k=1}^{n} a_{k}$ ， $\sum_{n=1}^{\infty} a_{n} = 1$ ，则 $\lim_{n \to \infty} \frac{e^{S_{n}} - e^{S_{n-1}}}{S_{n}^{e} - S_{n-1}^{e}} = (\quad)$ .
+\opts{A. e}{B. $\frac{1}{e}$}{C. 1}{D. 0}
+
+\Qn{5}设 $A$ 为 4 阶实矩阵, 则 $r(A) - r(A^2)$ 取值不可能为 ( )
+\opts{A. 0}{B. 1}{C. 2}{D. 3}
+
+\Qn{6}设 $A$ 是 3 阶实对称矩阵， $r(A) = 1$ ， $\boldsymbol{\alpha} = (-1, 1, 1)^{\mathrm{T}}$ 满足 $(A - 2E)\boldsymbol{\alpha} = 0$ ，则方程组 $AX = 0$ 的基础解系为（）
+\opts{A. $(1, 1, 0)^{\mathrm{T}}, (1, -1, 0)^{\mathrm{T}}$}{B. $(1, 1, 0)^{\mathrm{T}}, (1, 0, 1)^{\mathrm{T}}$}{C. $(1, 1, 0)^{\mathrm{T}}, (1, 1, 1)^{\mathrm{T}}$}{D. $(1, 1, 0)^{\mathrm{T}}, (1, 0, -1)^{\mathrm{T}}$}
+
+\Qn{7}设 $A$ 为 3 阶实矩阵, 则下列选项中能推出 $A$ 必有特征值 1 的是 ( )
+\opts{A. 2 是 $A + A^{-1}$ 的一个特征值}{B. 2 是 $A + A^{\mathrm{T}}$ 的一个特征值}{C. 2 是 $A + A^{*}$ 的一个特征值}{D. 2 是 $A + A^{2}$ 的一个特征值}
+
+\Qn{8}设随机事件 $A,B$ 满足 $P(A) = 0.4, P(A\cup B) = 0.7, P(\overline{B} \mid \overline{A}) + P(B \mid A) = 1$ ，则 $P(\overline{A}\cup \overline{B}) = (\quad)$
+\opts{A. 0.2}{B. 0.4}{C. 0.6}{D. 0.8}
+
+\Qn{9}设 $X_{1}, X_{2}, \cdots, X_{n}$ 为来自总体 $X \sim N(\mu, \sigma^{2})(\sigma > 0)$ 的简单随机样本， $\mu$ 为已知，若 $\hat{\sigma} = k \sum_{i=1}^{n} |X_{i} - \mu|$ 是 $\sigma$ 的无偏估计量，则 $k = (\quad)$
+\opts{A. $\frac{1}{n}\sqrt{\frac{\pi}{2}}$}{B. $\frac{1}{n}\sqrt{\frac{2}{\pi}}$}{C. $\frac{1}{n}\sqrt{\pi}$}{D. $\frac{1}{n}\sqrt{\frac{1}{\pi}}$}
+
+\Qn{10}设 $X \sim N(0, \sigma^{2})(\sigma > 0)$ ， $X_{1}, X_{2}, \cdots, X_{n}(n > 1)$ 为来自总体 X 的简单随机样本， $\overline{X}$ 为样本均值， $S^{2}$ 为样本方差，则下列选项中错误的是（）
+\opts{A. $\frac{n\overline{X}^{2}}{S^{2}}\sim F(1,n-1)$}{B. $\frac{X_{1}^{2}}{\sigma^{2}}+\frac{(n-1)S^{2}}{\sigma^{2}}\sim\chi^{2}(n)$}{C. $\frac{\sqrt{n}\overline{X}}{S}\sim t(n-1)$}{D. $\frac{1}{n}\left(\sum_{i=1}^{n}\frac{X_{i}}{\sigma}\right)^{2}+\frac{(n-1)S^{2}}{\sigma^{2}}\sim\chi^{2}(n)$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 $f(x)$ 在 x=1 处连续， $\lim_{x\to1}\frac{f(x)-5x+2}{\ln x}=1$ ，则 $f'(1)=$ \_\_\_\_。
+
+\Qn{12}已知 $f(x) = \ln x - a\sqrt{x} (a > 0)$ 在 $x \in (0, +\infty)$ 内有唯一零点，则 $a =$ \_\_\_\_。
+
+\Qn{13}$\sum_{n=0}^{\infty} \frac{e^{-n}}{1+n} =$ \_\_\_\_。
+
+\Qn{14}双纽线 $r^{2} = a^{2}\cos 2\theta (a > 0)$ 绕极轴旋转一周所得旋转曲面的面积为\_\_\_\_。
+
+\Qn{15}设向量空间 $\mathbb{R}^3$ 的两组基分别为
+
+(I) $\alpha_{1},\alpha_{2},\alpha_{3};$
+
+(II) $\beta_{1} = 2\alpha_{1} + 2a\alpha_{3}, \beta_{2} = 2\alpha_{2}, \beta_{3} = \alpha_{1} + (a + 1)\alpha_{3}$ （ $a$ 为常数），则在基 (I) 与基 (II) 下有相同坐标的全体非零向量 $\gamma =$ \_\_\_\_。
+
+\Qn{16}设随机变量 $X$ 与 $Y$ 相互独立, 且均服从 $N(\mu, \sigma^2)$ , $U = aX + bY$ , $V = aX - bY$ , $a, b$ 均为非零常数, 则 $\rho_{UV} =$ \_\_\_\_。
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）设 $f''(x)$ 在 $x = 0$ 处连续， $f'(0) = 0$ ， $f''(0) = 1$ ，求 $\lim_{x\to 0}\frac{\int_0^x\left\{f(t) - f[\ln(1 + t)]\right\}dt}{x^4}$ .
+
+\Qn{18}（本题满分 12 分）设 $x \geq 0, y \geq 0$ ，有 $(x^{2} + y^{2})e^{-x - y} \leq ke^{-2}$ ，求 $k$ 的最小值。
+
+\Qn{19}（本题满分 12 分）设非负函数 $y = f(x) (x \geq 0)$ 满足 $xf''(x) - f'(x) = -2$ ，且曲线 $y = f(x)$ 过原点，其与直线 $x = 1, y = 0$ 围成的平面区域 $D$ 的面积为 2，求 $y = f(x)$ 及 $D$ 绕 $y$ 轴旋转一周所得旋转体的体积。
+
+\Qn{20}（本题满分 12 分）已知有向曲线 $L$ 为球面 $x^{2} + y^{2} + z^{2} = 4x (z \geq 0)$ 与柱面 $x^{2} + y^{2} = 2x$ 的交线，从 $z$ 轴正向向 $z$ 轴负向看去为逆时针方向，计算 $I = \oint_{L}(y^{2} + z^{2})dx + (z^{2} + x^{2})dy + (x^{2} + y^{2})dz$ .
+
+\Qn{21}（本题满分 12 分）设 $A = \left( \begin{array}{ccc}1 & -\frac{1}{2} & -\frac{1}{2}\\ 1 & -\frac{1}{2} & -\frac{1}{2}\\ -2 & 1 & 1 \end{array} \right).$ (I)求一个正交矩阵 $Q = (\pmb {\alpha}_1,\pmb {\alpha}_2,\pmb {\alpha}_3)$ ，使得 $Q^{-1}A^{\mathrm{T}}AQ =$ $\operatorname {diag}(\lambda_1,\lambda_2,\lambda_3)$ ，其中 $\lambda_1\geq \lambda_2\geq \lambda_3$ 为 $A^{\mathrm{T}}A$ 的特征值；
+
+(II) 在第 (I) 问的基础上，若 $P = (\beta_{1}, \beta_{2}, \beta_{3})$ 为正交矩阵，且 $\beta_{1} = \frac{1}{\sqrt{\lambda_{1}}} A\alpha_{1}$ ，求 $(P^{-1}AQ)^{8}$ 。
+
+\Qn{22}（本题满分 12 分）随机变量 $X$ 与 $Y$ 相互独立，且均服从 $N(0, \sigma^2) (\sigma > 0)$ ，记 $U = \max(|X|, |Y|)$ 。
+
+(I) 求 $U$ 的概率密度 $g(u)$ （可用变限积分表示）；
+
+(II) 求 $E(U)$ 。
+
+\end{document}
