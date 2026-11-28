@@ -1,0 +1,163 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 永乐 6 套卷 · 第三套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}设 $g(x)$ 可导，且当 $x \to 0$ 时， $g(x)$ 是 x 的高阶无穷小，则当 $x \to 0$ 时，必有
+\opts{(A) $g'(x)$ 是无穷小量.}{(B) $\frac{x}{g(x)}$ 是无穷大量.}{(C) 若 $G'(x) = g(x)$ ，则 $G(x)$ 是 $x^{2}$ 的高阶无穷小.}{(D) $\int_{0}^{x}g(t)\mathrm{d}t$ 是 $x^{2}$ 的高阶无穷小.}
+
+\Qn{2}曲线 $y = e^{\frac{1}{x}} \sqrt{1 + x^{2}}$ 的渐近线条数为
+\opts{(A)1.}{(B)2.}{(C)3.}{(D)4.}
+
+\Qn{3}设函数 $f(x)$ 有二阶导数，且 $\lim_{x\to0}\frac{f(x)-a}{\ln(1+x)}=0,\lim_{x\to0}\frac{f''(x)-1}{\mathrm{e}^{x^2}-1}=2023$ ，则
+\opts{(A) $f(0)$ 是 $f(x)$ 的极大值.}{(B) $f(0)$ 是 $f(x)$ 的极小值.}{(C) $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点.}{(D) $f(0)$ 不是 $f(x)$ 的极值， $(0,f(0))$ 也不是曲线 $y=f(x)$ 的拐点.}
+
+\Qn{4}设 L 是圆周 $x^{2} + y^{2} = 1$ (按逆时针方向绕行), $I = \int_{L} xy^{3} \, dy - yx^{2} \, dx$ , $J = \int_{L} yx^{4} \, dx + xy^{4} \, dy$ , $K=\int_{L}xy^{3}dy+yx^{2}dx$ 则
+\opts{(A)I<J<K.}{(B)I<K<J.}{(C)J<I<K.}{(D)K<J<I.}
+
+\Qn{5}已知 n 维向量 $\beta$ 可由 $\alpha_{1}, \alpha_{2}, \cdots, \alpha_{s}$ 线性表示，则错误的是
+\opts{(A) $r(\alpha_{1},\alpha_{2},\cdots,\alpha_{s})=r(\alpha_{1},\alpha_{2},\cdots,\alpha_{s},\beta).$}{(B) $r(\boldsymbol{\alpha}_{1}+\boldsymbol{\beta},\boldsymbol{\alpha}_{2}+\boldsymbol{\beta},\cdots,\boldsymbol{\alpha}_{s}+\boldsymbol{\beta},\boldsymbol{\beta})=r(\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\cdots,\boldsymbol{\alpha}_{s},\boldsymbol{\beta}).$}{(C) $r(\boldsymbol{\alpha}_{1}+\boldsymbol{\beta},\boldsymbol{\alpha}_{2}+\boldsymbol{\beta},\cdots,\boldsymbol{\alpha}_{s}+\boldsymbol{\beta})\leqslant r(\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\cdots,\boldsymbol{\alpha}_{s}).$}{(D) $r(\boldsymbol{\alpha}_{1}+\boldsymbol{\beta},\boldsymbol{\alpha}_{2}+\boldsymbol{\beta},\cdots,\boldsymbol{\alpha}_{s}+\boldsymbol{\beta})=r(\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\cdots,\boldsymbol{\alpha}_{s}).$}
+
+\Qn{6}设矩阵 A, B 均为 n 阶正定矩阵, k 为常数, 则下列为正定矩阵的是
+\opts{(A)kA.}{(B)AB.}{(C) $A+B$ .}{(D)A-B.}
+
+\Qn{7}设矩阵 $A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}$ ，下列与矩阵 A 相似的矩阵为
+\opts{(A) $\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}.$}{(B) $\begin{pmatrix}1&1&1\\0&1&0\\0&0&2\end{pmatrix}.$}{(C) $\begin{pmatrix}1&0&0\\1&1&0\\1&0&2\end{pmatrix}.$}{(D) $\begin{pmatrix}1&0&0\\0&1&0\\1&0&2\end{pmatrix}.$}
+
+\Qn{8}设随机变量 X 服从 $(-1,1)$ 上的均匀分布，事件 $A=\{0<X<1\}$ ， $B=\left\{|X|<\frac{1}{4}\right\}$ ，则
+\opts{(A) $P(AB)=0.$}{(B) $P(A-B)=0.$}{(C) $P(A)=P(\overline{B})$ .}{(D)A,B 相互独立.}
+
+\Qn{9}设随机变量 X 服从参数为 1 的指数分布, 则 $E(X^{2}e^{-X})$ 的值为
+\opts{(A)1.}{(B) $\frac{1}{2}$ .}{(C) $\frac{1}{4}$ .}{(D) $\frac{1}{8}$ .}
+
+\Qn{10}假设总体 X 服从正态分布 $N(\mu, \sigma^{2})$ , $X_{1}, \cdots, X_{n}$ 是取自总体 X 容量为 $n (n > 1)$ 的简单随机样本，其均值为 $\overline{X}$ ，如果 $P\{|X - \mu| < a\} = P\{|X - \mu| < b\}$ ，则比值 $\frac{a}{b}$
+\opts{(A) 与 $\sigma$ 及 n 都有关.}{(B) 与 $\sigma$ 及 n 都无关.}{(C) 与 $\sigma$ 无关，与 n 有关.}{(D) 与 $\sigma$ 有关，与 n 无关.}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 n 为正整数，则 $\lim_{x\to\infty}\left[\frac{x^{n}}{(x-1)(x-2)\cdots(x-n)}\right]^{x}=$ \_\_\_\_.
+
+\Qn{12}$\int \frac{x\mathrm{e}^{-x}}{(1 + \mathrm{e}^{-x})^2}\mathrm{d}x =$
+
+\Qn{13}曲面片 $\Sigma: z^{2} = x^{2} + y^{2} (0 \leqslant z \leqslant 1)$ 的形心为 \_\_\_\_.
+
+\Qn{14}设抛物线 $y^{2}=2px$ 在与直线 y=x 交点处的曲率半径 $R=5\sqrt{5}$ ，则此抛物线在该点处的切线方程是 \_\_\_\_.
+
+\Qn{15}设 $A = \alpha\alpha^{T}$ ，其中 $\alpha$ 为 3 维单位列向量，则二次型 $f(x_{1}, x_{2}, x_{3}) = x^{T}Ax$ 在正交变换下的标准形为 \_\_\_\_.
+
+\Qn{16}已知相互独立的两随机变量 X 和 Y，以及 $(X, Y)$ 联合分布的部分数值
+
+\begin{center}\includegraphics[width=0.6\linewidth]{images/989ff9bb33245b723ccbec8d0e309e2fb66a95c6423abcb411bcc0141f8d870d.jpg}\end{center}
+
+则 $P\{X = x_{2}, Y = y_{2}\} =$ \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）过点 $(4,0)$ 作曲线 $y=\sqrt{(x-1)(3-x)}$ 的切线.
+
+（Ⅰ）求切线的方程；
+
+（Ⅱ）求由这条切线与该曲线靠近切线一段及 $x$ 轴所围平面图形绕 $x$ 轴旋转一周所得旋转体的体积.
+
+\Qn{18}（本题满分 12 分）设 $f(x,y)$ 在单位圆 $x^{2} + y^{2}\leqslant 1$ 上有连续的偏导数，且在其边界上取值为 $0,f(0,0) = 2023$ ，试求极限
+
+$$
+\lim _ {\varepsilon \rightarrow 0 ^ {+}} \frac {- 1}{2 \pi} \iint_ {\varepsilon^ {2} \leqslant x ^ {2} + y ^ {2} \leqslant 1} \frac {x f _ {x} ^ {\prime} + y f _ {y} ^ {\prime}}{x ^ {2} + y ^ {2}} \mathrm{d} x \mathrm{d} y.
+$$
+
+\Qn{19}（本题满分 12 分）设函数 $f(x), g(x)$ 具有二阶连续导数，又曲线积分 $\oint_{L} [y^2 f(x) + 2ye^x + 2yg(x)] \mathrm{d}x + 2[yg(x) + f(x)] \mathrm{d}y = 0$ ，其中 $L$ 为平面上任一简单封闭曲线。
+
+(I) 求 $f(x)$ , $g(x)$ 使 $f(0) = g(0) = 0$ ;
+
+（Ⅱ）计算沿任一条曲线从 $(0,0)$ 到点 $(1,1)$ 上的积分.
+
+\Qn{20}（本题满分 12 分）求幂级数 $x + 2\sum_{n = 1}^{\infty}\frac{(-1)^{n + 1}}{4n^2 - 1} x^{2n + 1}$ 的收敛域及和函数.
+
+\Qn{21}（本题满分 12 分）(本题满分12分)
+
+设 A 是各行元素之和均为 0 的 3 阶矩阵, $\alpha, \beta$ 是线性无关的三维列向量, 并满足
+
+$$
+\mathbf {A} \boldsymbol {\alpha} = 3 \boldsymbol {\beta}, \mathbf {A} \boldsymbol {\beta} = 3 \boldsymbol {\alpha}
+$$
+
+（Ⅰ）证明矩阵 A 和对角矩阵相似；
+
+（Ⅱ）如 $\boldsymbol{\alpha}=(0,-1,1)^{\mathrm{T}},\boldsymbol{\beta}=(1,0,-1)^{\mathrm{T}}$ ，求矩阵 A；
+
+（Ⅲ）由（Ⅱ）用配方法化二次型 $x^{\mathrm{T}}Ax$ 为标准形，并写出所用坐标变换.
+
+\Qn{22}（本题满分 12 分）设总体 $X$ 的概率分布为 $\frac{X}{P}\left| \begin{array}{ccc}0 & 1 & 2\\ 2\theta (1 - \theta) & 2\theta^2 & 1 - 2\theta \end{array} \right.$ ，其中参数 $\theta \in (0,\frac{1}{2})$ 未知，以 $N_{i}$ 表示来自总体 $X$ 的简单随机样本（样本容量为 $n$ )中等于 $i$ 的个数 $(i = 0,1,2)$
+
+（Ⅰ）求参数 $\theta$ 的矩估计量 $\hat{\theta}$ ;
+
+（Ⅱ）求常数 $a_0, a_1, a_2$ ，使 $T = \sum_{i=0}^{2} a_i N_i$ 为 $\theta^2$ 的无偏估计量，并求 $T$ 的方差.
+
+<table><tr><td>考生编号</td><td></td></tr><tr><td>姓名</td><td></td></tr></table>
+
+\end{document}

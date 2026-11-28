@@ -1,0 +1,159 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2025 李林 6 套卷 · 第二套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}当 $t \to 0^{+}$ 时， $f(t) = \int_{0}^{t} dx \int_{x}^{t} \sin(xy)^{2} dy$ 是关于 t 的 n 阶无穷小，则 n =
+\opts{A. 3.}{B. 4.}{C. 5.}{D. 6.}
+
+\Qn{2}下列函数中在 $x = 0$ 处不可导的是
+\opts{A. $|x - \tan x|$ .}{B. $|x| \int_{0}^{|x|} \sin t^2 \, dt$ .}{C. $|\sin x| + \cos |x|$ .}{D. $\int_{0}^{\sin x} (|t| + e^{t^2}) \, dt$ .}
+
+\Qn{3}曲线 $\left\{\begin{aligned} x^{2} + y^{2} + z^{2} &= 6, \\ x^{2} + y^{2} &= z \end{aligned}\right.$ 在点 (1,1,2) 处的法平面方程为
+\opts{A. $x + y = 0.$}{B. $x + y - 2 = 0.$}{C. x - y = 0.}{D. $x - y + 1 = 0.$}
+
+\Qn{4}设数列 $\{a_{n}\}$ 满足 $a_{0}=1,\sum_{n=0}^{\infty}2a_{n}x^{n+1}+\sum_{n=0}^{\infty}(n+1)a_{n+1}x^{n}=0$ , 则 $\sum_{n=0}^{\infty}a_{n}x^{n}=$
+\opts{A. $e^{x}$ .}{B. $e^{-x}$ .}{C. $e^{-x^{2}}$ .}{D. $e^{x^{2}}$ .}
+
+\Qn{5}设 A 是 3 阶矩阵, 3 维列向量 $\alpha$ 不是方程组 $A^{2}X=0$ 的解, $A\alpha$ 是方程组 $A^{2}X=0$ 的解, 则正确的是
+\opts{A. $\alpha, A\alpha$ 线性相关.}{B. $\alpha, A^{2}\alpha$ 线性相关.}{C. $A\alpha, A^{2}\alpha$ 线性相关.}{D. $A\alpha, A^{2}\alpha$ 线性无关.}
+
+\Qn{6}设 $y = f(x)$ 是连续函数，点 $P_{i}(x_{i}, y_{i}) (i = 1, 2, 3)$ 为曲线 $y = f(x)$ 上三个不同点，矩阵 A = $\begin{bmatrix}x_{1}&y_{1}&1\\ x_{2}&y_{2}&1\\ x_{3}&y_{3}&1\end{bmatrix}$ ，则
+\opts{A. r(A) = 1.}{B. r(A) = 3.}{C. r(A) = 2 或 r(A) = 3.}{D. r(A) = 1 或 r(A) = 2.}
+
+\Qn{7}设实矩阵 $A = \begin{bmatrix} 2 & 2 \\ 2 & a \end{bmatrix}$ 与 $B = \begin{bmatrix} 4 & b \\ 3 & 1 \end{bmatrix}$ 合同，则
+\opts{A. a > 2, b = 3.}{B. a < 2, b = 3.}{C. a > 1, b = 3.}{D. a < 1, b = 3.}
+
+\Qn{8}设二维随机变量 $(X, Y)$ 在区域 $D$ 上服从均匀分布, 其中 $D = \{(x, y) \mid 0 \leqslant x \leqslant 2, 0 \leqslant y \leqslant 4 - x^2\}$ , 记 $A = \{X \leqslant 1\}, B = \{Y \leqslant 3\}$ , 则随机事件 $A, B$ 中恰好有一个发生的概率为
+\opts{A. $\frac{1}{16}$ .}{B. $\frac{7}{16}$ .}{C. $\frac{5}{16}$ .}{D. $\frac{3}{16}$ .}
+
+\Qn{9}设 $X_{1}, X_{2}, \cdots, X_{n} (n > 1)$ 为总体 $X \sim N(\mu, \sigma^{2})$ 的简单随机样本， $\overline{X}$ 为样本均值，若 $\widehat{\sigma^{2}} = k(X_{1} - \overline{X})^{2}$ 是 $\sigma^{2}$ 的无偏估计量，则 k =
+\opts{A. $\frac{n-1}{n}.$}{B. $\frac{n}{n-1}.$}{C. $\frac{n}{n+1}.$}{D. $\frac{n+1}{n}.$}
+
+\Qn{10}设 $X_{1}, X_{2}, \cdots, X_{n} (n > 1)$ 为来自总体 $X \sim N(\mu, \sigma^{2})$ 的简单随机样本， $\overline{X} = \frac{1}{n} \sum_{i=1}^{n} X_{i}$ ，则相关系数 $\rho_{X_{1}\overline{X}} =$
+\opts{A. $\frac{1}{n}.$}{B. $\frac{1}{\sqrt{n}}.$}{C. $\frac{\sigma^{2}}{n}.$}{D. $\frac{\sigma^{2}}{\sqrt{n}}.$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}级数 $\sum_{n=1}^{\infty} \frac{n^{2}}{n!}$ 的和为 \_\_\_\_.
+
+\Qn{12}圆 $(x-2)^{2}+y^{2}=1$ 绕 y 轴旋转一周所得旋转体的表面积为 \_\_\_\_.
+
+\Qn{13}设曲线 L 为 $\left\{\begin{aligned} x^{2} + y^{2} + z^{2} &= 1, \\ x + y + z &= 0, \end{aligned}\right.$ 则 $I = \oint_{L} (xy - 2yz + 3xz) \, ds =$ \_\_\_\_.
+
+\Qn{14}欧拉方程 $x^{2}y'' - xy' + y = 0 (x > 0)$ 满足 $y(1) = 1, y'(1) = 1$ 的解 $y(x) =$ \_\_\_\_.
+
+\Qn{15}设 $\alpha, \beta, \gamma$ 均为 3 维列向量，记 $A = (\alpha, \beta, \gamma), B = (\alpha + 2\beta, 2\beta + 2\gamma, \beta + 3\gamma)$ ，且 $|A| = 1$ ，则行列式 $|A^{-1} + B^{-1}| =$ \_\_\_\_.
+
+\Qn{16}设 $X$ 与 $Y$ 分别服从参数为 $\lambda_{1}$ 与 $\lambda_{2}$ 的泊松分布, 且 $X$ 与 $Y$ 相互独立, 已知 $P\{X + Y > 0\} = 1 - \mathrm{e}^{-1}$ , 则 $E[(X + Y)^{2}] = \underline{\quad}$ .
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）设 $y = f(x)(x > 0)$ 满足 $xf^{\prime}(x) + xf(x) = 1 + x\ln x, f(1) = 0.$
+
+(I) 求 $f(x)$ ;
+
+（Ⅱ）求曲线 $y = f(x)$ 的一条切线，使该切线与 $x = 2$ 和 $x = 6$ 及 $y = f(x)$ 所围成图形的面积最小.
+
+\Qn{18}（本题满分 12 分）设连续的平面闭曲线 L 过点 $(0, \sqrt{2})$ ，L 在该点处有水平切线，L 上点 $(x, y)$ ( $y \neq 0$ ) 满足：
+
+$$
+2 y y ^ {\prime \prime} + 2 y ^ {\prime 2} + 1 = 0.
+$$
+
+求函数 $f(x,y) = x^{2} + \sqrt{2} xy + 2y^{2}$ 在 $L$ 所围区域 $D$ 上的最大值与最小值.
+
+\Qn{19}（本题满分 12 分）设球面 $\Sigma: x^2 + y^2 + z^2 = 2x$ ，计算 $I = \oiint_{\Sigma} (2x^2 + y^2 + 3z^2) \, \mathrm{d}S$ .
+
+\Qn{20}（本题满分 12 分）设非负函数 $f(x)$ 在区间 $[0,1]$ 上有连续的二阶导数，且 $f(0) = 1, f''(x) < 0$ ，证明：
+
+(I) 当 $x \in [0,1]$ 时，有 $\int_{0}^{x} f(t) \mathrm{d}t \geqslant \frac{1}{2} [xf(x) + x]$ ；
+
+(Ⅱ) $\int_{0}^{1}\left(\frac{2}{3}-x\right)f(x)\mathrm{d}x\geqslant\frac{1}{6}.$
+
+\Qn{21}（本题满分 12 分）设 $f(x_{1},x_{2},x_{3}) = X^{\mathrm{T}}AX = 2x_{1}^{2} + ax_{2}^{2} + ax_{3}^{2} - 4x_{2}x_{3}(A^{\mathrm{T}} = A)$ 是正定二次型，且 $\pmb{A}$ 有
+
+二重特征值, $A^{*}$ 是A的伴随矩阵.
+
+（Ⅰ）求 a 的值，并求正交变换 X = QY，将二次型 $X^{\mathrm{T}}(A + A^{*})X$ 化为标准形；
+
+(Ⅱ) 求可逆矩阵 P, 使得 $A = P^{T}P$ .
+
+\Qn{22}（本题满分 12 分）设二维随机变量 $(X,Y)$ 的概率密度为
+
+$$
+f (x, y) = \frac {1}{2 \pi \sigma^ {2}} \mathrm{e} ^ {- \frac {x ^ {2} - y ^ {2}}{2 \sigma^ {2}}}, \quad (x, y) \in \mathbf {R} ^ {2}, \sigma > 0.
+$$
+
+记 $Z = X^{2} + Y^{2}$
+
+(I) 求 Z 的概率密度 $f_{z}(z)$ 及 EZ;
+
+（Ⅱ）若 $Z_{1},Z_{2},\cdots,Z_{n}$ 为来自总体Z的简单随机样本，求 $\sigma^{2}$ 的最大似然估计量 $\widehat{\sigma^{2}}$
+
+\end{document}

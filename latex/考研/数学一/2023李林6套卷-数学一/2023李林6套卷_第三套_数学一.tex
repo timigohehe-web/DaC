@@ -1,0 +1,167 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 李林 6 套卷 · 第三套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}设 $f(t)=\int_{0}^{1}\ln\sqrt{x^{2}+t^{2}}dx$ ，则 $f(t)$ 在 t=0 处
+\opts{A. 极限不存在.}{B. 极限存在,但不连续.}{C. 连续但不可导.}{D. 可导.}
+
+\Qn{2}设 $\{x_{n}\}$ 为数列, 则下列结论正确的是 ( )
+\textcircled{\scriptsize 1} 若 $\{\arctan x_{n}\}$ 收敛, 则 $\{x_{n}\}$ 收敛.
+\textcircled{\scriptsize 2} 若 $\{\arctan x_{n}\}$ 单调, 则 $\{x_{n}\}$ 收敛.
+\textcircled{\scriptsize 3} 若 $x_{n} \in [-1,1]$ , 且 $\{x_{n}\}$ 收敛, 则 $\{\arcsin x_{n}\}$ 收敛.
+\textcircled{\scriptsize 4} 若 $x_{n} \in [-1,1]$ , 且 $\{x_{n}\}$ 单调, 则 $\{\arcsin x_{n}\}$ 收敛.
+\opts{A. \textcircled{\scriptsize 1}\textcircled{\scriptsize 2}.}{B. \textcircled{\scriptsize 3}\textcircled{\scriptsize 4}.}{C. \textcircled{\scriptsize 1}\textcircled{\scriptsize 3}.}{D. \textcircled{\scriptsize 2}\textcircled{\scriptsize 4}.}
+
+\Qn{3}设 $y = f(x)$ 在 $[0, +\infty)$ 上有二阶连续导数，且 $f''(x) > 0$ ，若 $y = g(x)$ 是 $y = f(x)$ 在 $(0, +\infty)$ 内任意点 $x_0$ 处的切线方程， $F(x) = f(x) - g(x)$ ，则 ( )
+\opts{A. $F(x)$ 在 $x_0$ 处取得最大值.}{B. $F(x)$ 在 $x_0$ 处取得最小值.}{C. $(x_0, F(x_0))$ 为 $y = F(x)$ 的拐点.}{D. $F(x)$ 在 $x_0$ 处不取得极值.}
+
+\Qn{4}设 $f(x,y)$ 在点 $P_{0}(x_{0},y_{0})$ 处有二阶连续偏导数，且 $f(x,y)$ 在 $P_{0}$ 处取得极大值，则
+\opts{A. $f_{xx}''(P_{0}) \geqslant 0, f_{yy}''(P_{0}) \geqslant 0.$}{B. $f_{xx}''(P_{0}) < 0, f_{yy}''(P_{0}) < 0.$}{C. $f_{xx}''(P_{0}) \leqslant 0, f_{yy}''(P_{0}) \leqslant 0.$}{D. $f_{xx}''(P_{0}) \leqslant 0, f_{yy}''(P_{0}) \geqslant 0.$}
+
+\Qn{5}当 $x \to 0$ 时，微分方程 $(3x^{2} + 2)y'' = 6xy'$ 的解 $y(x)$ 与 $e^{x} - 1$ 是等价无穷小，则 $y(x) =$
+\opts{A. $-\frac{1}{2}x^{3} + x.$}{B. $\frac{1}{2}x^{3} + x.$}{C. $x^{3} + 2x.$}{D. $x^{3} + x.$}
+
+\Qn{6}设 $D = \{(x, y) \mid (x - 1)^2 + (y - 1)^2 \leqslant 2\}$ , $L$ 为 $D$ 的边界曲线, 取逆时针方向, 若 $I_1 = \int_{L} x \mathrm{d}x + \frac{(x + y)^2}{8} \mathrm{d}y, I_2 = \int_{L} x \mathrm{d}x + \frac{(x - y)^2}{8} \mathrm{d}y, I_3 = \int_{L} \frac{(x + y)^2}{8} \mathrm{d}x + y \mathrm{d}y$ , 则
+\opts{A. $I_{1} > I_{2} > I_{3}$}{B. $I_{1} <   I_{2} <   I_{3}$}{C. $I_{1} > I_{3} > I_{2}$}{D. $I_{1} <   I_{3} <   I_{2}$}
+
+\Qn{7}设三个平面的方程分别为 $x + y + bz = 3, 2x + (a + 1)y + (b + 1)z = 7$ ， $(1 - a)y + (2b - 1)z = 0$ ，若三个平面相交于一条直线，则
+\opts{A. a = 1, b = 0.}{B. $a = 1, b = \frac{1}{2}$ .}{C. $a = 1, b \neq 0.$}{D. $a = 1, b \neq \frac{1}{2}.$}
+
+\Qn{8}设 A 是 3 阶实对称矩阵, 且 $\left|A\right|=-2, A^{*}=-A-E$ , 其中 $A^{*}$ 是 A 的伴随矩阵, 则二次型 $x^{T}Ax$ 的规范形为
+\opts{A. $-y_{1}^{2}-y_{2}^{2}+y_{3}^{2}$ .}{B. $-y_{1}^{2}-y_{2}^{2}-y_{3}^{2}$ .}{C. $y_{1}^{2} + y_{2}^{2} - y_{3}^{2}$ .}{D. $y_{1}^{2} + y_{2}^{2} + y_{3}^{2}$ .}
+
+\Qn{9}设随机变量 X 与 Y 分别服从参数为 $\lambda_{1}, \lambda_{2}$ 的泊松分布，X 与 Y 相互独立，若 $P\{X + Y > 0\} = 1 - e^{-1}$ ，则 $E(X + Y)^{2} =$
+\opts{A. 0.}{B. 1.}{C. 2.}{D. e.}
+
+\Qn{10}设总体 $X$ 的概率密度为
+
+$$
+f (x; \theta) = \left\{ \begin{array}{l l} \theta (\theta + 1) x ^ {\theta - 1} (1 - x), & 0 <   x <   1, \\ 0, & \text {其他}, \end{array} \right.
+$$
+
+其中 $\theta > 0$ 为未知参数， $X_{1}, X_{2}, \cdots, X_{n} (n > 1)$ 为来自总体 X 的简单随机样本， $\overline{X}$ 为样本均值，则 $\frac{n\theta}{\theta + 2}$ 的无偏矩估计量为
+\opts{A. $n \overline{X}$ .}{B. $\overline{X}$ .}{C. $(2n-1)\overline{X}$ .}{D. $2n\overline{X}$ .}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}$\lim_{n\to \infty}\sum_{k = 1}^{n}\left(\ln \frac{2n + k}{2n - k} +\ln \frac{n + k}{3n - k}\right)\frac{1}{n} = \underline{\quad}$
+
+\Qn{12}$I = \int_{1}^{2}\left[\frac{1}{x\ln^{2}x} -\frac{1}{(x-1)^{2}}\right]\mathrm{d}x =$ \_\_\_\_.
+
+\Qn{13}曲线 $(x-2)^{2}+y^{2}=1$ 绕 y 轴旋转一周所得旋转体的表面积为 \_\_\_\_.
+
+\Qn{14}欧拉方程 $x^{2}y'' - xy' + y = 0 (x > 0)$ 的通解为 \_\_\_\_.
+
+\Qn{15}设 3 阶矩阵 A 的特征值均为 1, 将 A 的第 1 列加到第 2 列得 B, 则 $\left|A^{*} + B^{*}\right| =$ \_\_\_\_.
+
+\Qn{16}设 $A, B$ 是随机事件, 若 $AB = \overline{A} \overline{B}, 0 < P(B) < 1$ , 则 $P(A \mid \overline{B}) + P(\overline{A} \mid B) =$ \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）设函数 $y(x)$ 是微分方程 $y'(x) + \frac{1}{x} y(x) = \frac{1}{x^2} (x > 0)$ 的解，且 $y(1) = 0$ ，求 $y = y(x)$ 的凹凸区间与拐点.
+
+\Qn{18}（本题满分 12 分）设 $f(x,y) = x^{2} + axy + by^{2}$ 在点 $P(2,1)$ 处沿 $\pmb {l} = (0,1)$ 的方向导数取得最大值2.
+
+（Ⅰ）求 $a, b$ 的值；
+
+（Ⅱ）求原点 $O(0,0)$ 到曲线 $f(x,y) = 1$ 上的点的距离的最大值与最小值.
+
+\Qn{19}（本题满分 12 分）(本题满分 12 分)
+
+设立体 V 由曲面 $\Sigma: x^{2} + y^{2} = -2x(z - 1) (0 \leqslant z \leqslant 1)$ 与平面 z = 0 围成.
+
+(I) 求 V 的形心坐标 $\overline{x}$ ;
+
+（Ⅱ）求积分 $I=\iint_{\Sigma}\frac{2x^{2}}{\sqrt{4x^{2}+(x^{2}+y^{2})^{2}}}$ dS.
+
+\Qn{20}（本题满分 12 分）(本题满分12分)
+
+设幂级数 $\sum_{n=0}^{\infty} a_n x^n = \frac{1}{1 - x - x^2}$ .
+
+（Ⅰ）证明： $a_{0}=a_{1}=1,a_{n+2}=a_{n+1}+a_{n}(n=0,1,2,\cdots)$ ;
+
+（Ⅱ）证明： $\sum_{n = 1}^{\infty}\frac{a_{n + 1}}{a_n a_{n + 2}}$ 收敛，并求其和.
+
+\Qn{21}（本题满分 12 分）设 A, B 均为 3 阶矩阵, $B = \begin{pmatrix} 1 & 0 & -1 \\ 1 & 0 & -1 \\ 0 & 1 & 0 \end{pmatrix}$ ，且满足 $(A + E)B = O, B^{*}(A^{\mathrm{T}} - 2E) = O$ ， $B^{*}$ 为 B 的伴随矩阵.
+
+（Ⅰ）证明： $r(\boldsymbol{B})+r(\boldsymbol{B}^{*})=3;$
+
+(Ⅱ) 求可逆矩阵 P, 使 $P^{-1}AP = \Lambda$ .
+
+\Qn{22}（本题满分 12 分）设 $T$ 是连续型随机变量， $P\{T \leqslant a\} = \theta, P\{T > b\} = \theta$ ，其中 $\theta \in \left(0, \frac{1}{2}\right), a < b$ ，记
+
+$$
+X = \left\{ \begin{array}{l l} - 1, & T \leqslant a, \\ 1, & T > a, \end{array} \right. Y = \left\{ \begin{array}{l l} - 1, & T \leqslant b, \\ 1, & T > b. \end{array} \right.
+$$
+
+（Ⅰ）求 $(X,Y)$ 的概率分布及 $Z=X+Y$ 的概率分布；
+
+（Ⅱ）若 $\theta$ 为未知参数，利用总体Z的样本值-2,0,0,0,2,2求 $\theta$ 的矩估计值和最大似然估计值.
+
+\end{document}

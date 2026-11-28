@@ -1,0 +1,153 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 永乐 6 套卷 · 第一套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}当 $x \to 0^{+}$ 时, 下列无穷小量中最高阶的是
+\opts{(A) $\int_{0}^{x^{2}}\ln(1+\sqrt{t})dt.$}{(B) $\int_{x^{3}}^{x^{2}}\sqrt{1-\sqrt{\cos t}}dt.$}{(C) $\int_{x}^{2\sin x}\sin t^{2}dt.$}{(D) $\int_{x}^{\sin x}(e^{t^{2}}-1)dt.$}
+
+\Qn{2}设二元函数 $f(x, y)$ 在 $R^{2}$ 有定义, 且可微, 下列命题错误的是
+\opts{(A) 若 $\frac{\partial f(x,y)}{\partial x} > 0, \frac{\partial f(x,y)}{\partial y} > 0, (x,y) \in \mathbf{R}^{2}$ ，则对于任意的 $(x,y) \in \mathbf{R}^{2}, f(x,y) < f(x+1, y+1)$ .}{(B) 若 $\frac{\partial f(x,y)}{\partial x}<0,\frac{\partial f(x,y)}{\partial y}>0,(x,y)\in\mathbf{R}^{2}$ ，则对于任意的 $(x,y)\in\mathbf{R}^{2},f(x,y)>f(x+1,y-1)$ .}{(C) 若 $\frac{\partial f(x,y)}{\partial x} + \frac{\partial f(x,y)}{\partial y} > 0, (x,y) \in \mathbf{R}^{2}$ ，则对于任意的 $(x,y) \in \mathbf{R}^{2}, f(x,y) < f(x+1, y+1)$ .}{(D) 若 $\frac{\partial f(x,y)}{\partial x}-\frac{\partial f(x,y)}{\partial y}>0,(x,y)\in\mathbf{R}^{2}$ ，则对于任意的 $(x,y)\in\mathbf{R}^{2},f(x,y)>f(x+1,y-1)$ .}
+
+\Qn{3}已知级数 $\sum_{n=1}^{\infty} a_{n} = 2$ ，且 $\lim_{n \to \infty} n a_{n} = 0$ ，则 $\sum_{n=1}^{\infty} n (a_{n} - a_{n+1}) =$
+\opts{(A)0.}{(B)2.}{(C)-2.}{(D)4.}
+
+\Qn{4}设 $\Sigma$ 为柱面 $x^{2} + y^{2} = a^{2} (0 \leqslant z \leqslant 3)$ ，其向外的单位法向量 $n^{\circ} = \{\cos \alpha, \cos \beta, \cos \gamma\}$ ，则 $\iint_{\Sigma}(x\cos\alpha+y\cos\beta+z\cos\gamma)\mathrm{d}S$ 等于
+\opts{(A)0.}{(B) $\iint_{\Sigma}z\cos\gamma dS.$}{(C) $9\pi a^{2}.$}{(D) $6\pi a^{2}.$}
+
+\Qn{5}已知 $\boldsymbol{\alpha} = (1, -3, 2)^{\mathrm{T}}, \boldsymbol{\beta} = (0, 1, -1)^{\mathrm{T}}$ ，矩阵 $A = 2\beta\alpha^{T} + 7E$ ，则矩阵 A 的最小特征值的特征向量是
+\opts{(A) $\alpha.$}{(B) $\beta.$}{(C) $\alpha+\beta.$}{(D) $\alpha-\beta.$}
+
+\Qn{6}设 $\alpha_{1}, \alpha_{2}, \beta_{1}, \beta_{2}$ 均为 4 维列向量， $A = \begin{pmatrix} \alpha_{1}^{\mathrm{T}} \\ \alpha_{2}^{\mathrm{T}} \end{pmatrix}$ ，若 $\beta_{1}, \beta_{2}$ 是方程组 Ax = 0 的基础解系，则向量组 $\alpha_{1}$ ， $\alpha_{2}, \beta_{1}, \beta_{2}$ 的秩为
+\opts{(A)2.}{(B)3.}{(C)4.}{(D)不确定.}
+
+\Qn{7}已知 $\boldsymbol{\alpha} = (1, 1, a)^{\mathrm{T}}$ 是二次型 $x^{T}Ax = x_{1}^{2} + ax_{2}^{2} - x_{3}^{2} + 2(a - 1)x_{1}x_{2} + 4x_{1}x_{3} + 4x_{2}x_{3}$ 的矩阵 A 的特征向量. 如 $\boldsymbol{x}^{\mathrm{T}}(\boldsymbol{A} + k\boldsymbol{E})\boldsymbol{x} = 1$ 是椭圆柱面, 则 k =
+\opts{(A)-3.}{(B)-1.}{(C)1.}{(D)3.}
+
+\Qn{8}已知 $P(A) = P(B) = \frac{2}{3}$ ，则 $P(A \mid B)$ 的最小可能值为
+\opts{(A) $\frac{1}{6}.$}{(B) $\frac{1}{4}.$}{(C) $\frac{1}{3}.$}{(D) $\frac{1}{2}.$}
+
+\Qn{9}已知随机变量 X 与 Y 都服从正态分布 $N(\mu, \sigma^{2})$ ，如果 $P\{\max(X, Y) > \mu\} = a (0 < a < 1)$ ，则 $P\{\min(X, Y) \leqslant \mu\} =$
+\opts{(A) $\frac{a}{2}.$}{(B) $1-\frac{a}{2}.$}{(C)a.}{(D)1-a.}
+
+\Qn{10}甲、乙两人各自独立地向同一目标重复射击两次, 已知每次射击甲命中目标的概率为 $p (0 < p < 1)$ , 乙命中目标的概率为 0.6, 则使甲、乙两人命中目标次数相等的概率达到最大的 $p$ 为
+\opts{(A) 0.6.}{(B) 0.7.}{(C) $\frac{7}{11}$ .}{(D) $\frac{8}{11}$ .}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}$\lim_{n\to \infty}(1 + \sin (\pi \sqrt{4n^2 + 2}))^n =$
+
+\Qn{12}函数 $z = z(x, y)$ 由方程 $2z - \ln z + \int_{x}^{y^{2}} e^{-t^{2}} dt = 2$ 确定，则 $\left. \frac{\partial^{2} z}{\partial x \partial y} \right|_{(0,0)} =$ \_\_\_\_ .
+
+\Qn{13}设正值函数 $f(x)$ 在 $[1, +\infty)$ 连续，则函数 $F(x) = \int_{1}^{x} \left[ \left( \frac{2}{x} + \ln x \right) - \left( \frac{2}{t} + \ln t \right) \right] f(t) dt$ 在 $[1, +\infty)$ 的最小值点是 x = \_\_\_\_.
+
+\Qn{14}设 $u = x^{2} + y^{2} - xyz$ ，则它在 $(1,1,1)$ 点沿梯度方向的方向导数为 \_\_\_\_.
+
+\Qn{15}设 $A = \begin{bmatrix} 1 & 2 & -1 & 1 \\ 0 & 1 & a & a - 1 \\ 1 & a & -2 & 1 \end{bmatrix}$ ，若 Ax = 0 的解空间是 1 维的向量空间，那么解空间的基是 \_\_\_\_.
+
+\Qn{16}袋中有 4 个球, 其中有 2 个白球和 2 个黑球, 从中任意取出 2 个球, 如果取出的 2 个球中恰好是 1 个白球和 1 个黑球就停止试验, 否则将这 2 个球放回袋中重新抽取 2 个球, 直到取到 1 个白球和 1 个黑球为止. 用 X 表示抽取次数, 则数学期望 EX = \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）(本题满分10分)
+
+求极限 $\lim_{x\to 0}\left[\frac{1}{x^2 + \int_0^x\sin t^3\mathrm{d}t} -\frac{1}{\tan^2x + \int_0^{x^2}\ln(1 + t)\mathrm{d}t}\right].$
+
+\Qn{19}（本题满分 12 分）设 $f(x), g(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且
+
+$$
+\int_ {0} ^ {1} f (x) \mathrm{d} x = 3 \int_ {\frac {2}{3}} ^ {1} f (x) \mathrm{d} x
+$$
+
+试证存在两个不同的点 $\xi, \eta \in (0,1)$ ，使得 $f'(\xi) = g'(\xi)[f(\eta) - f(\xi)]$ .
+
+\Qn{20}（本题满分 12 分）计算曲线积分 $I = \oint_{L}(y^{2} + z^{2})\mathrm{d}x + (z^{2} + x^{2})\mathrm{d}y + (x^{2} + y^{2})\mathrm{d}z$ ，其中 $L$ 是球面 $x^{2} + y^{2} + z^{2} = 2bx$ 与柱面 $x^{2} + y^{2} = 2ax(b > a > 0)$ 的交线 $(z\geqslant 0)$ ， $L$ 的方向规定为沿 $L$ 的方向运动时，从 $z$ 轴正向往下看，曲线 $L$ 所围球面部分总在左边.
+
+\Qn{21}（本题满分 12 分）设3阶实对称矩阵 $\mathbf{A}$ 的秩为 $2, \lambda_{1} = \lambda_{2} = 6$ 是 $\mathbf{A}$ 的二重特征值．若 $\alpha_{1} = (1, a, 0)^{\mathrm{T}}, \alpha_{2} = (2, 1, 1)^{\mathrm{T}}, \alpha_{3} = (0, 1, -1)^{\mathrm{T}}$ 都是矩阵 $\mathbf{A}$ 属于特征值6的特征向量.
+
+（I）求 $a$ 的值；
+
+（Ⅱ）求 A 的另一特征值和对应的特征向量；
+
+(Ⅲ) 若 $\boldsymbol{\beta}=(-2,2,-1)^{\mathrm{T}}$ ，求 $A^{n}\beta$ .
+
+\Qn{22}（本题满分 12 分）设二维正态随机变量 $(X,Y)$ 的概率密度为 $f(x,y)$ . 已知条件概率密度
+
+$$
+\begin{array}{r l} & {f _ {X | Y} (x \mid y) = A \mathrm{e} ^ {- \frac {2}{3} (x - \frac {y}{2}) ^ {2}}, - \infty <   x <   + \infty , \text {和}} \\ & {f _ {Y | X} (y \mid x) = B \mathrm{e} ^ {- \frac {2}{3} (y - \frac {x}{2}) ^ {2}}, - \infty <   y <   + \infty .} \end{array}
+$$
+
+求（Ⅰ）常数 A 和 B；
+
+(Ⅱ) X 和 Y 的边缘概率密度 $f_{X}(x)$ 和 $f_{Y}(y)$ ;
+
+(Ⅲ) $f(x,y)$ 和 $\rho_{XY}$ .
+
+<table><tr><td>考生编号</td><td></td></tr><tr><td>姓名</td><td></td></tr></table>
+
+\end{document}

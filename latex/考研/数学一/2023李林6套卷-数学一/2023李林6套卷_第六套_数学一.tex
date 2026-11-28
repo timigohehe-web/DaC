@@ -1,0 +1,164 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 李林 6 套卷 · 第六套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}设 $f(x)=\left\{\begin{aligned}&a\sqrt{x},&0\leqslant x\leqslant b,\\ &\ln x,&x>b\end{aligned}\right.$ 在 $(0,+\infty)$ 内可导，在 x=0 处右连续，则（）
+\opts{A. $a = \frac{1}{e}$ , b = e.}{B. $a = \frac{2}{e}$ , b = e.}{C. $a = \frac{2}{e}$ , b = 2e.}{D. $a = \frac{2}{e}$ , $b = e^{2}$ .}
+
+\Qn{2}设 $f(x)=\left\{\begin{aligned}&\frac{x\mathrm{e}^{\frac{1}{x}}}{1+\mathrm{e}^{\frac{1}{x}}},&x\neq0,\\ &0,&x=0,\end{aligned}\right.$ 则 x=0 是 $f'(x)$ 的 ( )
+\opts{A. 可去间断点.}{B. 跳跃间断点.}{C. 振荡间断点.}{D. 无穷间断点.}
+
+\Qn{3}设 $f(x)=\lim_{n\to\infty}\frac{-x+x\mathrm{e}^{nx}}{1+\mathrm{e}^{nx}}$ ，则 $F(x)=\int_{0}^{x}f(t)\mathrm{d}t$ 是
+\opts{A. 可导的偶函数.}{B. 可导的奇函数.}{C. 连续但不可导的偶函数.}{D. 连续但不可导的奇函数.}
+
+\Qn{4}设 $f(x,y)=\sqrt{x^{2}+y^{2}}$ ，则 $f(x,y)$ 在点 $(0,0)$ 处
+\opts{A. $f_{x}^{\prime}(0,0)$ 存在.}{B. 沿任一方向的方向导数存在.}{C. $f_{y}^{\prime}(0,0)$ 存在.}{D. 可微.}
+
+\Qn{5}设 $f'(x)$ 在 $[0,4]$ 上连续，曲线 $y = f'(x)$ 与 x = 0, y = 0, x = 4 围成如图 6-1 所示的三个区域，其面积 $S_{1}, S_{2}, S_{3}$ 满足 $S_{2} >$ x=4围成如图6-1所示的三个区域,其面积 $S_{1},S_{2},S_{3}$ 满足 $S_{2}>S_{1}>S_{3}$ ,则下列选项正确的是()A. $f(1)>f(3)>f(4)$ .B. $f(4)>f(3)>f(1)$ .C. $f(3)>f(4)>f(1)$ .D. $f(4)>f(1)>f(3)$ .
+
+\begin{center}\includegraphics[width=0.6\linewidth]{images/50bc8a02e187ece2f1953e9388aaf0ca0a9906b8e5c6c9fa2a2166aff6e65d7b.jpg}\end{center}  
+图6-1
+
+\Qn{6}设 $\{u_{n}\}$ 是单调减少的正值数列, 则下列级数中收敛的是 ( )
+\opts{A. $\sum_{n=1}^{\infty} (-1)^{n-1} u_{n}$ .}{B. $\sum_{n=1}^{\infty} \frac{u_{n}}{n}$ .}{C. $\sum_{n=1}^{\infty} \left(1 - \frac{u_{n+1}}{u_{n}}\right)$ .}{D. $\sum_{n=1}^{\infty} \frac{u_{n} - u_{n+1}}{\sqrt{u_{n}}}$ .}
+
+\Qn{7}设 A 是 $3 \times 4$ 实矩阵, $\lambda$ 是 $AA^{T}$ 仅有的非零特征值, 对应的特征向量为 $\alpha = (-1, 1, 1)^{\mathrm{T}}, k_{1}, k_{2}$ 为任意常数, 则方程组 $AA^{T}x = 0$ 的通解可为
+\opts{A. $k_{1}(1,1,0)^{\mathrm{T}} + k_{2}(1,-1,0)^{\mathrm{T}}$ .}{B. $k_{1}(-1,1,0)^{\mathrm{T}} + k_{2}(0,1,1)^{\mathrm{T}}$ .}{C. $k_{1}(-1,1,0)^{\mathrm{T}} + k_{2}(1,0,1)^{\mathrm{T}}$ .}{D. $k_{1}(1,1,0)^{\mathrm{T}} + k_{2}(1,0,1)^{\mathrm{T}}$ .}
+
+\Qn{8}设 $\boldsymbol{\alpha}_{1}=(a_{1},a_{2},a_{3})^{\mathrm{T}},\boldsymbol{\alpha}_{2}=(b_{1},b_{2},b_{3})^{\mathrm{T}},\boldsymbol{\alpha}_{3}=(c_{1},c_{2},c_{3})^{\mathrm{T}},\boldsymbol{\alpha}_{4}=(d_{1},d_{2},d_{3})^{\mathrm{T}}$ ，若三个平面 $a_{i}x+b_{i}y+c_{i}z=d_{i}(i=1,2,3,a_{i}^{2}+b_{i}^{2}+c_{i}^{2}\neq0)$ 两两互相垂直，则（）
+\opts{A. $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性相关.}{B. $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性无关.}{C. $\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4}$ 线性无关.}{D. $r(\boldsymbol{\alpha}_{1}, \boldsymbol{\alpha}_{2}, \boldsymbol{\alpha}_{3}) = r(\boldsymbol{\alpha}_{1}, \boldsymbol{\alpha}_{2}, \boldsymbol{\alpha}_{3}, \boldsymbol{\alpha}_{4}) < 3.$}
+
+\Qn{9}设事件 A, B, C 两两相互独立, $ABC = \varnothing$ , $P(A) = P(B) = P(C)$ , 且 A, B, C 至少有一个发生的概率为 $\frac{9}{16}$ , 则 $P(A) =$
+\opts{A. $\frac{1}{4}$ .}{B. $\frac{3}{4}$ .}{C. $\frac{1}{3}$ .}{D. $\frac{2}{3}$ .}
+
+\Qn{10}设总体 X 与 Y 均服从 $N(0, \sigma^{2})(\sigma > 0)$ , $X_{1}, X_{2}, \cdots, X_{n}$ 与 $Y_{1}, Y_{2}, \cdots, Y_{n}$ 分别为来自总体 X 与 Y 的两个相互独立的简单随机样本，其样本均值与样本方差分别为 $\overline{X}, S_{1}^{2}$ ; $\overline{Y}, S_{2}^{2}$ ，则下列选项中错误的是
+\opts{A. $\frac{\sqrt{n}(\overline{X}-\overline{Y})}{\sqrt{2}\sigma}\sim N(0,1).$}{B. $\frac{n(\overline{X}-\overline{Y})^{2}}{2\sigma^{2}}\sim\chi^{2}(1).$}{C. $\frac{(n-1)(S_{1}^{2}+S_{2}^{2})}{\sigma^{2}}\sim\chi^{2}(2n-2).$}{D. $\frac{n(\overline{X}-\overline{Y})^{2}}{S_{1}^{2}+S_{2}^{2}}\sim F(1,2n-1).$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 $f(x)=\ln\frac{x}{1+x}$ ，则 $f^{(n)}(1)=$ \_\_\_\_.
+
+\Qn{12}设 $y = f(x)$ 由参数方程 $\left\{ \begin{array}{l} x = t - \ln (1 + t), \\ y = t^3 + t^2 \end{array} \right.$ 确定，则 $\lim_{n \to \infty} \frac{f\left(\frac{2}{n}\right)}{\ln \frac{n+1}{n}} =$ \_\_\_\_.
+
+\Qn{13}设曲线的极坐标方程为 $r = \frac{1}{3\theta - \pi}$ , 则该曲线的斜渐近线方程为 \_\_\_\_.
+
+\Qn{14}设圆柱面 $\Sigma: x^{2} + y^{2} = 1 (0 \leqslant z \leqslant 1)$ ， $\Sigma$ 的密度 $\rho = 1$ ，则 $\Sigma$ 关于 z 轴的转动惯量为 \_\_\_\_.
+
+\Qn{15}设 A 是 3 阶可逆矩阵, $A^{-1}$ 的特征值为 1, 2, 3, $A_{11}$ , $A_{22}$ , $A_{33}$ 是 $|A|$ 的代数余子式, 则 $A_{11} + A_{22} + A_{33} =$ \_\_\_\_.
+
+\Qn{16}设二维总体 $(X, Y)$ 的概率密度为
+
+$$
+f (x, y) = \left\{ \begin{array}{l l} 2 \theta^ {- 2} \mathrm{e} ^ {- \frac {x + y}{\theta}}, & 0 <   x <   y <   + \infty , \\ 0, & \text {其他} \end{array} (\theta > 0), \right.
+$$
+
+$(X_{1},Y_{1}),(X_{2},Y_{2}),\cdots,(X_{n},Y_{n})$ 为 $(X,Y)$ 的一组简单随机样本，则 $\theta$ 的最大似然估计量 $\hat{\theta}=$ \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）(本题满分 10 分)
+
+设可微函数 $f(u,v)$ 满足 $\frac{\partial f}{\partial u} +\frac{\partial f}{\partial v} = (u + v)\mathrm{e}^{u - v}$ ，且 $f(0,v) = 0.$ 若 $u = x,v = x + y$
+
+(I) 求 $\frac{\partial f(x, x + y)}{\partial x}$ ;
+
+(Ⅱ) 求 $f(u,v)$ 的极值.
+
+\Qn{18}（本题满分 12 分）设数列 $\{a_{n}\}$ 在 $x\in (-\infty , + \infty)$ 内满足
+
+$$
+\sum_ {n = 1} ^ {\infty} (- 1) ^ {n} \frac {a _ {n}}{n + 2} x ^ {n + 2} + \sum_ {n = 0} ^ {\infty} (- 1) ^ {n + 1} a _ {n + 1} x ^ {n + 2} = - x - \mathrm{e} ^ {- x}.
+$$
+
+若 $S(0) = 0$ ，求 $\sum_{n=1}^{\infty} (-1)^n a_n x^{n+1}$ 的和函数 $S(x)$ 及 $a_n$ .
+
+\Qn{19}（本题满分 12 分）设曲面 $\Sigma: z = x^{2} + y^{2}$ 与平面 z = 1 所围均匀立体为 V，且在 $\Sigma$ 上使其切平面与 V 的质心距离最近的点的轨迹为 L.
+
+(I) 求 V 的质心坐标；
+
+（Ⅱ）求曲线 L，并计算 $I=\int_{L}x\,dy-y\,dx+z\,dz$ ，L 取逆时针方向.
+
+\Qn{20}（本题满分 12 分）（Ⅰ）证明：方程 $x = \mathrm{e}^{\sin^{n}x} (n = 1, 2, \cdots)$ 在 $\left(\frac{\pi}{2}, \mathrm{e}\right)$ 内有唯一的实根 $x_{n}$ ;
+（Ⅱ）计算 $\lim_{n\to\infty}\left(\frac{\pi\sin x_n}{2x_n}\right)^{\frac{1}{x_n-\frac{\pi}{2}}}$ .
+
+\Qn{21}（本题满分 12 分）设 $\mathbf{A} = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ 与 $\mathbf{B} = \begin{bmatrix} a & b & c \\ 0 & 1 & 0 \\ -1 & -2 & 4 \end{bmatrix}$ 相似.
+
+（Ⅰ）求 $a, b, c$ 的值；
+
+(Ⅱ) 求一个可逆矩阵 P, 使得 $P^{-1}AP = B$ ;
+
+（Ⅲ）求方程组 $(3E - A^{*})x = 0$ 的通解.
+
+\Qn{22}（本题满分 12 分）设 $X_{1}, X_{2}, X_{3}$ 相互独立，且均服从参数为 $\lambda (\lambda > 0)$ 的指数分布，记 $X = \min \{X_{1}, X_{2}\}, Y = X + X_{3}$ .
+
+(I) 求 X 的概率密度与 Y 的概率密度；
+
+（Ⅱ）若 $Y_{1}, Y_{2}, \cdots, Y_{n}$ 为总体 Y 的简单随机样本，求 $\lambda$ 的矩估计量.
+
+\end{document}

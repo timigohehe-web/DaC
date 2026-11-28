@@ -1,0 +1,165 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 李林 6 套卷 · 第一套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}当 $x \to 0^{+}$ 时，将 $\alpha = \tan x - x, \beta = \int_{0}^{x} (1 - \cos \sqrt{t}) \, dt, \gamma = \left(\frac{2 - x^{3}}{2}\right)^{x} - 1$ 排列起来，使后一个是前一个的高阶无穷小，则正确的排序是
+\opts{A. $\alpha, \beta, \gamma.$}{B. $\gamma, \beta, \alpha.$}{C. $\beta, \alpha, \gamma.$}{D. $\gamma, \alpha, \beta.$}
+
+\Qn{2}设 $f(x)=\left\{\begin{aligned}x^{2}+a,&x>0,\\ \mathrm{e}^{x},&x\leqslant0,\end{aligned}\right.$ 则 $F(x)=\int_{-1}^{x}f(t)\mathrm{d}t$ 在 x=0 处 ( )
+\opts{A. 极限存在但不连续.}{B. 连续但不可导.}{C. 可导.}{D. 是否可导与 a 的取值有关.}
+
+\Qn{3}设积分 $I=\int_{0}^{+\infty}\frac{\ln(1+x)}{x^{p}}dx$ 收敛，则
+\opts{A. 1 < p < 2.}{B. 0 < p < 2.}{C. 0 < p ≤ 1.}{D. p > 1.}
+
+\Qn{4}设 $f(x,y)=axy^{2}+byx^{2}$ 在点 $(1,1)$ 处沿 l=(0,1) 的方向导数取得最大值为 6，则
+\opts{A. a = 1, b = 2.}{B. a = -1, b = -2.}{C. a = 4, b = -2.}{D. a = -2, b = 4.}
+
+\Qn{5}设 f 可微，则曲面 $e^{2x-z} = f(\pi y - \sqrt{2}z)$ 上任意一点的切平面都平行于直线（）
+\opts{A. $\frac{x}{\sqrt{2}}=\frac{y}{\pi}=\frac{z}{2\sqrt{2}}.$}{B. $\frac{x}{\pi}=\frac{y}{2\sqrt{2}}=\frac{z}{2\pi}.$}{C. $\frac{x}{2\pi}=\frac{y}{\pi}=\frac{z}{\sqrt{2}}.$}{D. $\frac{x}{2\sqrt{2}}=\frac{y}{\sqrt{2}}=\frac{z}{\pi}.$}
+
+\Qn{6}设 $\{u_{n}\}$ 为正项数列, 级数 $\sum_{n=1}^{\infty}(-1)^{n-1}u_{n}$ 条件收敛, 则 $\sum_{n=1}^{\infty}(2u_{2n}-u_{2n-1})$ ( )
+\opts{A. 条件收敛.}{B. 绝对收敛.}{C. 发散.}{D. 敛散性不确定.}
+
+\Qn{7}设 $\mathbf{A} = \begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{pmatrix}$ 的秩为 3，则直线 $l_1: \frac{x - a_3}{a_1 - a_2} = \frac{y - b_3}{b_1 - b_2} = \frac{z - c_3}{c_1 - c_2}$ 与
+
+> （页眉）李林考研数学系列 考前冲刺6套卷（数学一）
+$l_{2}:\frac{x - a_{1}}{a_{2} - a_{3}} = \frac{y - b_{1}}{b_{2} - b_{3}} = \frac{z - c_{1}}{c_{2} - c_{3}}$ A.异面.B.重合.C.平行但不重合.D.交于一点.
+
+\Qn{8}方程 $yz + xz + xy = 0$ 表示的二次曲面为
+\opts{A. 单叶双曲面.}{B. 双叶双曲面.}{C. 圆锥面.}{D. 柱面.}
+
+\Qn{9}设 $X_{1}, X_{2}, \cdots, X_{n} (n > 1)$ 为来自总体 $N(\mu, \sigma^{2})(\sigma > 0)$ 的简单随机样本， $\overline{X} = \frac{1}{n} \sum_{i=1}^{n} X_{i}$ ，则相关系数 $\rho_{X_{1}\overline{X}} =$
+\opts{A. $\frac{1}{\sqrt{n}}$ .}{B. $\frac{1}{n}$ .}{C. $\frac{\sigma^{2}}{n}$ .}{D. $\frac{\sigma^{2}}{\sqrt{n}}$ .}
+
+\Qn{10}设随机变量 $X_{1}, X_{2}, \cdots, X_{n} (n > 1)$ 相互独立，且都服从参数 $\lambda = \frac{1}{2}$ 的泊松分布， $\Phi(x)$ 为标准正态分布函数，则 $\lim_{n\to\infty}P\left\{\frac{2\sum_{i=1}^{n}X_{i}-n}{2\sqrt{n}}\leqslant1\right\}=$
+\opts{A. $\Phi\left(\frac{1}{2}\right)$ .}{B. $\Phi(\sqrt{2})$ .}{C. $\Phi(\sqrt{3})$ .}{D. $\Phi(0)$ .}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 $f(x)=\arctan\frac{1+x}{1-x}$ ，n 为正整数，则 $f^{(2n+1)}(0)=$ \_\_\_\_.
+
+\Qn{12}级数 $\sum_{n=1}^{\infty}\int_{n}^{n+1}e^{-\sqrt{x}}dx=$ \_\_\_\_.
+
+\Qn{13}微分方程 $(1+y^{2})\mathrm{d}x+(x-\arctan y)\mathrm{d}y=0$ 的通解为 \_\_\_\_.
+
+\Qn{14}设曲线 $L: x^{2} + \frac{y^{2}}{2} = 1$ , 取顺时针方向, 则积分 $\int_{L} (2x^{2} + y^{2}) (|y| \mathrm{~d}x + x \mathrm{~d}y) =$ \_\_\_\_.
+
+\Qn{15}设 A 是 3 阶矩阵, $\alpha$ 为 3 维列向量, $P = (\alpha, A\alpha, A^{2}\alpha)$ 为可逆矩阵, $B = P^{-1}AP$ , 且 $A^{3}\alpha + 2A^{2}\alpha = 3A\alpha$ , 则行列式 $|A - E| =$ \_\_\_\_.
+
+\Qn{16}设总体 X 的概率密度为 $f(x)=\left\{\begin{aligned}(\theta-5)x^{\theta-6}, & 0 \leqslant x \leqslant 1, \\ 0, & \text{其他}, \end{aligned}\right.$ 其中 $\theta(\theta \geqslant 6)$ 为未知参数， $X_{1}, X_{2}, \cdots, X_{n}$ 为总体 X 的简单随机样本，则 $\theta$ 的最大似然估计量为 \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）(本题满分10分)
+
+设 $\lim_{x\to +\infty}\frac{\int_0^x t^2\mathrm{e}^{-t^2}\mathrm{d}t + a}{x\mathrm{e}^{-x^2}} = b$ ，求 $a,b$ 的值.
+
+\Qn{18}（本题满分 12 分）(本题满分12分)
+
+设 $f(x)$ 在 $[0,1]$ 上有二阶连续导数，且 $f(1)=f'(1)=0$ .
+
+（Ⅰ）证明： $\int_0^1 f(x)\mathrm{d}x = \frac{1}{2}\int_0^1 x^2 f''(x)\mathrm{d}x;$
+
+（Ⅱ）证明：存在不同的 $\xi, \eta \in (0,1)$ ，使得 $\xi^2 f''(\xi) = 2f'(\eta)(\xi - 1)$ .
+
+\Qn{19}（本题满分 12 分）设非零函数 $f(x)$ 有连续导数,且满足
+
+$$
+f ^ {\prime} (x) + 2 x f ^ {2} (x) = 0, f (0) = 1.
+$$
+
+(I) 求 $f(x)$ ;
+
+（Ⅱ）记 $a_{n} = \int_{-\infty}^{+\infty}[f(x)]^{n}\mathrm{d}x(n = 1,2,\dots)$ ，求幂级数 $\sum_{n = 1}^{\infty}\frac{a_{n + 1}}{a_n} x^n$ 的收敛域及和函数.
+
+\Qn{20}（本题满分 12 分）设直线段 L 过 $A(0, -1, 0)$ , $B(0, 0, -1)$ 两点，将 L 绕 z 轴旋转一周所得曲面记为 $S_{1}$ ，曲面 $S_{2}$ 为 $z = \sqrt{1 - x^{2} - y^{2}}$ , $S_{1}$ 与 $S_{2}$ 所围立体 V 的全表面为 S，取内侧，计算
+
+$$
+I = \iint_ {S} \frac {x \mathrm{d} y \mathrm{d} z + y \mathrm{d} z \mathrm{d} x + z \mathrm{d} x \mathrm{d} y}{(x ^ {2} + y ^ {2} + z ^ {2}) ^ {\frac {3}{2}}}.
+$$
+
+\Qn{21}（本题满分 12 分）设 $\mathbf{A} = (a_{ij})_{3\times 3}$ 是实对称矩阵， $a_{ii} = 0(i = 1,2,3). \pmb {\alpha} = (-1,1,1)^{\mathrm{T}}$ 满足
+
+$$
+(A + 2 E) \alpha = 0.
+$$
+
+（Ⅰ）求正交矩阵 Q，使得 $Q^{T}AQ = \Lambda$ ;
+
+(Ⅱ) 求正定矩阵 B, 使得 $A = B^{2} - 3E$ .
+
+\Qn{22}（本题满分 12 分）设随机变量 $X_{1}$ 与 $X_{2}$ 相互独立，且均服从 $N(0,1)$ . $X_{3}$ 的分布律为 $P\{X_{3} = -1\} = \frac{1}{4}, P\{X_{3} = 1\} = \frac{3}{4}$ ，且 $X_{1}$ 与 $X_{3}$ 相互独立.
+
+(I) 求 $Z = X_{1}X_{3}$ 的概率密度 $f_{Z}(z)$ ;
+
+(Ⅱ) 求 $X_{1}$ 与 Z 的相关系数；
+
+(Ⅲ) $(X_{1}+X_{2})^{2}$ 与 $(X_{1}-X_{2})^{2}$ 是否相互独立?说明理由.
+
+\end{document}

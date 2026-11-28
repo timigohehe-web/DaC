@@ -1,0 +1,154 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{1.3em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.98}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+
+\twocolumn[\Hone{2023 永乐 6 套卷 · 第二套（数学一）}]
+
+\Htwo{一、选择题：1～10 小题，每小题 5 分，共 50 分。}
+
+\Qn{1}已知当 $x \to 0$ 时， $(1 + x^{2})^{\frac{1}{x^{2}}} - e$ 与 $a \ln^{n}(x + \sqrt{1 + x^{2}})$ 是等价无穷小，则
+\opts{(A)a = e, n = 2.}{(B) $a=-\frac{1}{2}e,n=2.$}{(C) $a=e,n=3.$}{(D) $a=-\frac{1}{2}e,n=3.$}
+
+\Qn{2}已知反常积分 $\int_{0}^{+\infty}\frac{\ln(1+x^{2})}{x^{\alpha}}dx$ 收敛，则
+\opts{(A) $0<\alpha<2.$}{(B) $1<\alpha<2.$}{(C) $2<\alpha<3.$}{(D) $1<\alpha<3.$}
+
+\Qn{3}设函数 $f(x)$ 连续，且 $\lim_{x\to0}\frac{\ln(1+x)+f(x)}{1-\cos x}=1, F(x)=\int_{0}^{x^{2}}f(t)\mathrm{d}t$ ，则
+\opts{(A) $F''(0)$ 不存在.}{(B) $F''(0)$ 存在但不为零.}{(C) $F(x)$ 在 x=0 处取极大值.}{(D) $F(x)$ 在 x=0 处取极小值.}
+
+\Qn{4}设 $\sum_{n=1}^{\infty}\frac{(x-a)^{n}}{n}$ 在 x=-2 处条件收敛，则 $\sum_{n=1}^{\infty}n^{2}(x-a)^{n}$ 在 $x=\ln\frac{1}{2}$ 处
+\opts{(A) 绝对收敛.}{(B) 条件收敛.}{(C) 必发散.}{(D) 敛散性不确定.}
+
+\Qn{5}已知 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 是 4 元非齐次线性方程组 Ax = b 的 3 个解，且 $r(A) = 3$ . 若 $\alpha_{1} + \alpha_{2} = (5, 9, 3, 2)^{\mathrm{T}}, \alpha_{2} - 2\alpha_{3} = (8, 13, -12, 6)^{\mathrm{T}}$ , k 是任意常数，则方程组 Ax = b 的通解是
+\opts{(A) $\frac{1}{2}\begin{bmatrix}5\\ 9\\ 3\\ 2\end{bmatrix}+k\begin{bmatrix}8\\ 13\\ -12\\ 6\end{bmatrix}.$}{(B) $\begin{bmatrix}-8\\ -13\\ 12\\ -6\end{bmatrix}+k\begin{bmatrix}3\\ 5\\ -3\\ 2\end{bmatrix}.$}{(C) $\begin{bmatrix}13\\ 22\\ -9\\ 8\end{bmatrix}+k\begin{bmatrix}8\\ 13\\ -12\\ 6\end{bmatrix}.$}{(D) $\begin{bmatrix}5\\ 9\\ 3\\ 2\end{bmatrix}+k\begin{bmatrix}3\\ 5\\ -3\\ 2\end{bmatrix}.$}
+
+\Qn{6}已知 $\alpha, \beta, \gamma_{1}, \gamma_{2}, \gamma_{3}$ 均为 4 维列向量，若 $|A| = |\alpha, \gamma_{1}, \gamma_{2}, \gamma_{3}| = 3, |B| = |\beta, \gamma_{1}, \gamma_{2}, \gamma_{3}| = 1$ ，则 $|A + 2B| =$
+\opts{(A)135.}{(B)45.}{(C)15.}{(D)81.}
+
+\Qn{7}设 A 为 3 阶实对称矩阵, 将 A 第 1 行元素乘 2 得到矩阵 B, 再将矩阵 B 第 1 列元素乘 2 得到矩阵 C, 则矩阵 A 与矩阵 C
+\opts{(A) 合同但不相似.}{(B) 相似但不合同.}{(C) 合同且相似.}{(D) 不相似也不合同.}
+
+\Qn{8}已知随机变量 $(X, Y)$ 服从二维正态分布，且 EX = 0, DX = 1, EY = 0, DY = 4, X 与 Y 的相关系数 $\rho = \frac{1}{2}$ ，已知在 Y = y 的条件下，随机变量 X 也服从正态分布，则该分布必为
+\opts{(A) $N(0,1)$ .}{(B) $N(0,4)$ .}{(C) $N(\frac{1}{4}y,4)$ .}{(D) $N(\frac{1}{4}y,\frac{3}{4})$ .}
+
+\Qn{9}已知随机变量 X 和 Y 相互独立，且均服从参数为 1 的指数分布，则 $P\{\max(X,Y) \geqslant 1\} =$
+\opts{(A) $e^{-2}$ .}{(B) $e^{-1}$ .}{(C) $(2-e^{-1})e^{-1}$ .}{(D) $(1-e^{-1})e^{-1}$ .}
+
+\Qn{10}设随机变量 $X_{1}, X_{2}, \cdots, X_{n} (n \geqslant 2)$ 相互独立，且均服从泊松分布 $P(\lambda) (\lambda > 0)$ . 记 $\overline{X}_{1} = \frac{1}{n} \sum_{i=1}^{n} X_{i}$ 和 $\overline{X}_{2} = \frac{1}{n-1} \sum_{i=1}^{n-1} X_{i} + \frac{1}{n} X_{n}$ ，则有
+\opts{(A) $E(\overline{X}_{1})>E(\overline{X}_{2}),D(\overline{X}_{1})>D(\overline{X}_{2}).$}{(B) $E(\overline{X}_{1})>E(\overline{X}_{2}),D(\overline{X}_{1})<D(\overline{X}_{2}).$}{(C) $E(\overline{X}_{1})<E(\overline{X}_{2}),D(\overline{X}_{1})>D(\overline{X}_{2}).$}{(D) $E(\overline{X}_{1})<E(\overline{X}_{2}),D(\overline{X}_{1})<D(\overline{X}_{2}).$}
+
+\Htwo{二、填空题：11～16 小题，每小题 5 分，共 30 分。}
+
+\Qn{11}设 $f(x,y)=\left\{\begin{aligned}xy\frac{x^{2}-y^{2}}{x^{2}+y^{2}},&(x,y)\neq(0,0),\\ 0,&(x,y)=(0,0),\end{aligned}\right.$ 则 $f_{xy}^{\prime\prime}(0,0)=$ \_\_\_\_.
+
+\Qn{12}设 $\Omega$ 为区域 $x^{2} + y^{2} + z^{2} \leqslant 1$ ，则 $\iiint_{\Omega} \left( \frac{x^{2}}{a^{2}} + \frac{y^{2}}{b^{2}} + \frac{z^{2}}{c^{2}} \right) \, dv =$ \_\_\_\_ .
+
+\Qn{13}函数 $u = x^{2} + y^{2} + 2z^{2}$ 在点 $P(1,1,\sqrt{2})$ 处沿曲线 $\left\{\begin{aligned}x^{2}+y^{2}+z^{2}&=4\\ x^{2}+y^{2}&=2x\end{aligned}\right.$ 在该点处指向 x 轴正向一侧切线方向的方向导数为 \_\_\_\_.
+
+\Qn{14}方程 $3xyy'(x)+x^{2}+y^{2}=0$ 的通解为 \_\_\_\_.
+
+\Qn{15}设 $A = \begin{pmatrix} 1 & 1 & 2 \\ 0 & c & 0 \\ 0 & 0 & 2 \end{pmatrix}$ 有二重特征值，且能对角化，则 c = \_\_\_\_.
+
+\Qn{16}设二维随机变量 $(X,Y)$ 服从正态分布 $N(1,-2;\sigma^{2},\sigma^{2};0)$ ，则 $P\{XY<2-2X+Y\}=$ \_\_\_\_.
+
+\Htwo{三、解答题：17～22 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。}
+
+\Qn{17}（本题满分 10 分）(本题满分10分)
+设 $f(x)$ 在 $x_{0}$ 点某邻域内连续可微，记 $x_{n}=f\left(x_{0}+\frac{1}{n^{2}}\right)+f\left(x_{0}+\frac{2}{n^{2}}\right)+\cdots+f\left(x_{0}+\frac{n}{n^{2}}\right)-nf(x_{0})$ .
+（Ⅰ）证明： $\lim_{n\to\infty}x_n=\frac{1}{2}f'(x_0)$ ;
+（Ⅱ）求 $\lim_{n\to\infty}\left(\sin\frac{1}{n^{2}}+\sin\frac{2}{n^{2}}+\cdots+\sin\frac{n}{n^{2}}\right)$ .
+
+\Qn{18}（本题满分 12 分）(本题满分12分)
+
+设 L 为闭曲线 $x^{2} + y^{2} = 1$ , n 为 L 的外法线向量, D 为 L 所围成的闭区域, 函数 $u(x, y) = \varphi(r)$ , $r = \sqrt{x^{2} + y^{2}}$ , 其中 $\varphi(r)$ 有二阶连续导数.
+
+（I）证明： $\oint_{L}\frac{\partial u}{\partial\pmb{n}}\mathrm{d}s = \iint_{D}\left(\frac{\partial^{2}u}{\partial x^{2}} +\frac{\partial^{2}u}{\partial y^{2}}\right)\mathrm{d}x\mathrm{d}y;$
+
+（Ⅱ）若 $\varphi''(r)+\frac{1}{r}\varphi'(r)=\mathrm{e}^{r^{2}}$ ，计算积分 $\oint_{L}\frac{\partial u}{\partial n}ds.$
+
+\Qn{19}（本题满分 12 分）设函数 $f(x,y,z)$ 在区域 $\Omega = \{(x,y,z) | x^2 + y^2 + z^2 \leqslant 1\}$ 上具有连续一阶偏导数，且满足 $\frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} = \sqrt{x^2 + y^2 + z^2}$ . 计算
+
+$$
+I = \iiint_ {\Omega} \left(x \frac {\partial f}{\partial x} + y \frac {\partial f}{\partial y} + z \frac {\partial f}{\partial z}\right) \mathrm{d} x \mathrm{d} y \mathrm{d} z.
+$$
+
+\Qn{20}（本题满分 12 分）(本题满分 12 分)
+
+设 $a_0 = 1, a_{n+1} = -\left(1 + \frac{1}{n+1}\right)a_n, (n \geqslant 0)$ .
+
+（I）证明：当 $|x| < 1$ 时，幂级数 $\sum_{n=0}^{\infty} a_n x^n$ 收敛；
+
+（Ⅱ）求该幂级数的和函数 $S(x)$ .
+
+\Qn{21}（本题满分 12 分）(本题满分12分)
+
+若对矩阵 $A = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & 1 \\ 2 & -1 & 1 \end{pmatrix}$ 施以初等列变换得矩阵 $B = \begin{pmatrix} -1 & -2 & -1 \\ 2 & 2 & 2 \\ 0 & -2 & 0 \end{pmatrix}$ ，求满足 AP = B 的所有可逆矩阵 P.
+
+\Qn{22}（本题满分 12 分）(本题满分12分)
+
+已知随机变量 $X_{1}, X_{2}, X_{3}, X_{4}$ 相互独立， $X_{1}$ 与 $X_{2}$ 都在区间 $(0,1)$ 上服从均匀分布， $X_{3}$ 与 $X_{4}$ 都服从参数为 $\frac{1}{2}$ 的0—1分布，记 $Y = X_{1} + X_{2} + X_{3}X_{4}$ ，求 $Y$ 的分布函数 $F_{Y}(y)$ 及概率密度 $f_{Y}(y)$ .
+
+<table><tr><td>考生编号</td><td></td></tr><tr><td>姓名</td><td></td></tr></table>
+
+\end{document}
