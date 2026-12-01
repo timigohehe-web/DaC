@@ -19,13 +19,8 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: |
-            latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第一套_数学一.tex
-            latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第二套_数学一.tex
-            latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第三套_数学一.tex
-            latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第四套_数学一.tex
-            latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第1套_数学一.tex
-            latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第2套_数学一.tex
-            latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第3套_数学一.tex
+            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越数一_一.tex
+            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越数一_三.tex
           compiler: latexmk
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
