@@ -1,16 +1,16 @@
 % !TEX program = xelatex
 \documentclass[9pt,a4paper,twocolumn]{ctexart}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=1.1cm,top=1.0cm,bottom=1.15cm]{geometry}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 
-\setlength{\columnsep}{1.3em}
+\setlength{\columnsep}{0.9em}
 \setlength{\columnseprule}{0.3pt}
 
-\pagestyle{fancy}
+\pagestyle{empty}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -26,9 +26,9 @@
 \newif\ifjustheading
 \justheadingfalse
 
-\linespread{0.98}
-\setlength{\abovedisplayskip}{1.5pt}
-\setlength{\belowdisplayskip}{1.5pt}
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
 \setlength{\abovedisplayshortskip}{1pt}
 \setlength{\belowdisplayshortskip}{1pt}
 \allowdisplaybreaks
@@ -60,14 +60,15 @@
 
 % ---- 标题 ----
 \newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
-\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.3em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
 
 % ---- 题目 ----
-\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}{\scriptsize［#2］}\hspace{0.15em}}
-\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.25em plus 0.25em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}{\scriptsize［#2］}\hspace{0.15em}}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
 
 \begin{document}
 \raggedright
+\fontsize{7pt}{8.2pt}\selectfont
 
 \twocolumn[\Hone{2027 考研数学终极预测 4 套卷 · 第四套（数学一）}]
 
@@ -104,7 +105,7 @@
 \opts{A. 若 $P(A) > 0$，则 $P(B|A) \geqslant 1 - \dfrac{P(\overline{B})}{P(A)}$}{B. 若 $0 < P(A) < 1,\ 0 < P(B) < 1,\ P(A|B) > P(A|\overline{B})$，则 $P(B|A) > P(B|\overline{A})$}{C. 若 $0 < P(A) < 1,\ P(B) > 0,\ P(A|B) = 1$，则 $P(\overline{B}|\overline{A}) = 1$}{D. 若 $P(B) > 0$，则 $P(A|B) \leqslant \dfrac{P(A) + P(B) - 1}{P(B)}$}
 
 \Qn{9}设 $X_1, X_2, \cdots, X_n$ 为来自总体 $X \sim N(0,1)$ 的简单随机样本，$\Phi(x)$ 为 $N(0,1)$ 的分布函数，则下列选项中正确的是（　）。
-\opts{A. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - n}{\sqrt{n}} \leqslant x\right\} = \Phi(x)$}{B. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sqrt{2}\left(\sum\limits_{i=1}^{n} X_i^2 - n\right)}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{C. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{D. $\displaystyle\lim_{n \to \infty} P\left\{\frac{\sum\limits_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{2n}} \leqslant x\right\} = \Phi(x)$}
+\opts{A. $\lim_{n \to \infty} P\left\{\frac{\sum_{i=1}^{n} X_i^2 - n}{\sqrt{n}} \leqslant x\right\} = \Phi(x)$}{B. $\lim_{n \to \infty} P\left\{\frac{\sqrt{2}(\sum_{i=1}^{n} X_i^2 - n)}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{C. $\lim_{n \to \infty} P\left\{\frac{\sum_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{n}} \leqslant 2x\right\} = \Phi(x)$}{D. $\lim_{n \to \infty} P\left\{\frac{\sum_{i=1}^{n} X_i^2 - \sqrt{2}n}{\sqrt{2n}} \leqslant x\right\} = \Phi(x)$}
 
 \Qn{10}设 $X_1, X_2, \cdots, X_n$ 为来自总体 $X$ 的简单随机样本，$X$ 的概率分布为 $P\{X = k\} = \dfrac{-\theta^k}{k\ln(1-\theta)} \ (k=1,2,\cdots) \ (0 < \theta < 1)$，$\theta$ 为未知参数，$A_1 = \dfrac{1}{n}\sum\limits_{i=1}^{n} X_i,\ A_2 = \dfrac{1}{n}\sum\limits_{i=1}^{n} X_i^2$ 分别为样本的 $1, 2$ 阶原点矩，则可作为 $\theta$ 的矩估计量的是（　）。
 \opts{A. $\hat{\theta} = 1 - \dfrac{A_1}{A_2}$}{B. $\hat{\theta} = 1 - \dfrac{A_2}{A_1}$}{C. $\hat{\theta} = 1 + \dfrac{A_1}{A_2}$}{D. $\hat{\theta} = 1 + \dfrac{A_2}{A_1}$}
