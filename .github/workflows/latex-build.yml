@@ -19,8 +19,8 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: |
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越数一_一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越数一_三.tex
+            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第五套_数学一.tex
+            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第七套_数学一.tex
           compiler: latexmk
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
