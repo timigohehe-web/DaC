@@ -15,21 +15,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find all .tex files
-        id: find_tex
-        run: |
-          # 找到 latex/ 下所有 .tex 文件
-          TEX_FILES=$(find latex/ -name '*.tex' -type f)
-          echo "Found .tex files:"
-          echo "$TEX_FILES"
-          echo "tex_files<<EOF" >> $GITHUB_OUTPUT
-          echo "$TEX_FILES" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
-
       - name: Compile all LaTeX documents
         uses: xu-cheng/latex-action@v3
         with:
-          # 需要编译的 tex（换行分隔，多个文件同时编译）
           root_file: |
             latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第一套_数学一.tex
             latex/考研/数学一/李林终极预测4套卷-数学一/2027李林终极预测4套卷_第二套_数学一.tex
@@ -38,40 +26,6 @@ jobs:
             latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第1套_数学一.tex
             latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第2套_数学一.tex
             latex/考研/数学一/epslon-delta-3套卷-数学一/2027_epslon-delta_第3套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第一套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第二套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第三套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第四套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第五套_数学一.tex
-            latex/考研/数学一/李林六套卷-数学一/2027李林六套卷_第六套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第一套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第二套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第三套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第四套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第五套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第六套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第七套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第八套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第九套_数学一.tex
-            latex/考研/数学一/2025合工大超越-数学一/2025合工大超越_第十套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第一套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第二套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第三套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第四套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第五套_数学一.tex
-            latex/考研/数学一/2023李林6套卷-数学一/2023李林6套卷_第六套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第一套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第二套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第三套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第四套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第五套_数学一.tex
-            latex/考研/数学一/2023永乐6套卷-数学一/2023永乐6套卷_第六套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第一套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第二套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第三套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第四套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第五套_数学一.tex
-            latex/考研/数学一/2025李林6套卷-数学一/2025李林6套卷_第六套_数学一.tex
           compiler: latexmk
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
@@ -81,7 +35,6 @@ jobs:
         run: |
           mkdir -p output
           find latex/ -name '*.pdf' -exec cp {} output/ \;
-          echo "=== Compiled PDFs ==="
           ls -lh output/
 
       - name: Upload PDFs as Artifacts
