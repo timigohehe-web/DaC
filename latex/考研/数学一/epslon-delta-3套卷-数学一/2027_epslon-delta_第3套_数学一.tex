@@ -1,0 +1,155 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 ε-δ 3+1 套卷（数学一）· 第3套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}已知 $\alpha_{1} = \int_{0}^{y} \int_{0}^{\ln(1 + x)} \left[ (3 + 2\tan v)^{v} - 3^{v} \right] \mathrm{d}v \mathrm{~d}u$ ， $\alpha_{2} = \int_{0}^{y} \int_{1 - \cos x}^{\sin x} (\mathrm{e}^{v^{2}} - 1) \mathrm{d}v \mathrm{~d}u$ ，当 $x^{2} + y^{2} \to 0$ 时（ $xy \neq 0$ ）， $\alpha_{1}$ 是 $\alpha_{2}$ 的（）A. 等价无穷小量 B. 低阶无穷小量 C. 高阶无穷小量 D. 同阶但非等价无穷小量
+
+\Qn{2}设区域 $D = \{(x, y) \mid x^2 + y^2 \geqslant x^4 + y^4\}$ ， $a > 2$ ，则 $I = \iint_{D} \left( \frac{x}{a + x^5} + \frac{y}{a - y^5} \right) \mathrm{d}\sigma$ 的值（）A. 大于0 B. 等于0 C. 小于0 D. 无法确定
+
+\Qn{3}设函数 $f(x)$ 在 $[0, +\infty)$ 上二阶可导，且 $f(0) = 0$ . 下列命题中，正确的个数为（）
+
+\textcircled{\scriptsize 1} 若在 $(0, +\infty)$ 上恒有 $f''(x) < 0$ ，则 $\frac{f(x)}{x}$ 在 $(0, +\infty)$ 上单调减少；
+\textcircled{\scriptsize 2} 若 $\frac{f(x)}{x}$ 在 $(0,1]$ 上单调减少，则在 $(0,1]$ 上恒有 $f''(x) \leqslant 0$ ;
+\textcircled{\scriptsize 3} 若 $\lim_{x\to+\infty}\frac{f(x)}{x}$ 存在，则 $\lim_{x\to+\infty}f'(x)$ 存在；
+\textcircled{\scriptsize 4} 若在 $(0, +\infty)$ 上恒有 $f''(x) < 0$ ，且 $\lim_{x\to+\infty}\frac{f(x)}{x}$ 存在，则 $\lim_{x\to+\infty}f'(x)$ 存在.
+A. 1 B. 2 C. 3 D. 4
+
+\Qn{4}设数列 $\{a_{n}\}$ 满足 $\prod_{k=1}^{n} a_{k} = \sum_{k=1}^{n} a_{k}, a_{1} = 2$ ，则（）
+A. $\lim_{n \to \infty} a_{n} = 1$ B. $\lim_{n \to \infty} a_{n}$ 不存在 C. $\lim_{n \to \infty} a_{n} = 0$ D. $\lim_{n \to \infty} a_{n} > 1$
+
+\Qn{5}已知三阶方阵 $A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}$ ， $B = \begin{pmatrix} a_{22} & a_{21} & a_{23} \\ a_{12} & a_{11} & a_{13} \\ a_{32} & a_{31} & a_{33} \end{pmatrix}$ ，则 A 与 B （）
+
+A. 合同但不相似    B. 相似但不合同    C. 既不合同也不相似    D. 既合同也相似
+
+\Qn{6}设 $\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4}$ 均是四维非零向量， $A = (\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4})$ ，且 Ax = 0 的通解为 $k(1, 0, 1, 0)^{\mathrm{T}}$ ，其中 k 为任意常数，则下列向量组：
+\textcircled{\scriptsize 1} $\alpha_{1}, \alpha_{2}, \alpha_{3};$ \textcircled{\scriptsize 2} $\alpha_{1} + \alpha_{2}, \alpha_{2} + \alpha_{4}, \alpha_{4} + \alpha_{1};$ \textcircled{\scriptsize 3} $\alpha_{1} + \alpha_{2}, \alpha_{2} + \alpha_{3}, \alpha_{3} + \alpha_{4}, \alpha_{4} + \alpha_{1};$ \textcircled{\scriptsize 4} $\alpha_{2}, \alpha_{3}, \alpha_{4};$ ⑤ $\alpha_{1}, \alpha_{2}, \alpha_{4}.$ 可作为 $A^{*}x=0$ 基础解系的向量组的个数为（）
+A. 1 个 B. 2 个 C. 3 个 D. 4 个
+
+\Qn{7}设 $\pmb{\alpha}_{1},\pmb{\alpha}_{2}$ 为线性无关的 $n$ 维向量，在空间直角坐标系 $O - xyz$ 中，关于 $x,y,z$ 的方程 $x(\pmb {\alpha}_1 + \lambda \pmb {\alpha}_2) + y(\lambda \pmb {\alpha}_1 + \pmb {\alpha}_2) + z(\pmb {\alpha}_1 + \pmb {\alpha}_2) = \pmb {\alpha}_1 + \pmb {\alpha}_2$
+
+所表示的空间图形（）
+A. 对任意 $\lambda$ ，均为不过原点的直线
+B. 当 $\lambda = -1$ 时为不过原点的平面，当 $\lambda \neq -1$ 时为不过原点的直线
+C. 当 $\lambda = 1$ 时为过原点的平面，当 $\lambda \neq 1$ 时为过原点的直线
+D. 当 $\lambda = 1$ 时为不过原点的平面，当 $\lambda \neq 1$ 时为不过原点的直线
+
+\Qn{8}设随机变量 $X$ 与 $Y$ 相互独立，且 $X \sim N(1,4)$ ， $Y \sim P(2)$ ，令 $U = 2X + Y$ ， $V = X - Y$ ，则下列说法中错误的是（）A. $\operatorname{Cov}(U, V) = 6$ B. $E(UV) = 1$ C. $\rho_{UV} = \frac{\sqrt{3}}{3}$ D. $E(U^2 - V^2) = 27$
+
+\Qn{9}设总体 $X \sim N(\mu, \sigma^{2})$ ，其中 $\mu, \sigma$ 为常数， $X_{1}, X_{2}, \cdots, X_{n}$ 为来自总体 X 的简单随机样本，则当 $n \to \infty$ 时， $Y_{n} = \frac{1}{n} \sum_{i=1}^{n} X_{i}^{3}$ 依概率收敛于（）
+
+A. $\mu^{3}$ B. $\sigma^{3}$ C. $\mu^{3} + 3\mu\sigma^{2}$ D. $\mu^{3} + 3\mu^{2}\sigma^{3}$
+
+\Qn{10}设总体 $X$ 服从分布 $N(\mu,4)$ ，由它的一个容量为 25 的样本测得其样本均值 $\overline{X} = 10$ ，现以 0.05 的显著性水平进行假设检验，则以下假设中将被拒绝的一个是（） $(\Phi(1.96) = 0.975)$ A. $H_0: \mu = 9$ B. $H_0: \mu = 9.5$ C. $H_0: \mu = 10$ D. $H_0: \mu = 10.5$
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}设 $f(x)$ 在 $x = 0$ 处可导，且 $f'(0) \neq 0$ ，则 $\lim_{x \to 0} \frac{f(x) e^x - f(0)}{f(x) \cos x - f(0)} =$ \bk.
+
+\Qn{12}当 $x \geqslant 0, y \geqslant 0, x + y \geqslant 1$ 时， $x^2 + y^2 \leqslant k e^{x + y}$ 恒成立，则 $k$ 的取值范围是 \bk.
+
+\Qn{13}设 $a_{n}=\frac{2}{\pi}\int_{0}^{\pi}x^{2}\cos nx\,dx,\quad n=0,1,2,\cdots$ ，则 $\sum_{n=0}^{\infty}(-1)^{n}a_{n}=$ \bk.
+
+\Qn{14}设连续函数 $f(x)$ 满足 $\int_{0}^{1} f(x) \, \mathrm{d}x = \frac{1}{2}$ ， $\varphi(x) = \int_{0}^{\frac{1}{x}} \left[ \int_{0}^{x^2} f(u + v - 1) \, \mathrm{d}u \right] \, \mathrm{d}v$ ，则 $\varphi'(1) =$ \bk.
+
+\Qn{15}已知二次型 $f(x_{1}, x_{2}, x_{3}) = x_{1}^{2} + x_{2}^{2} + 5x_{3}^{2} + 2tx_{1}x_{2} - 2x_{1}x_{3} + 4x_{2}x_{3}$ 是正定二次型，则 t 的取值范围是 \bk.
+
+\Qn{16}设 $X$ 的密度函数为 $f(x) = A\mathrm{e}^{-\frac{1}{2} x^2 + Bx} (-\infty < x < +\infty)$ ，且 $E(X) = D(X)$ ，则 $E(X\mathrm{e}^{-2X}) = \underline{\hspace{2cm}}$ 。
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}（本题满分10分）设函数 $f(x)$ 在 $[0, +\infty)$ 上连续， $\lim_{x \to +\infty} \frac{f(x)}{x} = 1$ ，求 $\lim_{x \to 0^+} x^2 \int_0^{f\left(\frac{1}{x}\right)} \left([t] + \frac{1}{2}\right) \mathrm{d}t.$
+
+\Qn{18}（本题满分12分）设 $f(u)$ 连续， $g(x,y) = \int_{y}^{x} f\left(\frac{t}{x}\right) \mathrm{d}t$ ， $x^2\left(\frac{\partial^2 g}{\partial x^2} + \frac{\partial^2 g}{\partial y^2}\right) + y = 0$ ，且 $f(0) = 0$ .
+
+(1) 求 $\frac{\partial^2 g}{\partial x^2}, \frac{\partial^2 g}{\partial y^2}$ ;
+
+(2) 求 $g(x, y)$ .
+
+\Qn{19}（本题满分12分）设 $\Sigma$ 是过原点的直线 $l_{1}:\left\{ \begin{array}{ll}x = 0,\\ y = z \end{array} \right.$ 绕直线 $l_{2}:\left\{ \begin{array}{ll}x = t,\\ y = 2t,\\ z = 2t \end{array} \right.$ 旋转一周得到的曲面.记 $\Sigma_1$ 为 $\Sigma$ 位于平面 $x + 2y + 2z = 0$ 与平面 $x + 2y + 2z = 1$ 之间的部分，取外侧，计算曲面积分
+
+\[
+I = \iint_ {\Sigma_ {1}} z \mathrm{d} x \mathrm{d} y + y \mathrm{d} z \mathrm{d} x + (x + 1) \mathrm{d} y \mathrm{d} z.
+\]
+
+\Qn{20}（本题满分 12 分）
+(1) 设 $\alpha > 0, \beta > 0, \alpha + \beta = 1$ ，证明：对任意的 $x > 0, y > 0$ ，均有 $\alpha x + \beta y \geqslant x^{\alpha} y^{\beta}$ ;
+
+(2) 设 $a > 0$ , $x_{1} \geqslant a^{\frac{1}{p}}$ , $x_{n+1} = \frac{p-1}{p} x_{n} + \frac{a}{p} x_{n}^{1-p}$ , $p$ 为正整数, 证明: $\lim_{n \to \infty} x_{n}$ 存在, 并求其值.
+
+\Qn{21}（本题满分12分）设矩阵 $A = \begin{pmatrix} -4 & 2 & 10\\ -4 & 3 & a\\ -3 & 1 & 7 \end{pmatrix}$ ， $B = \begin{pmatrix} 2 & 1 & 0\\ 0 & 2 & 1\\ 0 & 0 & 2 \end{pmatrix}$ ， $\alpha_{1}$ 是 $A$ 的三重特征值所对应的特征向量.
+
+(1) 若 $\pmb{\alpha}_{2},\pmb{\alpha}_{3}$ 满足 $\left\{ \begin{array}{ll} (A - 2E)\pmb{\alpha}_{2} = \pmb{\alpha}_{1},\\ (A - 2E)\pmb{\alpha}_{3} = \pmb{\alpha}_{2}, \end{array} \right.$ 求出所有满足要求的 $\pmb{\alpha}_{2}$ 和 $\pmb{\alpha}_{3}$
+
+(2) 是否存在可逆矩阵 $\pmb{P}$ , 使得 $P^{-1}AP = B$ ? 若存在, 求出矩阵 $\pmb{P}$ ; 若不存在, 说明理由.
+
+\Qn{22}（本题满分 12 分）设某地区在一年内发生一般性交通事故的次数 X 和发生重大交通事故的次数 Y 相互独立，且分别服从参数为 $\lambda_{1}$ 和 $\lambda_{2}$ 的泊松分布。试求在一年内共发生了 $n (n \geqslant 0)$ 次交通事故的条件下，重大交通事故 Y 的条件概率分布。
+
+\end{document}

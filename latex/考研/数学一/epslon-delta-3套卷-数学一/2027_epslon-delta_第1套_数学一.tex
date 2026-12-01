@@ -1,0 +1,173 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.04em}\hangindent=1.2em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.06em}\begingroup
+  \setlength{\tabcolsep}{0.3em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.3em}%
+  \ifdim\optMax>\optColW
+    \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+  \else
+    \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 ε-δ 3+1 套卷（数学一）· 第1套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}已知 $f(x)=\int_{0}^{x}\frac{\ln(1+t^{2})}{1+\int_{0}^{t}\mathrm{e}^{-s^{2}}\mathrm{d}s}\mathrm{d}t$ ，则（）
+A. $f(x)$ 在 x=0 处可导， $f'(0)\neq0$ B. $f(x)$ 在 x=0 处不可导
+C. x=0 是 $f(x)$ 的极小值点
+D. x=0 不是 $f(x)$ 的极值点
+
+\Qn{2}设级数\textcircled{\scriptsize 1} $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{\sqrt{n}}\ln\left(1+\frac{1}{n}\right)$ ; \textcircled{\scriptsize 2} $\sum_{n=2}^{\infty}(-1)^{n}\frac{1}{n^{1+\frac{1}{\sqrt{\ln n}}}}$ ，则（）
+A. \textcircled{\scriptsize 1} 与\textcircled{\scriptsize 2} 均条件收敛
+B. \textcircled{\scriptsize 1} 条件收敛，\textcircled{\scriptsize 2} 绝对收敛
+C. \textcircled{\scriptsize 1} 与\textcircled{\scriptsize 2} 均绝对收敛
+D. \textcircled{\scriptsize 1} 绝对收敛，\textcircled{\scriptsize 2} 条件收敛
+
+\Qn{3}已知函数 $f(x)$ 具有二阶连续导数，且 $f(1) = 1$ . 设 $L$ 是绕原点一周的任意正向闭曲线，均有 $\oint_{L} \frac{x \, \mathrm{d}y - y \, \mathrm{d}x}{f(x) + y^2} = a$ ，则 $a = (\quad)$ A. 0
+B. 1
+C. $\pi^2$ D. $2\pi$
+
+\Qn{4}设函数 $f(x)$ 在区间 (0,1) 上可导，则下列说法中正确的是（）A. 若 $f(x)$ 在 (0,1) 上有界，则存在常数 $M > 0$ ，使得 $|f'(x)| < \frac{M}{\sqrt{x}}$ B. 若 $f(x) + f'(x)$ 在 (0,1) 上无界，则 $f(x)f'(x)$ 也在 (0,1) 上无界 C. 若存在常数 $M > 0$ ，使得 $|f'(x)| < \frac{M}{\sqrt{x}}$ ，则 $f(x)$ 在 (0,1) 上有界 D. 若 $f'(x)$ 在 (0,1) 上无界，则 $f(x)$ 也在 (0,1) 上无界
+
+\Qn{5}二次型 $f(x_{1}, x_{2}, x_{3}) = x_{1}^{2} + ax_{2}^{2} + bx_{3}^{2} + 4x_{1}x_{2}$ 的正惯性指数为 1，负惯性指数为 2，则（）
+A. a > 4, b > 0
+B. a < 4, b < 0
+C. a > 4, b < 0
+D. a < 4, b > 0
+
+\Qn{6}设向量组 I: $\boldsymbol{\alpha}_{1}=(1,1,2)^{\mathrm{T}},\boldsymbol{\alpha}_{2}=(2,2,a)^{\mathrm{T}}$ ; II: $\boldsymbol{\beta}_{1}=(1,0,b)^{\mathrm{T}},\boldsymbol{\beta}_{2}=(0,1,c)^{\mathrm{T}},\boldsymbol{\beta}_{3}=(1,1,1)^{\mathrm{T}}$ ，且向量组 I 可由向量组 II 线性表示，但向量组 II 不能由向量组 I 线性表示，则参数 a,b,c 满足关系（）
+A. $a \in R; b + c \neq 1$ B. $a \neq 4; b + c = 1$ C. $a = 4; b + c \neq 1$ D. $a = 4; b + c = 1$
+
+\Qn{7}设 A 为 $n (n \geqslant 2)$ 阶实矩阵， $A^{*}$ 为 A 的伴随矩阵，B 为 n 阶正定矩阵。齐次线性方程组 $A^{T}x = 0$ ， $A^{*}Bx = 0$ 有非零公共解的充要条件是（）
+A. $r(A) \geqslant 1$ B. $r(A) + r(A^{*}) \leqslant n$ C. $r(A) \leqslant n$ D. $r(A) \leqslant n - 2$
+
+\Qn{8}设 $X_{1}, X_{2}, \cdots, X_{n}$ 为总体 $X \sim N(0, \sigma^{2})$ 的简单随机样本， $S_{1}^{2} = \sum_{i=1}^{n} (X_{i} - \overline{X})^{2}$ ， $\overline{X} = \frac{1}{n} \sum_{i=1}^{n} X_{i}$ ，则服从 $t(n-1)$ 分布的统计量为（）
+A. $\frac{\sqrt{n}\overline{X}}{\sqrt{n-1}S_{1}}$ B. $\frac{\sqrt{n-1}\overline{X}}{\sqrt{n}S_{1}}$ C. $\frac{\sqrt{n(n-1)}\overline{X}}{S_{1}}$ D. $\frac{\overline{X}}{\sqrt{n(n-1)}S_{1}}$
+
+\Qn{9}设 $X_{1}, \cdots, X_{n}$ 与 $Y_{1}, \cdots, Y_{n}$ 为两组相互独立的样本，分别来自总体 X 和 Y，且 $E(X) = \mu_{1}$ ， $D(X) = \sigma^{2}$ ， $E(Y) = \mu_{2}$ ， $D(Y) = \sigma^{2}$ ，其中 $\sigma > 0$ 。记 $\overline{X} = \frac{1}{n} \sum_{i=1}^{n} X_{i}$ ， $\overline{Y} = \frac{1}{n} \sum_{i=1}^{n} Y_{i}$ 。若要求 $P\{|\overline{X} - \mu_{1} - \overline{Y} + \mu_{2}| < \varepsilon\} \geqslant 0.75$ ，则根据切比雪夫不等式， $\varepsilon$ 至少应取（）
+
+A. $\frac{\sigma}{\sqrt{n}}$ B. $\frac{2\sigma}{\sqrt{n}}$ C. $\frac{\sqrt{2}\sigma}{\sqrt{n}}$ D. $\frac{2\sqrt{2}\sigma}{\sqrt{n}}$
+
+\Qn{10}现有相互独立的随机变量 $X, Y$ . $X$ 的概率密度函数为 $f_{X}(x) = \frac{\lambda \mathrm{e}^{-\lambda |x|}}{2}$ , $Y$ 的分布律为 $P\{Y = 1\} = p$ , $P\{Y = -1\} = 1 - p$ , 设 $Z = |X|Y$ , 当 $Z$ 与 $X$ 同分布时, $p = (\quad)$ A. $\frac{1}{2}$ B. 0 C. 1 D. $\frac{1}{4}$
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}反常积分 $\int_{0}^{+\infty} \frac{\arctan^{2} x}{x^{\alpha} \ln(x + 2)} \, \mathrm{d}x$ 收敛，则 $\alpha$ 的取值范围为 \bk.
+
+\Qn{12}曲线 $y=\frac{(x+1)^{x+1}}{x^{x}e}+\ln\left(1+\frac{1}{x}\right)$ (x>0) 的斜渐近线为 \bk.
+
+\Qn{13}设 L 为上半单位圆 $x^{2} + y^{2} = 1 (y \geqslant 0)$ ，从点 A(1,0) 沿曲线到点 B(-1,0) 的有向曲线，则 $\int_{L} (x|x| - y) \, \mathrm{d}x + (y|x| + x) \, \mathrm{d}y =$ \bk.
+
+\Qn{14}设 $f(x) = \lim_{t \to +\infty} t^2 \cdot \ln \left(1 + \frac{x}{t}\right) \left[ g \left(2x + \frac{1}{t}\right) - g(2x) \right]$ ，且 $g(x)$ 的一个原函数为 $\sin x^2$ ，则 $\int_0^1 f(x) \, \mathrm{d}x =$ \bk.
+
+\Qn{15}设 $A$ 为 3 阶矩阵，$\boldsymbol {\alpha} _ {1}, \boldsymbol {\alpha} _ {2}, \boldsymbol {\alpha} _ {3}$ 为 3 维线性无关列向量，且
+
+\[
+\boldsymbol {A} \boldsymbol {\alpha} _ {1} = \boldsymbol {\alpha} _ {2}, \quad \boldsymbol {A} \boldsymbol {\alpha} _ {2} = \boldsymbol {\alpha} _ {3}, \quad \boldsymbol {A} \boldsymbol {\alpha} _ {3} = 2 \boldsymbol {\alpha} _ {2} - \boldsymbol {\alpha} _ {3},
+\]
+
+则非齐次线性方程组 $Ax = 2\boldsymbol{\alpha}_{2} + \boldsymbol{\alpha}_{3}$ 的通解为 \bk.
+
+\Qn{16}设 $A, B, C$ 为 3 个随机事件，若 $P(AB \mid C) = P(A \mid C)P(B \mid C)$ ，则称事件 $A, B$ 在事件 $C$ 下条件独立。若 $P(C) = \frac{1}{2}$ ，事件 $A, B$ 在给定事件 $C$ 和事件 $\overline{C}$ 下均条件独立，
+
+\[
+P (A \mid C) = P (B \mid C) = \frac {2}{3}, \quad P (A \mid \overline {{C}}) = P (B \mid \overline {{C}}) = \frac {1}{3},
+\]
+
+则 $P(C \mid AB) =$ \bk.
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}（本题满分10分）求不定积分 $I = \int \frac{x^2 - 1}{(x^2 + x + 1)^2} \, \mathrm{d}x$ .
+
+\Qn{18}（本题满分 12 分）为了研究某曲面 $z = f(x, y)$ 在不同位置处的升降变化，已知该曲面在点 $(x, y)$ 处沿 $x$ 方向与 $y$ 方向的变化率分别为 $f_x'(x, y) = 4x^2 - 5x + y$ ， $f_y'(x, y) = 4y^2 - 5y + x$ . 又知该曲面经过点 $(1, 1, 0)$ ，即 $f(1, 1) = 0$ .
+
+(1) 求函数 $f(x, y)$ 的表达式；
+
+(2) 求函数 $f(x, y)$ 的全部驻点，并判断它们是否为无条件极值点；若是极值点，求出相应极值.
+
+\Qn{19}（本题满分12分）设 $\Sigma : x^{2} + y^{2} + z^{2} = 4, z \geqslant 1 + x$ ，求 $I = \iint_{\Sigma} \frac{x^{2} + y^{2} - 2z^{2}}{2} \mathrm{d}S$ .
+
+\Qn{20}（本题满分12分）设数列 $\{x_{n}\}$ 满足 $x_{1} = 3$ ，且 $x_{n + 1} = \frac{x_n^2 + 2}{2x_n - 1} (n = 1,2,\dots)$ . 证明：(1) $x_{n} > x_{n + 1} > 2$
+
+(2) 对任意的实数 $p$ ，级数 $\sum_{n=1}^{\infty} n^{p}(x_{n} - x_{n+1})$ 收敛.
+
+\Qn{21}（本题满分12分）已知数列 $\{x_{n}\} ,\{y_{n}\}$ 满足 $x_0 = y_0 = 1$ ，且对任意正整数 $n$ ，有
+
+\[
+\left\{ \begin{array}{l l} {x _ {n} = y _ {n - 1} + \lambda^ {n - 1},} \\ {y _ {n} = - 2 x _ {n - 1} + 3 y _ {n - 1} + 2 \lambda^ {n - 1},} \end{array} \right. \quad \text {记}   {\pmb a} _ {n} = \left( \begin{array}{l} {x _ {n}} \\ {y _ {n}} \\ {\lambda^ {n}} \end{array} \right).
+\]
+
+(1) 写出满足 $a_{n}=Aa_{n-1}$ 的矩阵 A;
+
+(2) 若 A 仅有两个不同的特征值且可相似对角化，求 $\lambda$ 的值；
+
+(3) 在 (2) 的条件下，求 $x_{n}, y_{n}$ 的通项公式.
+
+\Qn{22}（本题满分 12 分）设随机变量 X 与 Y 相互独立，Y 的分布律为 $P\{Y=k\}=\frac{1}{2^{k+1}}$ ， $k=0,1,2,\cdots$ ，X 的概率密度为 $f_{X}(x)=\left\{\begin{aligned}&2^{1-x}\ln2,&0<x<1,\\ &0,& 其他.\end{aligned}\right.$
+
+令 $Z = X + Y$
+
+(1) 求 $Z$ 的分布函数 $F_{Z}(z)$ ;
+
+(2) 对任意非负整数 $n, k$ ，求 $P\{Y = n + k \mid Z > n\}$ .
+
+\end{document}
