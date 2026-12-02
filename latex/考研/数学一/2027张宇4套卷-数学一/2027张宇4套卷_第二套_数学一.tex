@@ -1,0 +1,174 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{数学（一）预测卷（二）}]
+
+
+(科目代码: 301)
+
+\Htwo{考生注意事项}
+
+\Qn{1}答题前, 考生须在试题册指定位置上填写考生编号和考生姓名; 在答题卡指定位置上填写报考单位、考生姓名和考生编号, 并涂写考生编号信息点。
+
+\Qn{2}选择题的答案必须涂写在答题卡相应题号的选项上，非选择题的答案必须书写在答题卡指定位置的边框区域内。超出答题区域书写的答案无效；在草稿纸、试题册上答题无效。
+
+\Qn{3}填（书）写部分必须使用黑色字迹签字笔书写，字迹工整、笔迹清楚；涂写部分必须使用 2B 铅笔填涂。
+
+\Qn{4}考试结束，将答题卡和试题册按规定交回。
+
+(以下信息考生必须认真填写)
+
+<table><tr><td>考生编号</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>考生姓名</td><td colspan="14"></td></tr></table>
+
+\Htwo{一、选择题: 1\~10 小题, 每小题 5 分, 共 50 分. 下列每题给出的四个选项中, 只有一个选项是最符合题目要求的.}
+
+\Qn{1}若函数 $f(x)=|\ln x-ax|$ 有两个不可导点，则常数a的取值范围为
+A. $a \leqslant 0$ .
+B. $0 < a < e^{-1}$ .
+C. $a < e^{-1}$ .
+D. $a \geqslant e^{-1}$ .
+
+\Qn{2}$\lim_{n\to\infty}\sum_{j=1}^{2n}\sum_{i=\frac{j}{2}}^{j}\frac{i^{2}+j^{2}-ni}{n^{2}}\cdot\frac{1}{n^{2}}=$ A. $\frac{13}{6}$ . B. $\frac{13}{12}$ . C. $\frac{19}{6}$ . D. $\frac{19}{12}$ .
+
+\Qn{3}已知 $a_{n} \leqslant b_{n} \leqslant c_{n} (n = 1, 2, \cdots)$ ，若 $\sum_{n=1}^{\infty} a_{n}$ 与 $\sum_{n=1}^{\infty} c_{n}$ 均收敛，则
+A. $\sum_{n=1}^{\infty}b_{n}$ 发散.
+B. $\sum_{n=1}^{\infty}b_{n}$ 绝对收敛.
+C. $\sum_{n=1}^{\infty}(b_{n}-a_{n})$ 收敛.
+D. 以上都不正确.
+
+\Qn{4}设 $f(u, v)$ 是二元可微函数， $z = xyf\left(\frac{y}{x}, \frac{x}{y}\right)$ ，则 $x\frac{\partial z}{\partial x} + y\frac{\partial z}{\partial y} =$ A. 2z.
+B. 2xyz.
+C. $2y^{2}f_{1}^{\prime}-2x^{2}f_{2}^{\prime}$ . D. $2y^{2}f_{1}^{\prime}+2x^{2}f_{2}^{\prime}$
+
+\Qn{5}设 A 为 n 阶置换符号矩阵, 即 A 的每一行、每一列恰有一个非零元 $\varepsilon_{ij}(i,j=1,2,\cdots,n)$ , $\varepsilon_{ij}$ 为 1 或 -1, 且 A = AP, 其中 $A = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix}$ , $\lambda_i = \pm 1$ , P 为 n 阶置换矩阵, 即令 A 中的非零元均为 1 得到 P. 记 $A^*$ 是 A 的伴随矩阵, 则
+A. $A^{*} = -A^{T}$ . B. $A^{-1}$ 不是置换符号矩阵.
+C. $A^{*} = A^{T}$ . D. $A^{*}$ 是置换符号矩阵.
+
+\Qn{6}已知 $\alpha, \beta, \gamma$ 均为 3 维列向量，且 $r(\alpha, \beta, \gamma) = 2$ 。A 为 3 阶正定矩阵，其特征值为 $\lambda_{i} (i = 1, 2, 3)$ ，则 $r(\lambda_{1} \alpha \alpha^{\mathrm{T}} + \lambda_{2} \beta \beta^{\mathrm{T}} + \lambda_{3} \gamma \gamma^{\mathrm{T}}) =$ A. 0.
+B. 1.
+C. 2.
+D. 3.
+
+\Qn{7}设 $A = (a_{ij})_{3 \times 3}$ 是实对称矩阵, $E$ 是 3 阶单位矩阵, 若 $A^2 - A = 2E$ , $A_{ij} = -a_{ij} (i, j = 1, 2, 3)$ , 其中 $A_{ij}$ 是 $a_{ij}$ 的代数余子式, 则二次型 $f(x_1, x_2, x_3) = x^{\mathrm{T}}Ax$ 可通过正交变换化为
+A. $2z_1^2 - z_2^2 - z_3^2$ .
+B. $2z_1^2 - z_2^2 + 2z_3^2$ .
+C. $z_1^2 + z_2^2 - z_3^2$ .
+D. $-z_1^2 - z_2^2 - z_3^2$ .
+
+\Qn{8}已知 $P(A)=\frac{1}{5}, P(B \mid A)=\frac{1}{2}, P(A \mid \overline{B})=\frac{1}{3}$ ，则
+A. $P(B)=\frac{3}{5}, P(A \mid B)=\frac{1}{3}.$ B. $P(B)=\frac{7}{10}, P(A \mid B)=\frac{1}{7}.$ C. $P(B)=\frac{3}{5}, P(A \mid B)=\frac{1}{6}.$ D. $P(B)=\frac{7}{10}, P(A \mid B)=\frac{2}{7}.$
+
+\Qn{9}设随机变量 X 服从参数为 p 的几何分布, 记 $Y = \left[ \frac{X}{2} \right]$ , 其中 $[\cdot]$ 表示取整函数. 则以下结论正确的是
+A. Y 服从参数为 $p^{2}$ 的几何分布.
+B. Y 服从参数为 $1 - (1 - p)^{2}$ 的几何分布.
+C. Y 不服从几何分布, 但 $P\{Y=k\}=\begin{cases}p,&k=0,\\p(1-p)^{2k-1}(2-p),&k=1,2,\cdots.\end{cases}$ D. Y 不服从几何分布, 但 $P\{Y=k\}=\begin{cases}p,&k=0,\\p(1-p)^{2k+1},&k=1,2,\cdots.\end{cases}$
+
+\Qn{10}设 $(X,Y)\sim N(0,0;1,1;0.5)$ ，令 $U=X+Y,V=X-Y$ ，则下列说法中正确的是
+A. $U \sim N(0,1)$ . B. U 与 V 相互独立. C. $\rho_{UV} = 0.5$ . D. $E(U|V=1)=1$ .
+
+\Htwo{二、填空题: 11\~16 小题, 每小题 5 分, 共 30 分.}
+
+\Qn{11}设 $a_{n}=\left[\sum_{k=1}^{n}\frac{1}{2(1+2+\cdots+k)}\right]^{n}$ ，则 $\lim_{n\to\infty}a_{n}=$ \bk.
+
+\Qn{12}直线 $L: \frac{x - 3}{2} = \frac{y - 1}{3} = z + 1$ 绕定直线 $\left\{ \begin{array}{l} x = 2, \\ y = 3 \end{array} \right.$ 旋转一周所产生的曲面方程为 \bk.
+
+\Qn{13}已知 $y_{1}(x) = \mathrm{e}^{x}, y_{2}(x) = -(2x + 1)$ 是某二阶齐次线性微分方程的两个特解, 则该微分方程是 \bk.
+
+\Qn{14}设 $u = 3x^{2}y + x^{2}z^{2} - y^{3}\sin z$ ，点 $P(1,1,0)$ ，则函数 u 在点 P 的方向导数的最大值为 \bk.
+
+\Qn{15}已知矩阵 $A = \begin{pmatrix} -1 & a & 1 \\ a & a^{2} - 2 & a \\ 1 & a & -1 \end{pmatrix}$ ， $B = \begin{pmatrix} -2 & a & 1 \\ a & a^{2} - 3 & a \\ 1 & a & -2 \end{pmatrix}$ ，当 $x \neq 0$ 时，二次型 $f(x_{1}, x_{2}, x_{3}) = x^{T}ABAx$ 恒小于 0，则 a 的取值范围是 \bk.
+
+\Qn{16}甲、乙两人进行 $n$ 轮抛硬币比赛, 每轮两人各抛掷一枚质地均匀的硬币. 规定: 若某轮中甲抛出正面而乙抛出反面, 则该轮甲得 1 分; 若乙抛出正面而甲抛出反面, 则该轮乙得 1 分; 其余情况双方均不得分. 设 $Y_{i}$ 为第 $i (i = 1,2,\cdots,n)$ 轮甲、乙两人的得分之差 (即甲得分减乙得分). 假设所有抛掷结果相互独立, 若存在正常数 $c$ , 使得当比赛轮数 $n \to \infty$ 时, 有 $\lim _{n \to \infty} P \left\{ \frac{c \sum_{i=1}^{n} Y_{i}}{\sqrt{n}} \leqslant x \right\} = \Phi(x)$ , 其中 $\Phi(x)$ 为标准正态分布函数, 则常数 $c$ 的值为 \bk.
+
+\Htwo{三、解答题: 17\~22 小题, 共 70 分. 解答应写出文字说明、证明过程或演算步骤.}
+
+\Qn{17}(本题满分10分)
+
+已知函数 $f(u)$ 在 $\mathbb{R}$ 上具有二阶连续导数, 记 $g(x,y)=\mathrm{e}^{2x+y}f(x-y)$ . 若 $g(x,y)$ 满足偏微分
+
+方程 $\frac{\partial^2g}{\partial x^2} + 2\frac{\partial^2g}{\partial y^2} - 18g = 12e^{2x + y}$ ，且满足初值条件 $f(0) = 0, f'(0) = 1$ ，求 $f(u)$ 。
+
+\Qn{18}(本题满分12分)
+
+设有向曲线 $L$ 为椭圆 $x^{2} + 3y^{2} = 1$ 上沿逆时针方向从点 $A\left(-\frac{1}{2}, - \frac{1}{2}\right)$ 到点 $B\left(\frac{1}{2},\frac{1}{2}\right)$ 的部分，
+
+计算 $I = \int_{L}[x\ln (1 + x^{2}) - 2xy + y]\mathrm{d}x + (7x - x^{2} + y\sin y)\mathrm{d}y$
+
+\Qn{19}(本题满分12分)
+
+计算 $\iint_{D} \frac{(x + y) \ln\left(1 + \frac{y}{x}\right)}{\sqrt{1 - x - y}} \mathrm{d}x \mathrm{d}y$ ，其中 $D = \{(x, y) | x > 0, y > 0, x + y \leqslant 1\}$ .
+
+\Qn{20}(本题满分12分)
+
+设函数 $f(x)$ 满足 $f(0)=1, f'(x)=\frac{1}{\mathrm{e}^{x}+\left|f(x)\right|}(x\geqslant0)$ ，且 $\lim_{x\to+\infty}f(x)=A$ ，求证： $\sqrt{2}\leqslant A\leqslant1+\ln2.$
+
+\Qn{21}(本题满分12分)
+
+设 $A$ 为 3 阶矩阵, $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 是线性无关的 3 维列向量组, 且
+
+\[
+A \alpha_ {1} = \alpha_ {2} + \alpha_ {3}, A \alpha_ {2} = \alpha_ {1} + \alpha_ {3}, A \alpha_ {3} = \alpha_ {1} + \alpha_ {2}.
+\]
+
+(1) 判断 $A$ 可否相似对角化;
+
+(2)证明 ${A}^{3} - {3A} - {2E} = O$ .
+
+\Qn{22}(本题满分12分)
+
+在通信系统中, 发送端发出的信号强度 $X$ 服从参数为 $\lambda (\lambda > 0)$ 的指数分布. 信号在传输的过程中经过一个非线性放大器, 接收到的信号强度 $Y$ 与发送信号 $X$ 的关系为
+
+\[
+Y = \left\{ \begin{array}{l l} X, & 0 \leqslant X \leqslant 1, \\ 2 - X, & 1 <   X <   2, \\ 0, & X \geqslant 2. \end{array} \right.
+\]
+
+(1) 求 $P\{Y=0\}$ 及 $Y$ 的分布函数; 判断 $Y$ 是否为连续型随机变量, 并说明理由.
+
+(2) 求 $Y$ 的数学期望 $E(Y)$ .
+
+# 2027 年全国硕士研究生招生考试
+
+\end{document}

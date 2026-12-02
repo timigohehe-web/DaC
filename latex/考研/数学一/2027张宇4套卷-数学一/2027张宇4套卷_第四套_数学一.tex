@@ -1,0 +1,155 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{数学（一）预测卷（四）}]
+
+
+(科目代码: 301)
+
+\Htwo{考生注意事项}
+
+\Qn{1}答题前, 考生须在试题册指定位置上填写考生编号和考生姓名; 在答题卡指定位置上填写报考单位、考生姓名和考生编号, 并涂写考生编号信息点。
+
+\Qn{2}选择题的答案必须涂写在答题卡相应题号的选项上，非选择题的答案必须书写在答题卡指定位置的边框区域内。超出答题区域书写的答案无效；在草稿纸、试题册上答题无效。
+
+\Qn{3}填（书）写部分必须使用黑色字迹签字笔书写，字迹工整、笔迹清楚；涂写部分必须使用 2B 铅笔填涂。
+
+\Qn{4}考试结束，将答题卡和试题册按规定交回。
+
+(以下信息考生必须认真填写)
+
+<table><tr><td>考生编号</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>考生姓名</td><td colspan="14"></td></tr></table>
+
+\Htwo{一、选择题：1-10小题，每小题5分，共50分。下列每题给出的四个选项中，只有一个选项是最符合题目要求的。}
+
+1 已知有界区域 $\Omega$ 由曲面 $z = \sqrt{1 - x^2 - y^2}$ 与 $z = \sqrt{3(x^2 + y^2)}$ 围成, 函数 $f(u)$ 连续, 则 $\iiint_{\Omega} f(x^2 + y^2 + z^2) \mathrm{d}x \mathrm{~d}y \mathrm{~d}z =$ A. $\int_0^{2\pi} \mathrm{d}\theta \int_0^{\sqrt{3}} \mathrm{d}r \int_r^{\sqrt{1 - r^2}} f(r^2 + z^2) r \mathrm{~d}z$ . B. $\int_0^{2\pi} \mathrm{d}\theta \int_0^1 \mathrm{d}r \cdot \int_{\sqrt{3}r}^{\sqrt{1 - r^2}} f(r^2 + z^2) r \mathrm{~d}z$ . C. $\int_0^{2\pi} \mathrm{d}\theta \int_0^{\frac{\pi}{6}} \mathrm{d}\varphi \int_0^1 f(r^2) r^2 \sin \varphi \mathrm{~d}r$ . D. $\int_0^{2\pi} \mathrm{d}\theta \int_0^{\frac{\pi}{2}} \mathrm{d}\varphi \int_0^1 f(r^2) r^2 \sin \varphi \mathrm{~d}r$ .
+
+\Qn{2}设 $y(x)$ 是微分方程 $xy' - y = x(y - 2x)$ 满足 $\lim_{x \to 0} \frac{y(x)}{x} = 0$ 的解, 则当 $x \to 0$ 时, $y(x)$ A. 与 $x^{2}$ 等价.
+B. 与 $x^{3}$ 等价.
+C. 是 $x$ 的 2 阶无穷小, 且非 $x^{2}$ 的等价无穷小.
+D. 是 $x$ 的 3 阶无穷小, 且非 $x^{3}$ 的等价无穷小.
+
+\Qn{3}设 $I = \int_{0}^{\sqrt{2\pi}} \sin x^{2} dx$ , $J = \int_{0}^{2} x(x - 1)(x - 2) dx$ , 则
+A. I > 0, J = 0.
+B. I > 0, J > 0.
+C. I < 0, J = 0.
+D. I < 0, J < 0.
+
+\Qn{4}已知 $\{a_{n}\}$ 单调减少，且 $\lim_{n\to\infty}a_{n}=0, S_{n}=\sum_{k=1}^{n}a_{k},\{S_{n}\}$ 无界，则 $\sum_{n=1}^{\infty}a_{n}(x-1)^{n}$ 与 $\sum_{n=1}^{\infty}a_{n}(2x-1)^{2n}$ 的收敛域分别为
+A. (0,2) 与 (0,1). B. [0,2) 与 (0,1). C. (1,2) 与 [0,1]. D. (1,2] 与 (0,1).
+
+\Qn{5}已知 A 为 3 阶正交矩阵，记 $A = (\alpha, \beta, \gamma)$ ， $k, k_{1}, k_{2}$ 为任意常数，则 $\begin{pmatrix} \alpha \alpha^{T} \\ \beta \beta^{T} \end{pmatrix} x = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$ 的通解为
+A. $k\gamma + \alpha + \beta.$ B. $k\gamma + \alpha - \beta.$ C. $k_{1}\alpha + k_{2}\beta + \gamma.$ D. $k(\alpha + \beta) + \gamma.$
+
+\Qn{6}已知向量组 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性无关， $c_{1}, c_{2}, c_{3}, c_{4}$ 为任意常数，则下列向量组一定线性相关的是
+A. $c_{1}\alpha_{3}, \alpha_{2} + c_{2}\alpha_{3}, \alpha_{1} - \alpha_{2} + c_{3}\alpha_{3}.$ B. $c_{1}\alpha_{3}, \alpha_{2} + c_{2}\alpha_{3}, -\alpha_{1} + \alpha_{2} + c_{4}\alpha_{3}.$ C. $\alpha_{2} + c_{2}\alpha_{3}, \alpha_{1} - \alpha_{2} + c_{3}\alpha_{3}, -\alpha_{1} + \alpha_{2} + c_{4}\alpha_{3}.$ D. $c_{1}\alpha_{3}, \alpha_{1} - \alpha_{2} + c_{3}\alpha_{3}, -\alpha_{1} + \alpha_{2} + c_{4}\alpha_{3}.$
+
+\Qn{7}已知 $n$ 阶可逆矩阵 $\mathbf{A}^{\bullet}$ 相似于 $\mathbf{B}^{\bullet}$ , 其中 $\mathbf{A}^{\bullet}, \mathbf{B}^{\bullet}$ 分别为矩阵 $\mathbf{A}, \mathbf{B}$ 的伴随矩阵, 给出以下结论: \textcircled{\scriptsize 1} $\mathbf{A}$ 相似于 $\mathbf{B}$ ; \textcircled{\scriptsize 2} $\mathbf{A}$ 等价于 $\mathbf{B}$ ; \textcircled{\scriptsize 3} $\mathbf{A}^{-1}$ 相似于 $\mathbf{B}^{-1}$ ; \textcircled{\scriptsize 4} $\mathbf{A}^{\mathrm{T}}$ 相似于 $\mathbf{B}^{\mathrm{T}}$ . 其中正确结论的个数为 A. 0. B. 1. C. 2. D. 3.
+
+\Qn{8}设随机变量 $X \sim P(3)$ , 记 $p_k = P\{X = k\}$ , 则下列选项正确的是
+
+A. $\frac{p_{3}}{p_{2}}=\frac{2}{3}.$ B. $\sum_{k=0}^{\infty}\frac{p_{k}}{k+1}=\frac{1}{9}(e^{3}-1).$ C. $E\left(\frac{1}{X+1}\right)=\frac{1}{3}(1-e^{-3}).$ D. $\sum_{k=0}^{3}p_{k}=\frac{13}{2}e^{-3}.$
+
+\Qn{9}设总体 $X$ 的概率密度为 $f(x; \theta) = \begin{cases} \frac{1}{2}, & 0 < x < 1, \\ \frac{\theta}{2x^{1 + \theta}}, & x \geqslant 1, \\ 0, & \text{其他,} \end{cases}$ $\theta (\theta > 0)$ 为未知参数。从总体中抽取简单随机样本，观测值分别为 $x_{1}, x_{2}, \cdots, x_{n} (x_{i} > 0, i = 1, 2, \cdots, n)$ ，其中恰有 $M(M \geqslant 1)$ 个观测值不小于 1。记 $T = \sum_{x_{i} \geqslant 1} \ln x_{i}$ ， $S = \sum_{i=1}^{n} \ln x_{i}$ ，则 $\theta$ 的最大似然估计值为
+
+A. $\hat{\theta} = \frac{n}{S}$ B. $\hat{\theta} = \frac{n - M}{T}$ C. $\hat{\theta} = \frac{M}{n}$ D. $\hat{\theta} = \frac{M}{T}$
+
+\Qn{10}设随机变量 $X$ 服从参数为 1 的指数分布, 在给定 $X = x (x > 0)$ 的条件下, 随机变量 $Y$ 服从区间 $(0, x)$ 上的均匀分布, 则 $D(Y)$ 与 $X$ 和 $Y$ 的相关系数 $\rho_{XY}$ 分别为 A. $\frac{5}{12}, \frac{\sqrt{15}}{5}$ . B. $\frac{5}{12}, \frac{1}{2}$ . C. $\frac{1}{6}, \frac{\sqrt{3}}{3}$ . D. $\frac{5}{6}, \frac{\sqrt{15}}{5}$ .
+
+\Htwo{二、填空题: 11\~16 小题, 每小题 5 分, 共 30 分.}
+
+\Qn{11}$\lim_{x\to 0}\left[\frac{1}{\ln(1 + x)} -\frac{\ln(1 + \sin x)}{x\sin x}\right] =$
+
+\Qn{12}设 C 是从坐标原点起, 经曲线 $y = x^{2}$ 到点 $(a, a^{2})$ 的路径, 则曲线积分 $\int_{C} e^{x} (\cos y \, dx - \sin y \, dy) =$ \bk.
+
+\Qn{13}设 $y_{1} = 2\ln x + x$ 和 $y_{2} = 3x - \ln x$ 均为微分方程 $y'' + p(x)y' + q(x)y = 0$ 的解，则 $p(x) =$ \bk.
+
+\Qn{14}设 $f(x)$ 是周期为 2 的周期函数, 且 $f(x)=\left\{\begin{aligned}x,&0\leqslant x<1,\\ 0,&x=1.\end{aligned}\right.$ 若 $f(x)=\sum_{n=1}^{\infty}b_{n}\sin n\pi x$ , 则 $\sum_{n=1}^{\infty}(nb_{2n})^{n}=$ \bk.
+
+\Qn{15}设 $A = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 2 & 1 \\ 1 & 1 & 3 \end{pmatrix}$ , 若可逆变换 $x = Cy$ 可化二次型 $x^{\mathrm{T}}Ax$ 为二次型 $y^{\mathrm{T}}A^{-1}y$ , 则 $C$ 可以为 \bk.
+
+\Qn{16}设 A, B, C 为三个随机事件，且 $P(A) = P(B) = P(C) = \frac{1}{3}$ ， $P(AB) = 0$ ， $P(AC) = P(BC)$ 。已知 A, B, C 中恰有两个事件发生的概率为 $\frac{1}{6}$ ，则 A, B, C 中恰有一个事件发生的概率为 \bk. ∞ 数学（一）预测卷（四）试题 第2页（共3页） ∞
+
+\Htwo{三、解答题：17-22 小题，共 70 分. 解答应写出文字说明、证明过程或演算步骤.}
+
+\Qn{17}(本题满分10分)
+
+设 $F(x)=\int_{0}^{1}|x-t|\mathrm{c}^{\prime}\mathrm{d}t$ ，其中 $-\infty<x<+\infty$
+
+(1)求 $F(x)$ 在区间 $(-∞,+∞)$ 内的分段表达式；
+
+(2)求 $F(x)$ 在区间 $[-2,3]$ 上的最小值.
+
+密闭椭球形腔体 $4x^{2}+4y^{2}+z^{2}\leq16$ 内发生化学反应, 腔壁(椭球面)上点 $(x,y,z)$ 处污染物浓度为 $C(x,y,z)=8y^{2}+4xz-16x+80$ , 求腔壁上污染物浓度的最大值.
+
+\Qn{19}(本题满分12分)
+
+设函数 $y = f(x)$ 在 $[1, +\infty)$ 内连续可导，且曲线 $y = f(x)$ 上介于点 $A(1, f(1))$ 与 $B(x, f(x))$ 之间的一段弧的弧长为 $f(x) + x^2 - 1$ .
+
+(1) 求函数 $y = f(x)$ 的表达式；
+
+(2) 设曲线 $y = f(x)$ 与直线 $x = 2$ 及 $x$ 轴所围的有界区域为 $D$ , 求 $D$ 围绕 $y$ 轴旋转一周所成的旋转体的体积 $V$ .
+
+\Qn{20}(本题满分12分)
+计算曲面积分 $\iint_{\Sigma} y^{2} z \, dy \, dz + \left[ 2(x^{2} + z^{2}) y + 1 \right] dz \, dx + x^{2} y \, dx \, dy$ ，其中 $\Sigma$ 为曲面 $1 - y = x^{2} + z^{2}$ $(0 \leqslant y \leqslant 1)$ 的外侧.
+
+\Qn{21}(本题满分12分)
+
+已知 $A = \begin{pmatrix} a & 2 & 0 \\ 0 & 4 & 0 \\ 0 & 2 & 1 \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 & b & c \\ c & 2 & b \\ b & c & 2 \end{pmatrix}$ 相似，且 $C = B - A$ ：
+
+(1) 求参数 a, b, c ;
+
+(2)设二次型 $f(x_{1},x_{2},x_{3})=x^{T}Cx$ ，求正交变换x=Qy将二次型 $f(x_{1},x_{2},x_{3})$ 化为标准形.
+
+\Qn{22}(本题满分12分)
+
+某监测雷达的监测范围是半径为2千米的圆形区域 $D=\left\{(x,y)\mid x^{2}+y^{2}\leqslant4\right\}$ ，且目标出现在D内任意一点是等可能的。由于硬件限制，雷达存在近距盲区：当目标距离雷达小于1千米时，无法识别，此时回波强度为0；若目标在盲区外 $(1\leqslant x^{2}+y^{2}\leqslant4)$ ，雷达可正常探测。设(0,0)为雷达位置， $(X,Y)$ 为目标位置，Z为回波强度。考虑到信号衰减规律，回波强度Z与距离的平方成反比，即当目标在盲区外时， $Z=\frac{1}{X^{2}+Y^{2}}$ 。
+
+(1)求回波强度 $Z$ 的分布函数 $F_{z}(z)$ ;
+
+(2)当回波强度 $Z \geqslant \frac{1}{2}$ 时, 称为 “有效探测”, 现独立地向区域 $D$ 内投放 3 个目标, 记 “有效探测” 的目标个数为 $W$ , 求 $W$ 的分布律、数学期望 $E(W)$ 及方差 $D(W)$ .
+
+\end{document}

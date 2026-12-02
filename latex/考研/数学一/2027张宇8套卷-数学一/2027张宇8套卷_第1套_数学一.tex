@@ -1,0 +1,160 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 张宇八套卷（数学一）· 第1套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}曲线 $y = (x + 2)\mathrm{e}^{\frac{1}{x}}$ 的渐近线的条数为
+A. 0.
+B. 1.
+C. 2.
+D. 3.
+
+\Qn{2}设函数 $f(x)$ 可导， $F(x)=f(x)[1-|\ln(1+x)|]$ ，则
+A. $F(x)$ 在 x=0 处不可导.
+B. 当 $F(x)$ 在 x=0 处可导时， $f(0)=0$ .
+C. 当 $F(x)$ 在 x=0 处可导时， $f(0)=1$ .
+D. $F'(0)=f'(0)$ .
+
+\Qn{3}设 L 为曲线 $\left(x-\frac{1}{2}\right)^{2}+\left(y-\frac{1}{2}\right)^{2}=\frac{1}{2}$ ，取逆时针方向， $I=\oint_{L}4y\mathrm{d}x+(x+y)^{2}\mathrm{d}y$ ， $J=\oint_{L}4x\mathrm{d}x+(x+y)^{2}\mathrm{d}y$ ， $K=\oint_{L}4xy\mathrm{d}x+(x+y)^{2}\mathrm{d}y$ ，则 I, J, K 的大小关系为
+A. $I < K < J.$ B. J < K < I. C. I < J < K. D. K < I < J.
+
+\Qn{4}设 $u = f(x^{2}, y^{2}, xyz)$ ，函数 $z = g(x, y)$ 由方程 $\int_{e^{y}}^{z} \varphi(e^{xy} + z - t) dt = xyz$ 确定，其中 f 可微， $\varphi$ 连续，且满足 $\varphi(z) - xy \neq 0$ ，则 $x \frac{\partial u}{\partial x} - y \frac{\partial u}{\partial y} =$ A. $2xf_{1}^{\prime} + 2yf_{2}^{\prime}$ . B. $2xf_{1}^{\prime} - 2yf_{2}^{\prime}$ . C. $2x^{2}f_{1}^{\prime} + 2y^{2}f_{2}^{\prime}$ . D. $2x^{2}f_{1}^{\prime} - 2y^{2}f_{2}^{\prime}$ .
+
+\Qn{5}设 $A = \begin{pmatrix} 1 & 0 & 1 \\ 5 & 4 & 9 \\ 2 & 4 & 6 \end{pmatrix}$ , $Ax = \mathbf{0}$ 的全部解构成的向量空间称为 $A$ 的零空间, $Ax = \mathbf{0}$ 的基础解系所含向量的个数称为 $A$ 的零空间维数, 则  
+A. $A$ 的零空间为 $k(1,1,-1)^{\mathrm{T}}$ , $k$ 为任意常数.  
+B. $A$ 的零空间维数为 2.  
+C. $A^{\mathrm{T}}$ 的零空间为 $k(1,1,-1)^{\mathrm{T}} + l(-1,1,0)^{\mathrm{T}}$ , $k,l$ 为任意常数.  
+D. $A^{\mathrm{T}}$ 的零空间维数为 2.
+
+\Qn{6}设 A 为 3 阶非零矩阵， $A^{*}$ 是 A 的伴随矩阵，若 $A^{*} + 2A = O$ ，则 $A^{10} =$ A. $\begin{pmatrix}-4^{5}&\\&-4^{5}&\\&&-4^{5}\end{pmatrix}.$ B. $\begin{pmatrix}-4^{5}&\\&-4^{5}&\\&&4^{5}\end{pmatrix}.$ C. $\begin{pmatrix}-4^{5}&\\&4^{5}&\\&&4^{5}\end{pmatrix}.$ D. $\begin{pmatrix}4^{5}&\\&4^{5}&\\&&4^{5}\end{pmatrix}.$
+
+\Qn{7}设 3 阶矩阵 A, B 满足 $A^{2} + B^{2} = AB + BA$ ，且 $A \neq B$ ，则下列结论错误的是
+A. A - B 的秩为 1.
+B. A - B 的迹为 0.
+C. A - B 可有非零特征值.
+D. A - B 不可相似对角化.
+
+\Qn{8}设 $X_{1}, X_{2}, \ldots, X_{10}$ 是来自总体 $N(0, \sigma^{2})(\sigma > 0)$ 的简单随机样本，记 $\overline{X} = \frac{1}{10} \sum_{i=1}^{10} X_{i}, S_{1}^{2} = \frac{1}{9} \sum_{i=1}^{10} (X_{i} - \overline{X})^{2}, S_{2}^{2} = \frac{1}{10} \sum_{i=1}^{10} X_{i}^{2}$ ，则
+A. $\frac{\sqrt{10}\overline{X}}{S_{1}}\sim t(10).$ B. $\frac{\sqrt{10}\overline{X}}{S_{2}}\sim t(10).$ C. $\frac{9S_{1}^{2}}{\sigma^{2}}\sim\chi^{2}(9).$ D. $\frac{10S_{2}^{2}}{\sigma^{2}}\sim\chi^{2}(9).$
+
+\Qn{9}设 $X$ 与 $Y$ 为具有二阶矩的随机变量，且 $DX \neq 0$ ，若记 $G(a, b) = E\{[Y - (a + bX)]^2\}$ ，则 $G(a, b)$ 在驻点处的值为  
+A. $(1 - \rho_{XY}^2) DY.$ B. $(1 + \rho_{XY}^2) DY.$ C. $(1 - \rho_{XY}^2) \operatorname{Cov}(X, Y).$ D. $(1 + \rho_{XY}^2) \operatorname{Cov}(X, Y).$
+
+\Qn{10}设总体 $X$ 的分布为
+
+\[
+P \{X = k \} = \theta^ {k - 1} (1 - \theta), k = 1, 2, \dots , r, \quad P \{X = r + 1 \} = \theta^ {r}, \theta \in (0, 1).
+\]
+
+从总体中抽取容量为 $n$ 的样本 $x_{1}, x_{2}, \ldots, x_{n}$ , 其中有 $M$ 个取值为 $r + 1$ , 则 $\theta$ 的最大似然估计值为
+
+A. $\hat{\theta} = \frac{\sum\limits_{i=1}^{n} x_{i} + n}{\sum\limits_{i=1}^{n} x_{i} + M}$ .
+
+B. $\hat{\theta} = \frac{\sum\limits_{i=1}^{n} x_{i} - n}{\sum\limits_{i=1}^{n} x_{i} - M}$ .
+
+C. $\hat{\theta} = \frac{\sum\limits_{i=1}^{n} x_{i}^{2} + n}{\sum\limits_{i=1}^{n} x_{i}^{2} + M}$ .
+
+D. $\hat{\theta} = \frac{\sum\limits_{i=1}^{n} x_{i}^{2} - n}{\sum\limits_{i=1}^{n} x_{i}^{2} - M}$ .
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}$\lim_{x\to 0}\left(\frac{\mathrm{e}^x - 1}{\sin x}\right)^{\cot x} = \underline{\quad}$
+
+\Qn{12}设连续函数 $y = f(x)$ 在区间 [0, 2] 上满足 $f(x) + f(2 - x) = 0$ ，则 $\int_{0}^{\pi} f(1 + \cos x) \mathrm{d}x =$ \bk.
+
+\Qn{13}曲线 $\left\{\begin{aligned}x &= t - \ln(1 + t^{2}), \\ y &= \arctan t\end{aligned}\right.$ 在 t = 2 处的曲率为 \bk.
+
+\Qn{14}设上半球壳 $x^{2} + y^{2} + z^{2} = R^{2} (z \geq 0, R > 0)$ 的面密度 $\rho(x, y, z) = \sqrt{x^{2} + y^{2} + z^{2}}$ ，则其对原点的转动惯量为 \bk.
+
+\Qn{15}已知 3 阶矩阵 A 的每行元素之和均为 0， $r(A)=2$ ，则线性方程组 Ax=0 的通解为 \bk.
+
+\Qn{16}设随机变量 $X$ 和 $Y$ 均服从 $B\left(1, \frac{1}{2}\right)$ ，且 $D(X + Y) = 1$ ，则 $X$ 和 $Y$ 的相关系数 $\rho = \_$ .
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}(本题满分 10 分)
+
+求函数 $f(x,y) = (y - x)(y - x^2)$ 的极值.
+
+\Qn{18}(本题满分 12 分)
+
+已知函数 $g(x)$ 连续， $g(0)=0$ ，设 $f(x)=\int_{0}^{x}g(x^{2}t)\mathrm{d}t$ ，求 $f'(x)$ 的表达式，并判断 $f'(x)$ 在 x=0 处的连续性.
+
+\Qn{19}(本题满分 12 分)
+
+若曲线 $y = f(x)$ 的切线斜率在 $[a, b]$ 上单调递增，证明曲线 $y = f(x)$ 在 $[a, b]$ 上是凹的.
+
+\Qn{20}(本题满分 12 分)
+
+若对第一卦限内任一有向闭曲面 $\Sigma$ 恒有
+
+\[
+\oiint_ {\Sigma} x ^ {2} z \varphi (y) \mathrm{d} y \mathrm{d} z + 2 x z \varphi^ {\prime} (y) \mathrm{d} z \mathrm{d} x - x z ^ {2} \mathrm{e} ^ {y} \mathrm{d} x \mathrm{d} y = 0,
+\]
+
+其中 $\varphi(y)$ 具有二阶连续导数， $\varphi(\pi) = \varphi'(\pi) = \frac{\mathrm{e}^{\pi} - 1}{2}$ ，求 $\varphi(y)$ .
+
+\Qn{21}（本题满分 12 分）
+设 $\alpha_{1} = \left( \begin{array}{c}2\\ 2\\ -1 \end{array} \right),\alpha_{2} = \left( \begin{array}{c} - 1\\ -3\\ 2 \end{array} \right),\alpha_{3} = \left( \begin{array}{c}0\\ -4\\ 3 \end{array} \right)$ ，并记 $A = \left( \begin{array}{ccc}2 & -1 & 0\\ 2 & -3 & -4\\ -1 & 2 & 3 \end{array} \right).$
+
+(I) 求 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 的一个极大线性无关组；
+
+(II) 求 $A^{n}$ (n > 2).
+
+\Qn{22}(本题满分 12 分)
+
+设随机变量 X 的概率分布为 $P\{X=k\}=\frac{1}{2^{k+1}}+\frac{a}{3^{k}}, k=1,2,\ldots$
+
+(I) 求 $a$ 的值;
+
+(II) 求 $X$ 的数学期望 $EX$ 与方差 $DX$ ;
+
+(III) 比较 $E(X|X > 1)$ 与 $E(X|X > 2)$ 的大小，并说明理由.
+
+\end{document}

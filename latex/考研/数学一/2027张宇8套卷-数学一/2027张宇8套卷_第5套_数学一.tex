@@ -1,0 +1,158 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 张宇八套卷（数学一）· 第5套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}设 $g(x)$ 在 x = 0 的某邻域内连续， $f(x)$ 具有一阶连续导数，且满足 $\lim_{x \to 0} \frac{g(x)}{x} = -3$ ， $f'(x) = \ln(1 + x^2) - x \int_0^1 g(xt) dt$ ，则
+A. x = 0 是 $f(x)$ 的极大值点.
+B. x = 0 是 $f(x)$ 的极小值点.
+C. $(0, f(0))$ 是曲线 $y = f(x)$ 的拐点.
+D. 以上说法均不正确.
+
+\Qn{2}设
+
+\[
+f (x, y) = \left\{ \begin{array}{l l} x \cos \frac {1}{y} + y \cos \frac {1}{x}, & x y \neq 0, \\ 0, & x y = 0, \end{array} \right.
+\]
+
+以下三个结论：\textcircled{\scriptsize 1} $\lim_{x\to0}\lim_{y\to0}f(x,y)$ 存在；\textcircled{\scriptsize 2} $\lim_{y\to0}\lim_{x\to0}f(x,y)$ 不存在；\textcircled{\scriptsize 3} $\lim_{(x,y)\to(0,0)}f(x,y)=0$ 。正确结论的个数为
+A. 0.
+B. 1.
+C. 2.
+D. 3.
+
+\Qn{3}设函数 $f(x)$ 在区间 $[a, b]$ 上可积，则以下四个结论：
+\textcircled{\scriptsize 1}当 $\int_{a}^{b} f^{2}(x) \mathrm{d}x = 0$ 时，在 $[a, b]$ 上恒有 $f(x) = 0$ ;
+\textcircled{\scriptsize 2}存在 $\xi \in [a, b]$ ，使得 $\int_{a}^{b} f(x) \mathrm{d}x = f(\xi)(b - a)$ ;
+\textcircled{\scriptsize 3}当 $x \in [a, b]$ 时，有 $\frac{\mathrm{d}}{\mathrm{d}x} \left[ \int_{a}^{x} f(t) \mathrm{d}t \right] = f(x)$ ;
+\textcircled{\scriptsize 4}当 $x \in [a, b]$ 时，有 $\frac{\mathrm{d}}{\mathrm{d}x} \left[ \int_{a}^{x} f(t) \mathrm{d}t + \int_{x}^{b} f(t) \mathrm{d}t \right] = 0$ .
+正确结论的个数为
+A. 4.
+B. 3.
+C. 2.
+D. 1.
+
+\Qn{4}设面密度为 1 的均匀薄板是由 $y = x^{2}$ 及 $y = 1$ 所围成的有界区域，记为 $D$ ，则该薄板对直线 $l: y = -1$ 的转动惯量为
+A. $\iint_{D}(y + 1)^{2}\mathrm{d}x\mathrm{d}y.$ B. $\iint_{D}(y - 1)^{2}\mathrm{d}x\mathrm{d}y.$ C. $\iint_{D}(x - 1)^{2}\mathrm{d}x\mathrm{d}y.$ D. $\iint_{D}(x + 1)^{2}\mathrm{d}x\mathrm{d}y.$
+
+\Qn{5}已知向量组 $\beta_{1} = \begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}$ , $\beta_{2} = \begin{pmatrix} a \\ 2 \\ 1 \end{pmatrix}$ , $\beta_{3} = \begin{pmatrix} b \\ 1 \\ 0 \end{pmatrix}$ 与向量组 $\alpha_{1} = \begin{pmatrix} 1 \\ 2 \\ -3 \end{pmatrix}$ , $\alpha_{2} = \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix}$ , $\alpha_{3} = \begin{pmatrix} 9 \\ 6 \\ -7 \end{pmatrix}$ 具有相同的秩，且 $\beta_{3}$ 可由 $\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性表示，则 $(a, b) =$ A. (5,15). B. (15,5). C. (6,18). D. (18,6).
+
+\Qn{6}已知 $f(x_{1}, x_{2}, x_{3}) = \mathbf{x}^{\mathrm{T}}\mathbf{A}\mathbf{x}$ 经正交变换 $\mathbf{x} = \mathbf{Q}\mathbf{y}$ 化为 $g(y_{1}, y_{2}, y_{3}) = y_{1}^{2} + 2y_{2}^{2} + ay_{3}^{2}(a \neq 0)$ ，且 $Q^{-1} A^{*} Q = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & 0 & \frac{1}{a} \end{pmatrix}$ ,
+
+其中 $A^{*}$ 是 A 的伴随矩阵，则对任意 $x \neq 0$ ，有
+A. $f(x_{1},x_{2},x_{3})>0$ . B. $f(x_{1},x_{2},x_{3})=0$ . C. $f(x_{1},x_{2},x_{3})<0$ . D. $f(x_{1},x_{2},x_{3})\leqslant0$ .
+
+\Qn{7}线性方程组 $\left\{\begin{aligned}x_{1}+x_{2}+ax_{3}&=4,\\ x_{1}-x_{2}+2x_{3}&=-4,\\ -x_{1}+ax_{2}+x_{3}&=a^{2}\end{aligned}\right.$ 所代表的三个平面不可能的位置关系为
+
+A.
+
+\begin{center}\includegraphics[width=0.65\linewidth]{../images/3518aab2001274ed2da9a669625f754228b24e1aa2f09e70aae6deccd0e0ac3a.jpg}\end{center}
+
+B.
+
+\begin{center}\includegraphics[width=0.65\linewidth]{../images/2ec0177af741aef12db6f7ed53b73440038890ffc8ef4bb66976c2b83dd30ae2.jpg}\end{center}  
+C.
+
+\begin{center}\includegraphics[width=0.65\linewidth]{../images/3d9e785da41373cc9e10c3c915b307f6cefb6dbf438fe524a47f45bce3cad9f1.jpg}\end{center}  
+D.
+
+\begin{center}\includegraphics[width=0.65\linewidth]{../images/5309aa4f17b07d06967840a3e8ddca2342db4087c4f41537104e8798c21049a1.jpg}\end{center}
+
+\Qn{8}假设 $\{X_{n}\} (n\geqslant 1)$ 为独立同分布的连续型随机变量序列，其概率密度为 $f(x)$ ，分布函数 $F(x)$ 是 $x$ 的严格单调函数，则 $\lim_{n\to \infty}P\left\{\frac{1}{n}\sum_{i = 1}^{n}F(X_i)\leqslant \frac{1}{2}\right\} =$ A. $\frac{1}{3}$ . B. $\frac{1}{2}$ . C. $\frac{2}{3}$ . D. 1.
+
+\Qn{9}设连续型随机变量 $X$ 的分布函数为 $F(x)$ , $EX = \mu$ , $DX = \sigma^2 (\sigma > 0)$ , 若随机变量 $Y$ 的分布函数为 $G(y) = F\left(\frac{y - \mu}{\sigma}\right)$ , 则 $EY$ 和 $DY$ 分别为 A. $\frac{\mu}{\sigma + 1}, \sigma^4$ . B. $\mu (\sigma + 1), \sigma^4$ . C. $\frac{\mu}{\sigma + 1}, \sigma^2$ . D. $\mu (\sigma + 1), \sigma^2$ .
+
+\Qn{10}已知总体 $X$ 的概率密度为 $f(x) = \frac{1}{2}\mathrm{e}^{-|x - \theta|}, -\infty < x < +\infty,$
+
+$x_{1}\leqslant x_{2}\leqslant\cdots\leqslant x_{10}$ 是来自该总体的简单随机样本的观察值，则 $\theta$ 的最大似然估计值为
+A. $\frac{x_{5}}{2}$ . B. $\frac{x_{6}}{2}$ . C. $\frac{x_{6}-x_{5}}{2}$ . D. $\frac{x_{5}+x_{6}}{2}$ .
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}$\lim_{x\to 0}\frac{1}{x}\left(\frac{\sqrt{1 + x^2}}{\sin x} -\cot x\right) = \_$ .
+
+\Qn{12}设直线 $L: \left\{ \begin{array}{l} 2x + y + z - 3 = 0, \\ 2x + 2y + z - 4 = 0 \end{array} \right.$ 绕 $z$ 轴旋转所得旋转曲面为 $S$ , 则 $S$ 与平面 $z = 0$ 和 $z = 1$ 所围成的立体的体积为 \bk.
+
+\Qn{13}设 $y(x)$ 是微分方程 $xy' - y = -9x^{4} + 6x^{2}(x > 0)$ 满足条件 $y(1) = 3$ 的解，则曲线 $y = y(x)$ 的凹区间为 \bk.
+
+\Qn{14}设 $\boldsymbol{F}(x,y,z)=y^{2}\boldsymbol{i}+2xz\boldsymbol{j}+x^{2}yk$ ，则 rot $\boldsymbol{F}(1,0,1)=$ \bk.
+
+\Qn{15}已知 $A = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}$ ，若 $(PA)^{2} = PA$ ，P 为可逆矩阵，则 P = \bk.
+
+\Qn{16}已知 3 台机器的寿命均服从参数为 $\lambda$ 的指数分布, 现 3 台机器同时开始工作且相互独立, 记 $X$ 为直到最后一台机器坏掉的时间, 已知 $E X = \frac{11}{3}$ , 则 $\lambda = \_$ .
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}（本题满分 10 分）
+设 $g(x)=\left\{\begin{aligned}f'(0),&x=0,\\ \frac{f(x)}{x},&x\neq0.\end{aligned}\right.$ 证明：(1) 若 $f(0)=0,\quad f''(0)$ 存在，则有 $g'(0)=\frac{1}{2}f''(0);$
+
+(2) 若 $f(0) = 0$ ，且 $f(x)$ 在 $(- \infty, +\infty)$ 上有连续的二阶导数，则 $g'(x)$ 在 $(- \infty, +\infty)$ 上连续.
+
+\Qn{18}（本题满分 12 分）
+设平面光滑曲线 L 位于 x 轴上方并经过点 $M(1,2)$ ，并且具有如下性质：从原点到此曲线上任意一点的法线的距离等于该点到 x 轴的距离。求此曲线方程，并求该方程确定的函数 $y = y(x)$ 的极值。
+
+\Qn{19}（本题满分 12 分）
+已知 $f(x)$ 是周期为 $2\pi$ 的函数，其在 $[- \pi, \pi]$ 上的表达式为 $f(x) = \begin{cases} x + 2\pi, & -\pi \leqslant x < 0, \\ 0, & x = 0, \\ x, & 0 < x \leqslant \pi, \end{cases}$ 将 $f(x)$ 展开为傅里叶级数.
+
+\Qn{20}（本题满分 12 分）
+计算 $I = \oint_{L} (y^{2} - z^{2}) \mathrm{d}x + (2z^{2} - x^{2}) \mathrm{d}y + (3x^{2} - y^{2}) \mathrm{d}z$ ，其中 $L$ 是平面 $x + y + z = 2$ 与柱面 $|x| + |y| = 1$ 的交线，从 $z$ 轴正向看去 $L$ 为逆时针方向.
+
+\Qn{21}（本题满分 12 分）
+某高速公路网络的交通流量如图所示，其中 a, b 为常数，已知结点 A, B, C, D 处均满足流入量等于流出量，且该交通网络的流量 $(x_{1}, x_{2}, x_{3}, x_{4}, x_{5})$ 有解.
+
+(1) 求流量通解;
+
+(2) 当 $x_{4}$ 交通封闭时, 求此时 $x_{2}$ 的最大流量.
+
+\begin{center}\includegraphics[width=0.65\linewidth]{../images/bc29e2447503e53f7ae7d0bca78f079e9aaecbf470286510d6490c226b50216a.jpg}\end{center}
+
+\Qn{22}（本题满分 12 分）
+一给水设备每次供水时间为 2 小时, 已知该设备启动时发生故障的概率为 $p$ . 一旦设备启动, 它的无故障工作时间 $X$ 服从指数分布, 平均无故障工作时间 $(EX)$ 为 10 小时. 试求设备每次启动无故障工作时间 $Y$ 的分布函数 $F_{Y}(y)$ .
+
+\end{document}

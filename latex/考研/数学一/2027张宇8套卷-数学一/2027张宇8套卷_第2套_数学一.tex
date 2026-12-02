@@ -1,0 +1,167 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 张宇八套卷（数学一）· 第2套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}设函数 $f(x)$ 有二阶连续导数， $\lim_{x \to 0} \frac{f(x)}{\int_0^{x^2} \frac{\sin t}{t} \mathrm{d}t} = -1$ ，则
+A. $f(x)$ 在点 $x = 0$ 处取得极大值.
+B. $f(x)$ 在点 $x = 0$ 处取得极小值.
+C. 点 $(0, f(0))$ 是曲线 $y = f(x)$ 的拐点.
+D. $x = 0$ 不是 $f(x)$ 的极值点， $(0, f(0))$ 也不是曲线 $y = f(x)$ 的拐点.
+
+\Qn{2}设 $M = \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \left( \frac{\sin^{3} x}{1 + x^{2}} \cos^{4} x + 1 \right) \, dx$ , $N = \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \left( \ln \frac{4 + x}{4 - x} + \cos^{3} x \right) \, dx$ , $P = \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} (\mathrm{e}^{x^{2}} \sin x - 2) \, dx$ ，则
+A. M < N < P.
+B. M < P < N.
+C. P < N < M.
+D. N < P < M.
+
+\Qn{3}设 $f(x,y)=\left\{\begin{aligned}&\frac{xy}{x^{2}+y^{2}},&x^{2}+y^{2}\neq0,\\ &0,&x^{2}+y^{2}=0,\end{aligned}\right.$ 则函数 $f(x,y)$ A. 在点 $(0,0)$ 处连续.
+B. 在点 $(0,0)$ 处一阶偏导数不存在.
+C. 在点 $(0,0)$ 的邻域内无界.
+D. 与 $\sin(x+y)$ 之积在点 $(0,0)$ 处连续.
+
+\Qn{4}设空间曲面 $\Sigma_{1}: z = \frac{x^{3} + y^{3}}{3}$ , $\Sigma_{2}: z = \frac{x^{2} - y^{2}}{2}$ , $\Sigma_{3}: z = \frac{x^{2}y^{2}}{2}$ 被柱面 $x^{2} + y^{2} = 1$ 所截部分的面积分别为 $S_{1}, S_{2}, S_{3}$ , 则  
+A. $S_{1} > S_{2} > S_{3}$ . B. $S_{2} > S_{1} > S_{3}$ . C. $S_{3} > S_{1} > S_{2}$ . D. $S_{3} > S_{2} > S_{1}$ .
+
+\Qn{5}设 A 是 $3 \times 2$ 矩阵，且 $A^{T}A = E$ ， $\alpha$ 为 3 维非零列向量， $\beta = AA^{T}\alpha$ ，则以下结论：
+\textcircled{\scriptsize 1}A 的列向量正交；\textcircled{\scriptsize 2}Ax = β 无解；\textcircled{\scriptsize 3} $A^{T}\alpha = A^{T}\beta$ ；\textcircled{\scriptsize 4} $\beta$ 与 $\alpha - \beta$ 正交.
+所有正确结论的序号为
+A. \textcircled{\scriptsize 1}\textcircled{\scriptsize 3}.
+B. \textcircled{\scriptsize 2}\textcircled{\scriptsize 4}.
+C. \textcircled{\scriptsize 1}\textcircled{\scriptsize 2}\textcircled{\scriptsize 3}.
+D. \textcircled{\scriptsize 1}\textcircled{\scriptsize 3}\textcircled{\scriptsize 4}.
+
+\Qn{6}设 A 是 n 阶实对称矩阵，则 “存在 n 阶矩阵 B，使 $AB + B^{T}A$ 是正定矩阵” 是 “ $r(A) = n$ ” 的
+A. 充分非必要条件.
+B. 必要非充分条件.
+C. 充分必要条件.
+D. 既非充分也非必要条件.
+
+\Qn{7}设 $f(x_{1}, x_{2}, x_{3}) = \boldsymbol{x}^{\mathrm{T}} A \boldsymbol{x}$ ， $A = A^{\mathrm{T}}$ ， $\boldsymbol{x} = (x_{1}, x_{2}, x_{3})^{\mathrm{T}}$ ，A 的特征值为 $\lambda_{1}, \lambda_{2}, \lambda_{3}$ ，且 $\lambda_{1} > \lambda_{2} > \lambda_{3}$ ，对应的特征向量分别为 $\xi_{1}, \xi_{2}, \xi_{3}$ 。若 $x^{T} x = 1, x^{T} \xi_{1} = 0$ ，则 $f(x_{1}, x_{2}, x_{3})$ 的最大值为
+A. $\lambda_{1}.$ B. $\lambda_{2}.$ C. $\lambda_{1} + \lambda_{2}.$ D. $\lambda_{2} + \lambda_{3}.$
+
+\Qn{8}设 $(X,Y)$ 服从二维正态分布, $EX = \mu_{1}$ , $DX = \sigma_{1}^{2}$ , $EY = \mu_{2}$ , $DY = \sigma_{2}^{2}$ , $\rho_{XY} = \rho$ , 且 $\mu_{1} \neq \mu_{2}$ , $\sigma_{1} \neq \sigma_{2}$ .
+
+记 $\xi = aX + bY$ , $\eta = aX - bY$ , $ab \neq 0$ . 如果 $\xi$ 与 $\eta$ 相互独立，则 a 与 b 应满足关系式
+
+A. $\frac{a^{2}}{b^{2}} = \frac{\sigma_{2}^{2}}{\sigma_{1}^{2}}$ .
+
+B. $\frac{a^{2}}{b^{2}} = \frac{\sigma_{1}^{2}}{\sigma_{2}^{2}}$ .
+
+C. $\frac{a^{2}}{b^{2}} = \frac{\mu_{2}^{2}}{\mu_{1}^{2}}$ .
+
+D. $\frac{a^{2}}{b^{2}} = \frac{\mu_{1}^{2}}{\mu_{2}^{2}}$ .
+
+\Qn{9}设随机事件 $A, B$ 满足 $0 < P(A) < 1$ , $0 < P(B) < 1$ , 则 $P(AB) > P(A)P(B)$ 的充要条件是
+A. $P(A \overline{B}) > P(A)P(\overline{B})$ .
+B. $P(\overline{AB}) > P(\overline{A})P(\overline{B})$ .
+C. $P(B|\overline{A}) > P(B|A)$ .
+D. $P(A|\overline{B}) > P(A|B)$ .
+
+\Qn{10}设随机变量 $X, Y$ 独立同分布于 $E(\lambda)$ , 其中 $\lambda > 0$ , $F(x)$ 为 $X$ 的分布函数, 则下列随机变量中与 $F(X)$ 同分布的是  
+A. $\frac{2X}{X + Y}$ . B. $\frac{X}{Y}$ . C. $\frac{X + Y}{2X}$ . D. $\frac{Y}{X + Y}$ .
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}$\int_{1}^{+\infty}\frac{\ln x}{(1 + x)^{2}}\mathrm{d}x =$
+
+\Qn{12}设 $y = y(x)$ 及 $z = z(x)$ 由方程 $\mathrm{e}^z - xyz = 0$ 及 $xz^2 = \ln y$ 所确定，则 $\left.\frac{\mathrm{d}z}{\mathrm{d}x}\right|_{x=\frac{1}{2}} =$ \bk.
+
+\Qn{13}设连续单增函数 $f(x)$ 满足 $\int_{+\infty}^{x}\frac{\mathrm{d}t}{f(t)}\cdot \int_{-\infty}^{x}f(t)\mathrm{d}t = -1$ 且 $f(0) = 1$ ，则 $f(x) =$ \bk.
+
+\Qn{14}设 $u = x^{2}y + 2xy^{2} - 3yz^{2}$ ，则 $\operatorname{div}(\operatorname{grad} u) =$ \bk.
+
+\Qn{15}已知线性方程组 (I) $\left\{ \begin{array}{l} x_{1} - x_{2} + 3x_{3} - 2x_{4} = 0, \\ x_{1} + x_{2} - x_{3} - 6x_{4} = 0 \end{array} \right.$ 与 (II) $\left\{ \begin{array}{l} 3x_{1} + ax_{2} + x_{3} - 2x_{4} = 0, \\ 2x_{2} - 5x_{3} + (a - 1)x_{4} = 0, \\ x_{1} - x_{2} + 2x_{3} = 0 \end{array} \right.$ 没有非零公共
+
+解，则 $a$ 的取值范围是
+
+\Qn{16}设二维随机变量 $(X,Y) \sim N\left(0,0; \frac{1}{25}, \frac{1}{25}; 0\right)$ ，则 $D(|3X - 4Y|) =$ \bk.
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}(本题满分 10 分)
+
+求 $\lim_{x\to 0}\left(1 + \frac{1}{x^2} -\frac{1}{x^3}\ln \frac{2 + x}{2 - x}\right).$
+
+\Qn{18}(本题满分 12 分)
+
+求向量 $\boldsymbol{A}=(xy+z,zx+y,yz+x)$ 流出立体 $\Omega$ 的通量，其中 $\Omega$ 是由曲面 $z=1-x^{2}-y^{2}$ 与平面 2y=z 围成的空间闭区域.
+
+\Qn{19}(本题满分 12 分)
+
+若光滑曲线 $y = f(x)$ 在区间 $[a, b]$ 上是凹的，证明 $y = f(x)$ 的切线斜率在 $[a, b]$ 上单调递增.
+
+\Qn{20}(本题满分 12 分)
+
+设 $f(x)$ 在 $(-\infty, +\infty)$ 上连续， $n$ 为任意正整数，且
+
+\[
+\int_ {0} ^ {x} f (x - t) \mathrm{e} ^ {\frac {t}{n}} \mathrm{d} t = \cos x - 1, x \in (- \infty , + \infty).
+\]
+
+(I) 求 $f(x)$ 的表达式;
+
+(II) 记 $I_{n} = f(0) - \frac{1}{n}$ , 求 $\sum_{n=1}^{\infty} \frac{I_{n}}{2^{n+1}}$ .
+
+\Qn{21}(本题满分 12 分)
+
+设 $A = \begin{pmatrix} -1 & -2 & 6\\ -1 & 0 & 3\\ -1 & -1 & 4 \end{pmatrix},B = \begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 1 & 1 \end{pmatrix}.$
+
+(I) $A$ 是否可以相似对角化？判断并说明理由.
+
+(II) 求可逆矩阵 $P$ ，使得 $P^{-1}AP = B$ .
+
+\Qn{22}（本题满分 12 分）
+袋中有 $N$ 枚硬币, 其中 $\theta$ 枚是普通硬币, 即掷出正面和反面的概率各为 $\frac{1}{2}$ , 其余的 $N - \theta$ 枚硬币两面都是正面. 从袋中随机取一枚硬币, 不查看它是何种硬币, 连续掷两次, 记下所得结果, 然后将它放回袋中. 记 $X$ 为将一枚硬币连续掷两次正面出现的次数. 如此重复 $n$ 次, 设记录结果中正面出现 0 次、1 次、2 次的次数分别为 $n_0, n_1, n_2 (n_0 + n_1 + n_2 = n)$ .
+
+(I) 求 $X$ 的分布律;
+
+(II) 求未知参数 $\theta$ 的最大似然估计值 $\hat{\theta}$ .
+
+\end{document}

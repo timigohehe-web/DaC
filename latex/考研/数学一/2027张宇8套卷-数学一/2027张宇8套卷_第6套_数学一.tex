@@ -1,0 +1,150 @@
+% !TEX program = xelatex
+\documentclass[9pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65cm,top=0.55cm,bottom=0.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\setlength{\columnsep}{0.9em}
+\setlength{\columnseprule}{0.3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\scriptsize\thepage}}
+\pagestyle{empty}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{0.92}
+\setlength{\abovedisplayskip}{0.5pt}
+\setlength{\belowdisplayskip}{0.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.22em plus 0.15em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.03em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.18em}\nobreak\justheadingtrue}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.1em plus 0.1em}\fi\noindent\textbf{【#1】}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.5pt}{10.2pt}\selectfont
+
+\twocolumn[\Hone{2027 张宇八套卷（数学一）· 第6套}]
+
+
+\Htwo{一、选择题（1–10 题，每题 5 分，共 50 分）}
+
+\Qn{1}$\lim_{n\to \infty}\frac{1}{n}\sum_{i = 1}^{n}\int_{1}^{\frac{i}{n}}\frac{\sin x}{x}\mathrm{d}x =$ A. $1 - 2\cos 1.$ B. $\cos 1 - 1.$ C. $1 - 2\sin 1.$ D. $\sin 1 - 1.$
+
+\Qn{2}设函数 $f(x)$ 与 $g(x)$ 满足 $f(x_0) = g(x_0)$ ， $f'(x_0) < g'(x_0)$ ，则必存在 $\delta > 0$ ，使得
+A. 当 $x \in (x_0 - \delta, x_0) \cup (x_0, x_0 + \delta)$ 时，有 $f(x) < g(x)$ .
+B. 当 $x \in (x_0 - \delta, x_0) \cup (x_0, x_0 + \delta)$ 时，有 $f(x) > g(x)$ .
+C. 当 $x \in (x_0 - \delta, x_0)$ 时，有 $f(x) > g(x)$ ，当 $x \in (x_0, x_0 + \delta)$ 时，有 $f(x) < g(x)$ .
+D. 当 $x \in (x_0 - \delta, x_0)$ 时，有 $f(x) < g(x)$ ，当 $x \in (x_0, x_0 + \delta)$ 时，有 $f(x) > g(x)$ .
+
+\Qn{3}设方程 $y'' + ay' + y = (x + 1)e^{bx}$ 的每一个解 $y = y(x)$ 在区间 $[0, +\infty)$ 上均有界，则实数 a, b 满足
+A. $a \geqslant 0, b < 0.$ B. $a \geqslant 0, b > 0.$ C. a > 0, b > 0.
+D. a < 0, b > 0.
+
+\Qn{4}若 $\frac{(y^2 + 2xy + ax^2)\mathrm{d}x - (x^2 + 2xy + by^2)\mathrm{d}y}{(x^2 + y^2)^2}$ 为某函数 $u(x,y)$ 的全微分，则 A. $a = 1, b = 1.$ B. $a = 1, b = -1.$ C. $a = -1, b = 1.$ D. $a = -1, b = -1.$
+
+\Qn{5}设 3 阶矩阵 A, B 满足 $r(BA) < r(AB)$ ，对于以下结论：
+\textcircled{\scriptsize 1}ABx = 0 与 BAx = 0 有非零公共解；
+\textcircled{\scriptsize 2}ABAx = 0 与 BABx = 0 有非零公共解.
+
+正确的说法是
+A. \textcircled{\scriptsize 1}正确，\textcircled{\scriptsize 2}正确. 
+B. \textcircled{\scriptsize 1}正确，\textcircled{\scriptsize 2}错误. 
+C. \textcircled{\scriptsize 1}错误，\textcircled{\scriptsize 2}正确. 
+D. \textcircled{\scriptsize 1}错误，\textcircled{\scriptsize 2}错误.
+
+\Qn{6}以下两个矩阵，可用同一可逆矩阵 P 相似对角化的是
+A. $\begin{pmatrix}1&1\\1&0\end{pmatrix},\begin{pmatrix}0&1\\1&1\end{pmatrix}.$ B. $\begin{pmatrix}1&1\\1&-1\end{pmatrix},\begin{pmatrix}-1&1\\1&1\end{pmatrix}.$ C. $\begin{pmatrix}0 & 1 \\1 & 1\end{pmatrix},\begin{pmatrix}-1 & 1 \\1 & 0\end{pmatrix}.$ D. $\begin{pmatrix}0 & 1 \\1 & -1\end{pmatrix},\begin{pmatrix}-1 & 1 \\1 & 0\end{pmatrix}.$
+
+\Qn{7}已知 $A = \begin{pmatrix} 2 & a - 6 & -2 \\ a + 3 & 1 & -4 \\ 4 & 2 & -4 \end{pmatrix}$ ，则 a = 1 是存在两个不同的 3 阶矩阵 B 与 C，使得 AB = AC 成立的
+A. 充分必要条件.
+B. 充分非必要条件.
+C. 必要非充分条件.
+D. 既非充分也非必要条件.
+
+\Qn{8}设总体 X 的概率密度为 $f(x)=\left\{\begin{aligned}&\frac{2x}{\alpha^{2}},&0\leqslant x\leqslant\alpha,\\ &0,& 其他, \end{aligned}\right.$ 其中 $\alpha(\alpha>1)$ 是未知参数， $X_{1},X_{2},\cdots,X_{n}$ 是来自总体 X 的简单随机样本，记 $p=P\{0<X<\sqrt{\alpha}\}$ ， $X_{(1)}=\min\{X_{1},X_{2},\cdots,X_{n}\}$ ， $X_{(n)}=\max\{X_{1},X_{2},\cdots,X_{n}\}$ ，则 p 的最大似然估计量 $\hat{p}$ 为
+A. $\sqrt{X_{(1)}}$ . B. $\sqrt{X_{(n)}}$ . C. $\frac{1}{X_{(1)}}$ . D. $\frac{1}{X_{(n)}}$ .
+
+\Qn{9}已知随机变量 $X$ 的概率密度为 $f(x) = \begin{cases} \frac{1}{C\sqrt{2\pi}\sigma}\mathrm{e}^{-\frac{1}{2\sigma^2}(x - \mu)^2}, & x \geqslant 0, \\ 0, & x < 0, \end{cases}$ 其中 $C > 0, \sigma > 0$ . 记标准正态分布函数为 $\Phi(t)$ ，概率密度为 $\varphi(t)$ ，则 $C$ 的值与 $X$ 的期望 $EX$ 分别为  
+A. $\Phi\left(\frac{\mu}{\sigma}\right), \mu + \varphi\left(\frac{\mu}{\sigma}\right)\frac{\sigma}{\Phi\left(\frac{\mu}{\sigma}\right)}.$ B. $\Phi\left(\frac{\mu}{\sigma}\right), \mu + \varphi\left(\frac{\mu}{\sigma}\right)\frac{\sigma\mu}{\Phi\left(\frac{\mu}{\sigma}\right)}.$ C. $\Phi\left(\frac{\mu}{\sigma}\right) + \mu, \varphi\left(\frac{\mu}{\sigma}\right)\frac{\sigma}{\Phi\left(\frac{\mu}{\sigma}\right)}.$ D. $\Phi\left(\frac{\mu}{\sigma}\right) + \mu, \varphi\left(\frac{\mu}{\sigma}\right)\frac{\sigma\mu}{\Phi\left(\frac{\mu}{\sigma}\right)}.$
+
+\Qn{10}设随机变量 $X, Y, Z$ 满足 $DX = DZ$ , $DY = 4DX$ , 且 $\rho_{XY} = -1$ , $\rho_{XZ} = \frac{1}{2}$ , 则 $X$ 与 $Y + Z$ 的相关系数为
+
+A. $\frac{\sqrt{3}}{2}$ .
+
+B. $-\frac{\sqrt{3}}{2}$ .
+
+C. $\frac{3}{4}$ .
+
+D. $-\frac{3}{4}$ .
+
+\Htwo{二、填空题（11–16 题，每题 5 分，共 30 分）}
+
+\Qn{11}$\lim_{x\to0}\left(\frac{2+x}{\sin x}-\frac{2}{x}\right)=$ \bk.
+
+\Qn{12}设可微函数 $f(x)$ 及其反函数 $g(x)$ 满足关系式 $\int_{1}^{f(x)} g(t) \, \mathrm{d}t = \frac{1}{3} \left( x^{\frac{3}{2}} - 8 \right) (x > 0)$ ，则 $f(x) =$ \bk.
+
+\Qn{13}$\sum_{n=1}^{\infty}(-1)^{n}\frac{n}{2^{n}}(x-1)^{2n}$ 的收敛域为 \bk.
+
+\Qn{14}$\int_ {- 2} ^ {2} \mathrm{d} x \int_ {- \sqrt {4 - x ^ {2}}} ^ {\sqrt {4 - x ^ {2}}} \mathrm{d} y \int_ {0} ^ {x} \frac {x ^ {2}}{(x ^ {2} + y ^ {2}) ^ {2}} \mathrm{d} z = \underline {\quad}$.
+
+\Qn{15}二次型 $f(x_{1}, x_{2}, x_{3}) = (x_{1} - x_{2} + x_{3})^{2} + (x_{2} - ax_{3})^{2} + (ax_{3} + x_{1})^{2}$ 的秩为 2，则 $a =$ \bk.
+
+\Qn{16}设 A, B, C 为随机事件，A 与 B 相互独立，且 $P(A) = P(B) = P(C) = \frac{1}{3}$ ， $P(B \cup C) = \frac{2}{3}$ ，则 $P(AB \cup C) =$ \bk.
+
+\Htwo{三、解答题（17–22 题，共 70 分）}
+
+\Qn{17}(本题满分 10 分)
+
+求曲线 $y = \frac{1 + \int_0^{\frac{1}{x}}\mathrm{e}^{t^2}\mathrm{d}t}{1 - \mathrm{e}^{\frac{1}{x}}} (x > 0)$ 的斜渐近线.
+
+\Qn{18}(本题满分 12 分)
+
+设 $y = y(x)(0 \leqslant x \leqslant 1)$ 具有二阶连续导数，曲线 $y = y(x)$ 为凸的，且位于第一象限，在其上每一点的曲率等于 $\frac{y}{(2 - y^2)^{\frac{3}{2}}}$ ，又设该曲线在原点与直线 $y = x$ 相切，求曲线的表达式.
+
+\Qn{19}(本题满分 12 分)
+
+已知连续函数 $f(x)$ 满足 $f(x) = \mathrm{e}^{x} - \int_{0}^{x}f(t)\mathrm{d}t$ ，将 $f(x)$ 展开成 $x$ 的幂级数.
+
+\Qn{20}(本题满分 12 分)
+
+计算曲面积分 $\iint_{\Sigma} x^{2} \mathrm{d}y \mathrm{d}z + \mathrm{d}z \mathrm{d}x + \frac{\mathrm{e}^{2}}{\sqrt{x^{2} + y^{2}}} \mathrm{d}x \mathrm{d}y$ ，其中 $\Sigma$ 为 $z = \sqrt{x^2 + y^2} (0 \leqslant z \leqslant 1)$ 的下侧.
+
+\Qn{21}(本题满分 12 分)
+
+若矩阵 $\mathbf{A}$ 的伴随矩阵 $A^{*} = \left( \begin{array}{ccc}3 & 2 & -2\\ 0 & -1 & 0\\ a & 2 & -3 \end{array} \right)$ 相似于矩阵 $B = \left( \begin{array}{ccc} - 1 & 0 & 0\\ -2 & 1 & 0\\ 0 & 0 & -1 \end{array} \right)$ ，其中 $|\mathbf{A}| > 0$
+
+(1) 求 $a$ 的值;
+
+(2) 求 $A^{99}$ .
+
+\Qn{22}（本题满分 12 分）
+设商场某日的顾客总数 N 服从泊松分布 $P(\lambda)$ ，单个顾客每次的消费额为 1(单位：元)，令 $X_{j}$ 表示第 j 个顾客 n 次试验消费的次数， $X_{j}$ 与 N 独立且服从二项分布 $B(n,p)$ .
+
+(1) 已知 $N = m (m > 0)$ 的条件下, 求全天营业额 $S$ 的概率分布;
+
+(2) 计算 $E(S \mid N)$ ;
+
+(3) 计算 $ES$ .
+
+\end{document}
