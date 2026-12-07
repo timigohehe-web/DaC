@@ -1,0 +1,617 @@
+\documentclass[10pt,a4paper]{ctexart}
+
+% ==================== 页面与基础排版 ====================
+\usepackage[top=1.5cm, bottom=1.6cm, left=1.4cm, right=1.4cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ==================== 配色（打印友好：灰度层次清晰） ====================
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{crimson}{HTML}{9B2C2C}
+\definecolor{bglight}{HTML}{F7FAFC}
+\definecolor{bgwarn}{HTML}{FFF5F5}
+\definecolor{bgblue}{HTML}{EBF4FF}
+\definecolor{bgsample}{HTML}{F4F6F8}
+\definecolor{rulegray}{HTML}{CBD5E0}
+
+% ==================== 页眉页脚 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate} 2027考研英语一 · 大作文终极模板合订本（天赢专用）}
+\fancyhead[R]{\small\color{slate} 江锋立 · 考前12天封版}
+\fancyfoot[C]{\small\color{slate} 第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==================== 标题样式 ====================
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0em}{}[\vspace{-0.4em}\textcolor{navy}{\rule{\textwidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\titleformat{\subsubsection}{\small\bfseries\color{crimson}}{}{0em}{}
+\titlespacing*{\subsubsection}{0pt}{5pt}{2pt}
+
+% ==================== 列表紧凑 ====================
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.22}
+
+% ==================== 语义宏 ====================
+\newcommand{\slot}[1]{\textbf{\textcolor{navy}{[#1]}}}
+\newcommand{\en}[1]{{\small\texttt{#1}}}
+\newcommand{\ok}{\textcolor{navy}{\ding{51}}}
+\newcommand{\no}{\textcolor{crimson}{\ding{55}}}
+\newcommand{\sone}{\textcolor{slate}{$\star$}}
+\newcommand{\stwo}{\textcolor{navy}{$\star\star$}}
+\newcommand{\sthree}{\textcolor{crimson}{$\star\star\star$}}
+\newcommand{\tagbox}[1]{\colorbox{bgblue}{\scriptsize\bfseries\textcolor{navy}{#1}}}
+
+% ==================== 定制盒子 ====================
+\newtcolorbox{masterbox}[1][]{
+  enhanced, breakable,
+  colback=bglight, colframe=navy,
+  boxrule=0.8pt, arc=2pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=navy,
+  title={#1}
+}
+
+\newtcolorbox{warnbox}[1][]{
+  enhanced, breakable,
+  colback=bgwarn, colframe=crimson,
+  leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+  arc=1.5pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\small\color{crimson},
+  colbacktitle=bgwarn,
+  title={#1}
+}
+
+\newtcolorbox{samplebox}[1][]{
+  enhanced, breakable,
+  colback=bgsample, colframe=rulegray,
+  leftrule=2.5pt, rightrule=0.3pt, toprule=0.3pt, bottomrule=0.3pt,
+  arc=1pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  fontupper=\small,
+  title={\small\bfseries\color{navy}#1},
+  colbacktitle=bgsample,
+  attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{treebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=slate,
+  boxrule=0.6pt, arc=2pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fontupper=\small,
+  title={\small\bfseries\color{white}#1},
+  colbacktitle=slate
+}
+
+% ==================== 正文开始 ====================
+\begin{document}
+
+% ==============================================================================
+% PART 1: 一页纸速查（考前 5 分钟看这个）
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{navy} 英语一大作文 · 考前 5 分钟速查页}\\[3pt]
+  {\small\color{slate} 江锋立 · 2026-12-07 · 天赢专用 · 可单独打印前两页贴桌角}
+\end{center}
+\vspace{-4pt}
+
+\begin{masterbox}[1. 唯一总骨架（默念三遍 · 全篇 200\textasciitilde215 词 · 18\textasciitilde20 行）]
+\small
+\textbf{【首段 · 60\textasciitilde65 词】} 首段模具（T1\textasciitilde T7 选一）+ \textbf{定调句}（必须把立意砸死）\\
+\textbf{【二段 · 100\textasciitilde110 词】} 过渡句 $\rightarrow$ \textbf{斧1}（宏观强调句） $\rightarrow$ \textbf{斧2}（微观 \texttt{Not only} 倒装） $\rightarrow$ \textbf{斧3}（四叉选一，唯一真分叉）\\
+\textbf{【三段 · 40\textasciitilde45 词】} \texttt{To sum up / In conclusion} + \texttt{as long as} / \texttt{Only in this way}（按四叉对应，绝不串台）
+\end{masterbox}
+
+\subsection*{2. 首段七类速配（第一句 + 定调句）}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{1.9cm} X X}
+\toprule
+代号 & 第一句模具 & 定调句（收口） \\
+\midrule
+T1 单图和谐/物象 & As is symbolically depicted in the picture above, \slot{地点} \slot{倒装动词} \slot{主体}, \slot{adj} as well as \slot{adj}, \slot{doing}, with \slot{细节}. & Behind the \slot{adj} scene lies a \slot{heartening} truth: \slot{立意}. \\
+T2-a 图表动态 & The \slot{line/bar/table} above illustrates the changes in \slot{主题} from \slot{起} to \slot{终}, with \slot{主体} registering steady growth. & What the chart captures is not a temporary fluctuation but an irreversible upward trend in \slot{主题}. \\
+T2-b 图表静态 & The \slot{bar/pie} chart above presents the distribution of \slot{主题}, with \slot{第一名} accounting for the largest share. & What these figures clearly underscore is the growing importance people attach to \slot{主题}. \\
+T3 单图对话/纠结 & As is symbolically depicted in the picture above, \slot{地点} \slot{倒装动词} \slot{A}, \slot{动作A}, whereas \slot{B} \slot{动作B}.（单人用 \texttt{torn between A and B}） & What this sharp contrast reveals is nothing less than the profound truth that the value of \slot{X} can hardly be overstated in our personal growth. \\
+T4 双图表 & The pie chart above illustrates \slot{群体}'s attitudes towards \slot{主题}, while the adjacent bar chart highlights their major concerns. & What these figures reveal is a marked shift toward \slot{主题}, accompanied by notable caution. \\
+T5 双图画对比 & In the first picture, \slot{A} \slot{动作A}, \slot{状态A}. In the second, by contrast, \slot{B} \slot{动作B}, \slot{状态B}. & What this pair of drawings highlights is \slot{核心对立}---a sharp reminder that \slot{正向立意}. \\
+T6 图画+图表 & As is symbolically depicted in the picture on the left, in \slot{地点} \slot{倒装动词} \slot{双主体}, one of whom \slot{A}, whereas the other \slot{B}. Meanwhile, the adjacent \slot{chart} reveals that \dots & What both depictions jointly underscore is that while \slot{正面}, \slot{隐忧}---a phenomenon that deserves our serious attention. \\
+讽刺批判（负） & 同 T1 / T3，形容词换贬义（\texttt{selfish as well as indifferent}） & What the picture satirizes is a disturbing trend: \slot{现象}---a phenomenon that deserves our serious reflection. \\
+T7 文字/概要 & In the excerpt above, the author draws our attention to a thought-provoking issue: \slot{主题词}. Specifically, the author contends that \slot{改写观点}. & 同意：\texttt{I largely subscribe to this viewpoint, as the value of [X] can hardly be overstated.} / 反对：\texttt{While this argument holds a grain of truth, I cannot fully agree with it, as [隐忧] deserves our serious reflection.} \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{3. 第二段母版（背死，只换词）}
+\begin{masterbox}
+\small
+\textbf{过渡：} This \slot{pivotal role / inspiring trend / phenomenon}, in my view, does not emerge out of nowhere, but is deeply rooted in several intertwined \slot{dimensions / factors}.\\
+\textbf{斧1：} On a macro level, it is \slot{宏观A} and \slot{宏观B} that lay a solid foundation for \slot{主题X}.\\
+\textbf{斧2：} On a micro level, not only \slot{does/do} \slot{X} \slot{V1}, but \slot{it/they} also \slot{enables/enable} \slot{群体Y} to \slot{V2}, which \slot{落点}.\\
+{\scriptsize\color{slate} \textbf{which 落点}：图画 $\rightarrow$ \texttt{which ultimately determines the height of our future achievements.}；图表态度 $\rightarrow$ \texttt{which largely accounts for its wide acceptance.}；图表纯正面 $\rightarrow$ \texttt{which makes it an indispensable part of daily life.}}
+\end{masterbox}
+
+\subsection*{4. 斧3 四叉（唯一分水岭） \& 第三段四款（一一对应）}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{1.8cm} X X}
+\toprule
+类型 & 斧3 动作 & 第三段收尾 \\
+\midrule
+\textcircled{1} 歌功颂德（图表涨/全正） & Equally vital is policy support such as official funding and \slot{热词}---a powerful engine without which such rapid progress could hardly be sustained. & To sum up, as long as \slot{主体} make concerted efforts to \slot{积极动词}, \slot{核心事物} is bound to \slot{专属升华}. \\
+\textcircled{2} 调查报告（有担忧/不满） & Nevertheless, such enthusiasm is not without reservations: \slot{痛点1}, \slot{痛点2}, and \slot{痛点3}, all of which constitute their major concerns. & To sum up, while the potential of \slot{X} is undeniable, its healthy development hinges on concrete solutions. On the one hand, \slot{A} must \slot{措施1}. On the other hand, \slot{B} ought to \slot{措施2}. Only in this way can \slot{X} truly win lasting public trust. \\
+\textcircled{3} 价值·正面（图画正能量） & In contrast, were it not for \slot{X}, we would easily \slot{反面代价} and fail to become a better version of ourselves.（避连续倒装退回 \texttt{Without it,...}） & In conclusion, \slot{X} is by no means a dispensable ornament, but the fundamental bedrock of a fulfilling life. As long as we hold fast to this quality and refuse to yield to secular noise, it is bound to bear rich fruit in the journey ahead. \\
+\textcircled{4} 价值·负面（图画讽刺） & 过渡换 \texttt{This disturbing phenomenon}；斧1换 \texttt{fast-paced modern life and prevailing utilitarian mindset}；斧2好处换危害；斧3：\texttt{If left unchecked, this tendency would gradually [后果], eroding [对象].} & To sum up, the phenomenon reflected in the picture sounds a timely alarm for us all. It is high time that we \slot{过去式} and \slot{过去式}. Only by doing so can we \slot{正向结果}. \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection*{5. 高频速查弹药（痛点 / 政策热词 / 升华句）}
+{\scriptsize
+\textbf{痛点三连（考场现拼）：} \texttt{the technology has yet to mature} / \texttt{safety standards have yet to be perfected} / \texttt{the price remains prohibitive for ordinary families}。备选：\texttt{data privacy is not yet rigorously protected} / \texttt{relevant regulations are still lagging behind} / \texttt{after-sales service lags behind sales growth} / \texttt{over-reliance erodes independent thinking}。\\[2pt]
+\textbf{政策热词（接在 \texttt{official funding and} 后）：} 文化 \texttt{the protection of intangible cultural heritage}；乡村 \texttt{rural revitalization programs}；产业科技 \texttt{industrial upgrading programs}；养老 \texttt{elderly care programs}；教育 \texttt{educational reform programs}；健康 \texttt{the Healthy China initiative}；环保 \texttt{the Beautiful China initiative}。\\[2pt]
+\textbf{升华句（别乱配）：} 文化/城市/产业/乡村 \texttt{radiate new vigor and vitality in the modern era}；科技/智能 \texttt{win wider public trust and bring genuine convenience to ordinary families}；养老 \texttt{build an age-friendly society where seniors live with dignity}；环保 \texttt{make our cities greener and our lives healthier}；乡村 \texttt{pave a solid road toward common prosperity}；消费 \texttt{enable more families to enjoy a convenient and comfortable modern life}；教育 \texttt{empower the younger generation to shoulder social responsibilities}；健康 \texttt{safeguard the physical and mental well-being of the whole nation}；万能 \texttt{deliver tangible benefits to millions of ordinary people}。
+}
+
+\begin{warnbox}[考场三条条件反射]
+\scriptsize
+\textbf{1.} 看题干有没有「担忧/不满/关注点/满意度」 $\rightarrow$ 有，斧3必走\textcircled{2}。\quad
+\textbf{2.} 首段写完数词数 $\rightarrow$ 超 70 词立刻砍细节。\quad
+\textbf{3.} 卡拼写超 3 秒 $\rightarrow$ 立刻降级换词，别硬憋。
+\end{warnbox}
+
+% ==============================================================================
+% PART 2: 大作文终极母版（三合一 · 全主题词覆盖）
+% ==============================================================================
+\newpage
+\begin{center}
+  {\LARGE\bfseries\color{navy} 第一册 · 大作文终极母版（三合一 · 全主题词覆盖）}\\[3pt]
+  {\small\color{slate} 全篇 90\% 的句子一字不改，只在【首段类型】和【斧3 分叉】两处换东西}
+\end{center}
+
+\section{一、先看清共性：一套骨架，四个分叉，七个首段模具}
+
+{\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.0cm} X p{4.8cm}}
+\toprule
+段落 & 三个模板的共同动作 & 差异点 \\
+\midrule
+首段 & 描述 + \textbf{一句话定调}（\texttt{What...is that} / \texttt{Behind...lies}） & 只有首段模具不同（T1\textasciitilde T7） \\
+二段·过渡 & \texttt{This X, in my view, does not emerge out of nowhere, but is deeply rooted in several intertwined factors/dimensions.} & 只换 \texttt{factors} / \texttt{dimensions} 一个词 \\
+二段·斧1 & \texttt{On a macro level, it is A and B that ...}（强调句，白送分） & 只换 A、B 两个宏观背景词 \\
+二段·斧2 & \texttt{On a micro level, not only does X V1, but it also enables Y to V2, which ...} & 只换 X / V1 / Y / V2 / which 落点 \\
+二段·斧3 & \textbf{\textcolor{crimson}{$\leftarrow$ 唯一真分叉}} & 政策补刀 / 转折痛点 / 正向反证 / 揭乱象摆危害 \\
+三段 & \texttt{To sum up, as long as ..., X is bound to ...} & 只换主体 + 升华词 \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{二、第二段精解：2 句锁死 + 1 句分叉}
+
+\subsection{1. 过渡句（三款，按题型挑，全篇只用一个）}
+{\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.8cm} X}
+\toprule
+题型 & 过渡句（绝不写 \texttt{There are many reasons}；\texttt{inspiring} 别漏字母） \\
+\midrule
+图画（品质类） & \texttt{This pivotal role, in my view, is deeply rooted in several intertwined dimensions.} \\
+图表·动态增长 & \texttt{This inspiring trend, in my view, does not emerge out of nowhere, but is deeply rooted in several intertwined factors.} \\
+图表·态度调查 & \texttt{These findings, in my view, do not emerge out of nowhere, but are deeply rooted in several intertwined factors.} \\
+\bottomrule
+\end{tabularx}
+}
+
+\subsection{2. 斧1 · 宏观（强调句，四款变体防撞车）}
+{\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.8cm} X p{2.4cm}}
+\toprule
+变体 & 句式 & 适用 \\
+\midrule
+A【首选】 & \texttt{On a macro level, it is [宏观A] and [宏观B] that lay a solid foundation for [X].} & 全通用 \\
+B & \texttt{On a macro level, in an era when [完整从句], this quality has become less of an option than a necessity.} & 图画品质类 \\
+C & \texttt{On a macro level, against the backdrop of [名词短语], [X] has become a rigid demand rather than a luxury.} & 图表需求类 \\
+D & \texttt{On a macro level, it is [宏观战略] that provides both the fertile soil and the driving force for [X].} & 政策色彩浓 \\
+\bottomrule
+\end{tabularx}
+}
+{\footnotesize\color{crimson}\textbf{硬约束}：\texttt{In an era when} 后必须接完整从句（主谓俱全）。\no\ \texttt{In an era when rapid change} $\rightarrow$ \ok\ \texttt{In an era when technology reshapes every industry}。}
+
+\subsection{3. 斧2 · 微观（倒装，三款变体）}
+{\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.8cm} X p{2.8cm}}
+\toprule
+变体 & 句式 & 装置 \\
+\midrule
+A【首选】 & \texttt{On a micro level, not only does [X] [V1], but it also enables [Y] to [V2], which [落点].} & Not only 部分倒装 \\
+B & \texttt{On a micro level, not merely does [X] [V1], but it further equips [Y] to [V2], which [落点].} & not merely...but further \\
+C & \texttt{On a micro level, it is precisely [X] that not only [V1], but also [V2], which [落点].} & 强调句内嵌 not only \\
+\bottomrule
+\end{tabularx}
+}
+{\footnotesize\textbf{三条硬约束}：\textcircled{1} \texttt{Not only does + 主语 + 动词原形}，复数用 \texttt{do}；\textcircled{2} \texttt{enables them to} 里 \texttt{them} 必须回指；\textcircled{3} \texttt{which} 必须回答“为什么大家接受/为什么重要”，不能只罗列好处。}
+
+\subsection{4. 斧3 · 唯一分叉口（夸到底 / 查到底 / 论到底 / 骂到底）}
+
+\subsubsection*{分叉 \textcircled{1} · 歌功颂德型 $\rightarrow$ 政策补刀（图表一路涨 / 全正面）}
+\begin{masterbox}
+\small
+\texttt{Equally vital is policy support such as official funding and \slot{热词抓手}---a powerful engine without which such rapid progress could hardly be sustained.}
+\end{masterbox}
+{\footnotesize 装置：表语倒装 + 破折号同位语 + \texttt{without which} 含蓄虚拟。拼写注意：\texttt{support}（非 supprot）、\texttt{sustained}。}
+
+\subsubsection*{分叉 \textcircled{2} · 调查报告型 $\rightarrow$ 转折痛点（图里带担忧 / 不满 / 关注点）}
+\begin{masterbox}
+\small
+\texttt{Nevertheless, such enthusiasm is not without reservations: \slot{痛点1}, \slot{痛点2}, and \slot{痛点3}, all of which constitute their major concerns.}
+\end{masterbox}
+{\footnotesize 备选：\texttt{..., which largely account for their lingering concerns.} \textbf{\color{crimson}死线：图里出现担忧/不满/关注点，此句一字不能少，漏掉直接掉档。} 痛点三短句公式：技术/制度 + 安全/质量 + 价格/门槛。}
+
+\subsubsection*{分叉 \textcircled{3} · 价值论证型·正面 $\rightarrow$ 正向赋能 + 反证（图画正能量，最高频）}
+\begin{masterbox}
+\small
+\texttt{In contrast, were it not for \slot{such a quality / X}, we would easily \slot{反面代价} and fail to become a better version of ourselves.}
+\end{masterbox}
+{\footnotesize 保底款：\texttt{Without it, we would easily [反面代价] and fail to become a better version of ourselves.}（若斧2已倒装，此处退回 \texttt{Without...} 防相邻倒装）。\textbf{禁忌}：正面论证二段严禁出现“讽刺/批判/抨击”字样。}
+
+\subsubsection*{分叉 \textcircled{4} · 价值论证型·负面 $\rightarrow$ 揭乱象 + 摆危害（讽刺批判，整段换三处）}
+\begin{masterbox}
+\small
+\textbf{【过渡】} \texttt{This disturbing phenomenon, in my view, does not emerge out of nowhere, but is deeply rooted in several intertwined factors.}\\
+\textbf{【斧1】} \texttt{On a macro level, it is the fast-paced modern life and the prevailing utilitarian mindset that have given rise to such behaviour.}\\
+\textbf{【斧2】} \texttt{On a micro level, such behaviour not only \slot{个人危害}, but it also \slot{家庭/社会危害}, which \slot{落点：undermines the very fabric of family life / social trust}.}\\
+\textbf{【斧3】} \texttt{If left unchecked, this tendency would gradually \slot{恶化后果}, eroding \slot{被侵蚀对象：family bonds / personal potential / social trust}.}
+\end{masterbox}
+
+{\scriptsize
+\begin{tabularx}{\textwidth}{p{2.2cm} p{2.1cm} p{2.4cm} p{2.6cm} X}
+\toprule
+\textbf{真题} & \textbf{现象} & \textbf{个人危害} & \textbf{家庭/社会危害} & \textbf{落点} \\
+\midrule
+2005 养老足球赛 & 四子推诿赡养 & 丧失基本良知 & 家庭伦理崩塌 & \texttt{undermines the very fabric of family life} \\
+2006 追星 & 盲目崇拜高消费 & 迷失自我、荒废学业 & 助长浮躁消费风气 & \texttt{erodes genuine self-worth} \\
+2014 手机聚会 & 聚会各玩手机 & 失去真实交流能力 & 人际疏离、情感冷漠 & \texttt{undermines genuine human connection} \\
+2020 拖延 & 该做的事一再拖 & 效率崩塌、焦虑累积 & 错失机会、团队受损 & \texttt{erodes personal potential} \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{三、第三段四款收尾 \& 结构轮换表}
+
+\begin{warnbox}[第三段语法防雷]
+\footnotesize
+\begin{itemize}
+  \item \textbf{负面论证铁律}：骂完必须给解法，语气是“警醒”不是“赞美”，不许写“国家必将更加繁荣”。
+  \item \texttt{It is high time that} 后必须用\textbf{过去式}：\texttt{we cultivated / reflected on / took action}（写原型是硬伤）。
+  \item \textbf{主谓防雷}：\texttt{the whole society}（单数）配 \texttt{makes}；\texttt{the authorities and citizens}（复数）配 \texttt{make}。
+  \item \texttt{as long as} 三坑：不倒装；必须接完整从句；主将从现（绝不写 \texttt{as long as we will...}）。
+\end{itemize}
+\end{warnbox}
+
+\subsection{结构轮换表（铁律：全篇倒装最多两个，且绝不相邻）}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.9cm} X X p{3.1cm}}
+\toprule
+位置 & 首选装置 & 备用装置 & 绝不能再出现 \\
+\midrule
+首段·描述 & 介词倒装 + \texttt{whereas} 对比 & 正装 + \texttt{with} 独立主格 & 连续两句倒装 \\
+首段·定调 & \texttt{What ... is that} 主语从句 & \texttt{Behind ... lies a truth} 全倒装 & \texttt{It is apparent that} \\
+二段·过渡 & 双重否定 \texttt{not ... out of nowhere, but ...} & \texttt{reflect both ... and ...} & \texttt{There are many reasons} \\
+二段·斧1 & \texttt{it is ... that} 强调句 & \texttt{In an era when} 定语从句 & 再来一个强调句 \\
+二段·斧2 & \texttt{Not only does} 部分倒装 & \texttt{not merely ... but further} & 再来一个 Not only \\
+二段·斧3 & \texttt{Were it not for} 倒装虚拟 & \texttt{Without ...} 介词短语 & 相邻再倒装 \\
+三段·总结 & \texttt{is by no means A, but B} & \texttt{while ... , ... hinges on} & \texttt{is very important} \\
+三段·收尾 & \texttt{as long as} 正装条件句 & \texttt{Only in this way can we} 倒装 & 全篇第三个倒装 \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{四、主题词弹药库（十大主题 $\times$ 五槽位）}
+{\footnotesize\color{slate} 用法：先判题型 $\rightarrow$ 挑主题 $\rightarrow$ 按槽位取词填母版。难度：\sone\ 闭眼写 / \stwo\ 写前默念 / \sthree\ 拼不准立刻降级。}
+
+{\scriptsize
+\begin{longtable}{>{\bfseries\color{navy}}p{1.6cm} p{15.8cm}}
+\toprule
+槽位 & 词块（背词块，不背整句） \\
+\midrule
+\endhead
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{1} 养老与银发经济（2026 英一原型）}} \\
+宏观 & \texttt{the national strategy of actively responding to population aging} \stwo\ / \texttt{the accelerating aging of the population} \stwo\ / \texttt{the booming silver economy} \sone \\
+V1 微观 & \texttt{relieve the caregiving burden on adult children} \sone\ / \texttt{bridge the digital divide for the elderly} \stwo \\
+V2 微观 & \texttt{enable seniors to live more independently and with dignity} \stwo\ / \texttt{reduce the risk of falls and accidents} \sone \\
+痛点 & \texttt{the technology has yet to mature} \stwo\ / \texttt{safety standards have yet to be perfected} \stwo\ / \texttt{the price remains prohibitive for ordinary families} \stwo\ / \texttt{the loss of human companionship} \stwo \\
+升华 & \texttt{...is bound to build an age-friendly society where seniors live with dignity.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{2} 育儿托育与生育友好}} \\
+宏观 & \texttt{supportive measures for childbirth and parenting} \stwo\ / \texttt{the construction of a birth-friendly society} \stwo \\
+V1/V2 & \texttt{alleviate the financial and emotional strain on young parents} \stwo\ / \texttt{free working mothers from the dilemma between career and family} \stwo \\
+痛点 & \texttt{quality public nursery resources remain scarce} \stwo\ / \texttt{service standards lack unified regulation} \stwo\ / \texttt{the cost of childcare is disproportionately high} \stwo \\
+升华 & \texttt{...will foster a birth-friendly environment where young families dare and wish to raise children.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{3} 科技 · AI · 新质生产力}} \\
+宏观 & \texttt{the rapid advancement of technology} \sone（最安全）/ \texttt{the innovation-driven development strategy} \stwo\ / \texttt{industrial upgrading and digital transformation} \stwo\ / \texttt{the robust development of new quality productive forces} \sthree \\
+V1/V2 & \texttt{liberate people from repetitive manual chores} \stwo\ / \texttt{streamline tedious daily routines} \stwo\ / \texttt{enhance convenience and efficiency in daily life} \sone \\
+痛点 & \texttt{over-reliance on technology erodes independent thinking} \stwo\ / \texttt{algorithmic loopholes pose privacy risks} \sthree\ / \texttt{the digital divide excludes some social groups} \stwo \\
+升华 & \texttt{...will empower ordinary people with greater convenience and a smarter way of living.} \sone\ / \texttt{...is bound to inject sustained momentum into high-quality development.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{4} 医疗健康与全民健身}} \\
+宏观 & \texttt{the implementation of the Healthy China initiative} \stwo\ / \texttt{the growing public awareness of disease prevention} \sone \\
+V1/V2 & \texttt{foster self-protection awareness and healthy habits} \stwo\ / \texttt{lower the potential risk of chronic illnesses} \stwo\ / \texttt{keep people physically fit and mentally resilient} \stwo \\
+痛点 & \texttt{high-quality medical resources remain unevenly distributed} \stwo\ / \texttt{many people still exercise without professional guidance} \sone \\
+升华 & \texttt{...will surely safeguard the physical and mental well-being of the whole nation.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{5} 生态环保 · 绿色城市（2024 英一公园）}} \\
+宏观 & \texttt{the construction of an ecological civilization} \stwo\ / \texttt{continuous investment in green public spaces} \sone\ / \texttt{the "dual carbon" goals} \stwo \\
+V1/V2 & \texttt{offer residents tranquil sanctuaries to unwind and exercise} \sthree\ / \texttt{nurture an eco-friendly mindset among the public} \stwo\ / \texttt{make urban life greener and more liveable} \sone \\
+痛点 & \texttt{maintenance costs for green facilities remain high} \stwo\ / \texttt{uncivilized behaviour still damages the environment} \stwo\ / \texttt{green spaces are unevenly distributed} \stwo \\
+升华 & \texttt{...will ensure a harmonious coexistence between humanity and nature.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{6} 文化传承与文化自信（2023 龙舟）}} \\
+宏观 & \texttt{the protection of intangible cultural heritage} \sthree（降级 \texttt{heritage preservation}）/ \texttt{the deepening of cultural confidence} \stwo\ / \texttt{the growing public enthusiasm for traditional festivals} \sone \\
+V1/V2 & \texttt{evoke collective memory and emotional resonance} \stwo\ / \texttt{enrich people's spiritual life} \sone\ / \texttt{strengthen cultural identity} \stwo \\
+痛点 & \texttt{excessive commercialization strips heritage of its authentic spirit} \sthree\ / \texttt{intricate folk crafts face a shortage of young successors} \stwo \\
+升华 & \texttt{...is bound to radiate new vigor and vitality in the modern era.} \sone（仅文化/城市/产业）/ \texttt{...will allow our heritage to shine on the global stage.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{7} 乡村振兴与物流基建（2022 英二快递）}} \\
+宏观 & \texttt{the strategy of comprehensive rural revitalization} \stwo（降级 \texttt{rural development}）/ \texttt{the upgrading of rural logistics and digital infrastructure} \stwo \\
+V1/V2 & \texttt{open up new income channels for local farmers} \stwo\ / \texttt{narrow the development gap between urban and rural areas} \stwo\ / \texttt{unclog the two-way flow of farm produce and manufactured goods} \sthree \\
+痛点 & \texttt{last-mile delivery in remote villages remains inefficient} \sthree\ / \texttt{cold-chain storage facilities are far from adequate} \sthree\ / \texttt{rural e-commerce talent is still in short supply} \stwo \\
+升华 & \texttt{...will pave a solid road toward common prosperity.} \stwo \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{8} 消费升级与内需（2025 英一家电）}} \\
+宏观 & \texttt{the national drive to expand domestic demand} \stwo\ / \texttt{the continuous growth of residents' disposable income} \stwo \\
+V1/V2 & \texttt{save households precious time and energy} \sone\ / \texttt{improve the quality of family life} \sone\ / \texttt{enjoy greater comfort and convenience} \sone \\
+痛点 & \texttt{counterfeit goods undermine consumer confidence} \stwo\ / \texttt{after-sales service lags behind sales growth} \stwo \\
+升华 & \texttt{...is bound to add remarkable resilience to domestic economic circulation.} \sthree（降级 \texttt{...will enable more families to enjoy a convenient and comfortable modern life.} \sone） \\
+\midrule
+\multicolumn{2}{l}{\textbf{\color{navy}\textcircled{9} 教育革新与青年实践（2024 英二劳动课）}} \\
+宏观 & \texttt{the educational reform that emphasizes all-round development} \stwo\ / \texttt{universities' growing emphasis on practical ability} \stwo \\
+V1/V2 & \texttt{bridge the gap between textbook theory and real-world practice} \stwo\ / \texttt{cultivate critical thinking and collaborative skills} \stwo\ / \texttt{relieve students' academic pressure} \sone \\
+痛点 & \texttt{some practice courses degenerate into superficial formalities} \sthree\ / \texttt{evaluation and feedback mechanisms are virtually absent} \sthree \\
+升华 & \texttt{...will empower the younger generation to shoulder social responsibilities with competence.} \stwo \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{\textcircled{10} 个人品质类（图画题专用 · 四母题合流）}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.3cm} X p{3.6cm} p{3.6cm}}
+\toprule
+母题 & 主题词 X & 负面对立面 & 反面代价（分叉\textcircled{3}用） \\
+\midrule
+一·坚守本心/独立思考 & \texttt{pursuing what we love} \sone\ / \texttt{independent thinking} \sone\ / \texttt{staying true to one's genuine passion} \stwo & \texttt{catering to secular trends} \stwo\ / \texttt{blind conformity} \stwo & \texttt{lose our direction} / \texttt{drift wherever applause leads us} \\
+二·坚韧自律/长期主义 & \texttt{unyielding perseverance} \stwo\ / \texttt{strict self-discipline} \sone\ / \texttt{a long-term perspective} \sone & \texttt{yielding to temporary comfort} \sone\ / \texttt{seeking immediate gratification} \stwo & \texttt{give up halfway} / \texttt{be blinded by short-term gains} \\
+三·认知格局/终身学习 & \texttt{an open mind and a long-term perspective} \sone（首选）/ \texttt{lifelong learning} \sone\ / \texttt{intellectual curiosity} \sone & \texttt{a short-sighted mindset} \sone\ / \texttt{narrow specialization} \stwo & \texttt{be trapped in a short-sighted mindset} \\
+四·心态韧性/家庭担当 & \texttt{constructive optimism} \stwo\ / \texttt{filial piety and familial responsibility} \stwo & \texttt{self-pity over spilt milk} \sone\ / \texttt{shirking one's duty to aged parents} \stwo & \texttt{remain bogged down in regret} / \texttt{lose our direction} \\
+\bottomrule
+\end{tabularx}
+}
+{\footnotesize\textbf{万能立意总纲}：\texttt{stepping out of one's narrow comfort zone and embracing a long-term vision to achieve self-transcendence}。拼不准立刻退回 \texttt{perseverance / cooperation / integrity}。}
+
+\section{五、30 秒决策树 · 时间轴 · 60 秒自查 · 拼写降级表}
+
+\begin{treebox}[30 秒决策树（进考场只看这一张）]
+\footnotesize
+\textbf{看图/表 $\rightarrow$}
+\begin{itemize}
+  \item \textbf{只有图}：
+    \begin{itemize}
+      \item 和谐 / 物象 / 正能量 $\rightarrow$ 首段 \textbf{T1}，过渡 \texttt{pivotal role/dimensions}，斧3【\textbf{分叉\textcircled{3}}】，三段【\textbf{收尾\textcircled{3}}】
+      \item 两人对立 / 一人纠结（正向）$\rightarrow$ 首段 \textbf{T3}，过渡 \texttt{pivotal role/dimensions}，斧3【\textbf{分叉\textcircled{3}}】，三段【\textbf{收尾\textcircled{3}}】
+      \item 讽刺批判 / 揭露丑恶 $\rightarrow$ 首段 \textbf{T1/T3}（换 \texttt{satirizes}），过渡 \texttt{disturbing phenomenon}，斧1换 \texttt{utilitarian mindset}，斧3【\textbf{分叉\textcircled{4}}】，三段【\textbf{收尾\textcircled{4}}】
+    \end{itemize}
+  \item \textbf{只有图表}：
+    \begin{itemize}
+      \item 有年份一路涨 $\rightarrow$ \textbf{T2-a}，过渡 \texttt{inspiring trend/factors}，斧3【\textbf{分叉\textcircled{1}}】，三段【\textbf{收尾\textcircled{1}}】
+      \item 无年份全正面占比 $\rightarrow$ \textbf{T2-b}，过渡 \texttt{inspiring trend/factors}，斧3【\textbf{分叉\textcircled{1}}】，三段【\textbf{收尾\textcircled{1}}】
+      \item 有「担忧/不满/关注点/满意度」$\rightarrow$ \textbf{T2-c / T4}，过渡 \texttt{findings/factors}，斧3【\textbf{分叉\textcircled{2}}】，三段【\textbf{收尾\textcircled{2}}】
+    \end{itemize}
+  \item \textbf{双图表} $\rightarrow$ 首段 \textbf{T4}，再按「只有图表」三条分支走。\quad \textbf{双图画} $\rightarrow$ 首段 \textbf{T5}，按「只有图」三条分支走。
+  \item \textbf{图+表杂交} $\rightarrow$ 首段 \textbf{T6}，再按右图性质走「只有图表」分支。
+  \item \textbf{纯文字节选（防爆冷）} $\rightarrow$ 首段 \textbf{T7}：同意走【\textbf{分叉\textcircled{3}+收尾\textcircled{3}}】；部分同意/反对走【\textbf{分叉\textcircled{2}/\textcircled{4}+收尾\textcircled{2}/\textcircled{4}}】。
+\end{itemize}
+\textbf{\color{crimson}两条死线}：1. 出现「担忧/不满/关注点」必走分叉\textcircled{2}；2. 讽刺批判图画必走分叉\textcircled{4}。
+\end{treebox}
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\subsection*{考场时间轴（全篇 200\textasciitilde215 词）}
+{\scriptsize
+\begin{tabularx}{\linewidth}{l X r}
+\toprule
+时间 & 动作 & 字数 \\
+\midrule
+14:00--14:15 & 小作文（格式 $>$ 内容） & 100 词 \\
+14:15--14:22 & 大作文首段：描述 + 定调 & 60\textasciitilde65 词 \\
+14:22--14:38 & 大作文二段：过渡 + 斧1/2/3 & 100\textasciitilde110 词 \\
+14:38--14:45 & 大作文三段 + 通读改错 & 40\textasciitilde45 词 \\
+14:45 之后 & 全部时间给客观题 & --- \\
+\bottomrule
+\end{tabularx}
+}
+\subsection*{每日 8 分钟背法（考前 12 天）}
+{\scriptsize
+\begin{itemize}
+  \item \textbf{早自习前 3m}：空口默念二段母版（过渡+斧1+斧2）。
+  \item \textbf{中午 3m}：默写斧3分叉句各一遍。
+  \item \textbf{晚上 2m}：抽一个主题念五槽位词块，不写整句。
+\end{itemize}
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\subsection*{拼写降级表（卡 3 秒立刻换）}
+{\scriptsize
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+想写 & 高危点 & 降级版 \\
+\midrule
+\texttt{prohibitive} & 双写 p & \texttt{too expensive for ordinary families} \\
+\texttt{indispensable} & 中间 s & \texttt{essential / necessary} \\
+\texttt{resilience} & ie & \texttt{perseverance} \\
+\texttt{synergistic} & 拼不对 & \texttt{effective cooperation} \\
+\texttt{obsolescence} & 太难 & \texttt{falling behind the times} \\
+\texttt{disproportionately} & 太长 & \texttt{far too high} \\
+\texttt{revitalization} & 拼不准 & \texttt{rural development} \\
+\texttt{intangible} & 漏字母 & \texttt{traditional / folk} \\
+\texttt{technological} & 非 -ic & \texttt{technical} \\
+\texttt{sustainable} & 非 -ible & \texttt{lasting / long-term} \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+
+\subsection*{交卷前 60 秒自查（逐条划）}
+{\scriptsize
+\textbf{1.} 主谓一致（\texttt{proportion/percentage/number} 跟后置名词；\texttt{it is...that provide} 并列才用复数）。
+\textbf{2.} \texttt{Not only} 复数用 \texttt{do}。
+\textbf{3.} \texttt{which} 从句别写成独立句。
+\textbf{4.} 时态：图画一般现在时；图表数据一般过去时，趋势现在完成时。
+\textbf{5.} 划掉具体物品名（\texttt{laptop/textbook}），换抽象概念。
+\textbf{6.} 划掉 \texttt{It is apparent that / As is shown above / We can see that}。
+\textbf{7.} 划掉直译台词 \texttt{saying "..."}，换 \texttt{with + 主体 + doing + the + 抽象名词 + of}。
+\textbf{8.} \texttt{as long as} 接完整从句且主将从现。
+\textbf{9.} 全篇倒装不超 2 个且不相邻。
+\textbf{10.} 高危拼写：\texttt{technological / prohibitive / indispensable / resilience / phenomenon(phenomena) / support / upgrading}。
+\textbf{11.} \texttt{radiate new vigor and vitality} 仅配文化/城市/产业/乡村。
+\textbf{12.} 首段超 70 词立刻砍细节。
+}
+
+% ==============================================================================
+% PART 3: 首段描述专册（T1~T7 全题型全解）
+% ==============================================================================
+\newpage
+\begin{center}
+  {\LARGE\bfseries\color{navy} 第二册 · 首段描述专册（T1\textasciitilde T7 全题型全解）}\\[3pt]
+  {\small\color{slate} 主体段高度雷同，首段千差万别 —— 进考场 10 秒判定：数图数 $\rightarrow$ 看坐标/百分比 $\rightarrow$ 看有无对立}
+\end{center}
+
+\section{一、六类共用五条装配原理}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{2.3cm} X}
+\toprule
+原理 & 核心操作 \\
+\midrule
+1. 三留三砍 & \textbf{留}：对比关系（\texttt{whereas/while/in contrast}）、核心动作、情绪状态（\texttt{with an air of ease}）。\textbf{砍}：道具细节、精确台词、背景装饰。 \\
+2. 台词抽象化 & 公式：\texttt{with + 主体 + doing + the + 抽象名词 + of + 对象}。例：“真好啊龙舟赛越来越热闹” $\rightarrow$ \texttt{praising the growing popularity of the event}；“三分钟搞定” $\rightarrow$ \texttt{boasting of his remarkable efficiency}；“和专业无关” $\rightarrow$ \texttt{dismissing the lecture as irrelevant to her major}；“自己做放心” $\rightarrow$ \texttt{insisting on completing the task independently}。 \\
+3. 物品上位化 & \texttt{thick textbook} $\rightarrow$ \texttt{independent study / deep reading}；\texttt{laptop screen} $\rightarrow$ \texttt{online work / digital tasks}；\texttt{smartphone} $\rightarrow$ \texttt{mobile devices}；\texttt{handwritten notes} $\rightarrow$ \texttt{careful preparation}。 \\
+4. 倒装正装交替 & 句1倒装，句2必须正装；句1正装，句2才能倒装。绝不连续两句介词短语倒装。 \\
+5. 首段必须收口 & 描述是引子，定调才是落点。不收口第二段接不上。 \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{二、T1 · 纯图画·单图（和谐 / 物象 / 哲理 · 55\textasciitilde65 词）}
+\begin{masterbox}[结构与零件]
+\small
+\textbf{【句1·倒装】} \texttt{As is symbolically depicted in the picture above, \slot{地点} \slot{倒装动词} \slot{主体}, \slot{adj} as well as \slot{adj}, \slot{doing}, with \slot{细节/神态}.}\\
+\textbf{【句2·正装】} \texttt{Behind the \slot{adj} scene lies a \slot{heartening / timeless / simple} truth: \slot{核心立意}.}\\
+{\scriptsize\color{slate} 地点：\texttt{on the track / along the riverbank / in the center of the picture / on the vast land}；动词：\texttt{stands/sits/lies/runs/grows/rests}；双形容词：\texttt{vigorous as well as determined / cheerful as well as excited / tiny as well as warm}；细节：\texttt{with a radiant smile on his face / with keen interest / with a warm glow}。}
+\end{masterbox}
+
+\begin{samplebox}[真题成品]
+\textbf{2023 龙舟：} As is symbolically depicted in the picture above, along the riverbank stands a crowd of villagers, watching the dragon boats race, with an elderly couple praising the growing popularity of the event. Behind the festive scene lies a heartening truth: traditional culture is not fading away but reviving with fresh vigor.\\
+\textbf{2004 终点：} As is symbolically depicted in the picture above, on the track runs a young athlete, vigorous as well as determined, crossing the finishing line with a radiant smile on his face. Behind the exciting moment lies a simple truth: every ending is also a new beginning.\\
+\textbf{2008 携手：} As is symbolically depicted in the picture above, on the vast land walk two disabled men, leaning against each other's shoulders, proceeding forward with unwavering determination. Behind the heartwarming scene lies a timeless truth: cooperation provides individuals with the strength to overcome any adversity.
+\end{samplebox}
+
+{\footnotesize
+\textbf{物象型（无人）：} 拟人倒装 \texttt{in front of us stands an oil lamp, tiny as well as warm, dispelling the surrounding gloom with its bright flame.} / 容器倒装 \texttt{there boils a huge hotpot, in which diverse cultural elements are blended together.} / 场景对峙 \texttt{grows a delicate flower in a warm greenhouse, while outside a violent storm is raging.} 第二句必写：\texttt{Simple as the picture is, it conveys a truth that [主题词] is so indispensable that it deserves our utmost attention.}\\[2pt]
+\textbf{讽刺批判改写（负面论证）：} 描述句不动，双形容词换贬义（\texttt{selfish as well as indifferent / vain as well as superficial / idle as well as careless}），定调句换：\texttt{What the picture satirizes is a disturbing trend: [现象]---a phenomenon that deserves our serious reflection.}（备选：\texttt{Behind the seemingly amusing scene lies a biting satire on [现象].}）\textbf{\color{crimson}严禁用任何褒义词。}
+}
+
+\section{三、T2 · 单图表（动态增长 / 静态分布 · 55\textasciitilde65 词）}
+\begin{masterbox}[T2-a 动态增长（有年份一路涨） \& T2-b 静态分布（无年份多项占比）]
+\small
+\textbf{T2-a：} \texttt{The [line/bar/table] above illustrates the changes in [主题] from [起年] to [终年], with [主体] registering steady growth. To be specific, the figure climbed dramatically from [起点] to [终点]. What the chart captures is not a temporary fluctuation but an irreversible upward trend in [主题].}\\[2pt]
+\textbf{T2-b：} \texttt{The [bar/pie] chart above presents the distribution of [主题], with [第一名] accounting for the largest share. To be specific, [项1], [项2] and [项3] account for [X]\%, [Y]\% and [Z]\% respectively. What these figures clearly underscore is the growing importance people attach to [主题].}
+\end{masterbox}
+\begin{samplebox}[真题成品]
+\textbf{2025 家电（T2-a）：} The table above illustrates the changes in major durable consumer goods per 100 households in China from 2014 to 2023, with all categories registering steady growth. To be specific, the ownership of air conditioners climbed dramatically from 75.2 units to 145.9 units, while that of refrigerators grew modestly from 85.5 to 103.4. What the chart captures is not a temporary fluctuation but an irreversible upward trend in living standards.\\
+\textbf{2018 英二餐厅（T2-b）：} The bar chart above presents the factors influencing consumers' choice of restaurants, with special features accounting for the largest share. To be specific, unique features, restaurant service, and dining environment account for 36.3\%, 26.8\%, and 24.2\% respectively, while food price accounts for merely 8.4\%. What these figures clearly underscore is a profound shift from basic survival consumption to experiential consumption.
+\end{samplebox}
+{\footnotesize\textbf{避坑}：动态图只报起点和终点，中间年份不碰；静态图不能写 \texttt{rise/fall}；数据用一般过去时，趋势用现在完成时。}
+
+\section{四、T3 · 纯图画·单图（对话对立 / 内心冲突 · 60\textasciitilde70 词）}
+\begin{masterbox}[模式 A 两人对立（whereas） \& 模式 B 单人纠结（torn between）]
+\small
+\textbf{模式 A：} \texttt{As is symbolically depicted in the picture above, [地点] [stands/sits] [主体A], [adj] as well as [adj], [doing], whereas [主体B] [限定动词], [分词/with 细节]. What this sharp contrast reveals is nothing less than the profound truth that the value of [品质X] can hardly be overstated in our personal growth.}\\[2pt]
+\textbf{模式 B：} \texttt{As is symbolically depicted in the picture above, [地点] [sits/stands] [主体], [staring at/hesitating over] [对象], torn between [诱惑A] and [正道B]. What this dilemma reveals is nothing less than the profound truth that the value of [品质X] can hardly be overstated in our personal growth.}
+\end{masterbox}
+\begin{samplebox}[真题成品]
+\textbf{2022 讲座：} As is symbolically depicted in the picture above, in front of a notice board stand two female students, one of whom dismisses the campus lecture as irrelevant to her major and thus hardly worth attending, whereas the other maintains that acquiring new knowledge always pays off in the long run. What this sharp contrast reveals is nothing less than the profound truth that the value of an open mind and a long-term perspective can hardly be overstated in our personal growth.\\
+\textbf{2019 爬山：} As is symbolically depicted in the picture above, on the mountain trail sits an exhausted hiker, slumped on the stone steps and intending to give up halfway, whereas his companion stands firmly beside him, handing him a bottle of water with warm encouragement. What this sharp contrast reveals is nothing less than the profound truth that the value of indomitable grit and an unyielding spirit can hardly be overstated in our personal growth.\\
+\textbf{2018 选课（模式B）：} As is symbolically depicted in the picture above, in front of a computer sits a college student, staring at the course selection system in visible hesitation, torn between pursuing innovative yet challenging courses and opting for easy credits with little effort. What this dilemma reveals is nothing less than the profound truth that the value of a forward-looking vision can hardly be overstated in our personal growth.
+\end{samplebox}
+{\footnotesize\textbf{避坑}：\texttt{whereas} 两边结构要对称（同限定动词或同分词）；状态用形容词（\texttt{anxious as well as desperate} 非副词）；绝不写 \texttt{A matters far more than B}。}
+
+\section{五、T4 双图表 · T5 双图画 · T6 图画+图表 · T7 文字材料}
+
+\subsection{T4 · 双图表（60\textasciitilde70 词 · 态度+担忧）}
+\begin{samplebox}[结构与 2026 养老机器人成品]
+\textbf{结构：} \texttt{The pie chart above illustrates [群体]'s attitudes towards [主题], while the adjacent bar chart highlights their major concerns. To be specific, the majority hold a favorable view, whereas [痛点1] tops the list of concerns, followed closely by [痛点2]. What these figures reveal is a marked shift toward [主题], accompanied by notable caution.}\\
+\textbf{成品：} The pie chart above illustrates consumers' attitudes towards elderly-care robots, while the adjacent bar chart highlights their major concerns. To be specific, the majority of respondents hold a favorable view, whereas safety tops the list of concerns, followed closely by price and reliability. What these figures reveal is a marked shift toward smart eldercare, accompanied by notable caution.
+\end{samplebox}
+
+\subsection{T5 · 双图画对比（65\textasciitilde75 词 · 两图各一句，必有转折）}
+\begin{samplebox}[结构与真题成品]
+\textbf{结构：} \texttt{In the first picture, [主体A] [动作A], [状态A]. In the second, by contrast, [主体B] [动作B], [状态B]. What this pair of drawings highlights is [核心对立]---a sharp reminder that [正向立意].}\\
+\textbf{2014 手机聚会：} The two drawings above set up a sharp contrast. In the first, an elderly mother is warmly supported by her daughter as they walk along the road, with affection written on their faces. In the second, a group of young people sit around a table, each burying himself in a smartphone, indifferent to the reunion. What this pair of drawings highlights is a disturbing alienation in modern life---a sharp reminder that genuine companionship matters far more than virtual connection.\\
+\textbf{2017 有书 vs 读书：} The two pictures above form a striking contrast. In the first, a young man sits proudly beside a bookshelf packed with volumes, yet never opens a single page. In the second, another man concentrates on a book at his desk, absorbing every line with genuine interest. What this pair of drawings highlights is the vast distance between owning knowledge and truly acquiring it.
+\end{samplebox}
+
+\subsection{T6 · 图画 + 图表杂交（55\textasciitilde65 词 · 图画30 + 图表20 + 定调15）}
+\begin{samplebox}[结构与真题/押题成品]
+\textbf{结构：} \texttt{As is symbolically depicted in the picture on the left, in [地点] [倒装动词] [主体], [动作], with [状态]. Meanwhile, the adjacent [line/bar] chart reveals that [对象] surged dramatically from [起点] in [年] to [终点] in [年]. What both depictions jointly underscore is that while [正面效应], [负面隐忧]---a phenomenon that deserves our serious attention.}\\
+\textbf{2024 公园：} The drawing on the left portrays a lively scene where several urban residents are exercising joyfully in a park, with a young man praising the wonderful environment. Meanwhile, the adjacent bar chart reveals that the number of municipal parks surged remarkably from 406 in 2020 to 670 in 2022. Both depictions jointly illuminate that fruitful achievements have been made in public infrastructure.\\
+\textbf{AI 押题：} As is symbolically depicted in the picture on the left, in a library sit two students, one of whom finishes his assignment with AI, relaxed and at ease, whereas the other works diligently on her own. Meanwhile, the adjacent line chart reveals that the proportion of college students using AI tools for study surged dramatically from 21.3\% in 2023 to 81.7\% in 2026. What both depictions jointly underscore is that while AI boosts efficiency, it also raises concerns over students' over-reliance on technology---a phenomenon that deserves our serious attention.
+\end{samplebox}
+
+\subsection{T7 · 防爆冷备胎：文字材料 / 概要作文（55\textasciitilde65 词 · 二三段一字不改）}
+{\small
+1. \textbf{引出主题}：\texttt{In the excerpt above, the author draws our attention to a thought-provoking issue: [主题词].}\\
+2. \textbf{改写观点}（同义替换/主被动互换，严禁照抄）：\texttt{Specifically, the author contends that [改写后的核心观点].}\\
+3. \textbf{表明态度}：同意（接分叉\textcircled{3}）$\rightarrow$ \texttt{I largely subscribe to this viewpoint, as the value of [X] can hardly be overstated.}；部分同意/反对（接分叉\textcircled{2}/\textcircled{4}）$\rightarrow$ \texttt{While this argument holds a grain of truth, I cannot fully agree with it, as [核心隐忧] deserves our serious reflection.}
+}
+
+\section{六、首段总避坑清单（写完逐条划）}
+{\scriptsize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{0.5cm} p{2.1cm} X X}
+\toprule
+\# & 检查项 & \no\ 错误 & \ok\ 正确 \\
+\midrule
+1 & 首段词数 & 80 词堆细节 & 55\textasciitilde75 词，按类型卡死 \\
+2 & 有无收口 & 描述完就进二段 & 必须有定调句 \\
+3 & 直译台词 & \texttt{saying "..."} & \texttt{with + 主体 + doing + the + 抽象名词 + of} \\
+4 & 具体道具 & \texttt{thick textbook / laptop screen} & \texttt{independent study / digital tasks} \\
+5 & 对比连词 & 两张图直接并列 & 必须有 \texttt{whereas / by contrast / while} \\
+6 & 连续倒装 & 两句都介词短语开头 & 一句倒装一句正装 \\
+7 & 图画时态 & 用过去时 & 一律一般现在时 \\
+8 & 图表时态 & 全程过去时 & 数据过去时，趋势现在完成时 \\
+9 & 主谓一致 & \texttt{these figures reveals} & \texttt{these figures reveal} \\
+10 & 双图主语 & \texttt{the pie chart highlight} & \texttt{the pie chart highlights} \\
+11 & 初中句型 & \texttt{It is apparent that} & \texttt{What ... is that} / \texttt{Behind ... lies} \\
+12 & 定调跑偏 & 图画题写“因为经济发展” & 图画题只写价值，不写原因 \\
+\bottomrule
+\end{tabularx}
+}
+
+\end{document}
