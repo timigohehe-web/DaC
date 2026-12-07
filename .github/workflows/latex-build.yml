@@ -20,6 +20,7 @@ jobs:
         with:
           root_file: |
             latex/考研/英语一/大作文模板终极总结/江锋_英语一大作文终极模板合订本.tex
+            latex/考研/数学一/错题二刷-线代-分类编号本/错题二刷_线代_分类编号本.tex
           compiler: latexmk
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
