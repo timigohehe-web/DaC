@@ -1,0 +1,850 @@
+% !TEX program = xelatex
+\documentclass[9.5pt,a4paper,twocolumn]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{esint}
+\usepackage[margin=0.68cm,top=0.6cm,bottom=0.65cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\setlength{\columnsep}{0.95em}
+\setlength{\columnseprule}{0.35pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\footnotesize\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{1.02}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{2.5em}}}
+\newcommand{\Hone}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{0.2em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.45em plus 0.1em}\fi\noindent{\normalsize\bfseries #1}\par\vspace{0.08em}\nobreak\hrule height 0.5pt\nobreak\vspace{0.25em}\nobreak\justheadingtrue}
+\newcommand{\Note}[1]{{\scriptsize\color{black!70}（#1）}}
+\newcommand{\Qn}[1]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.3em plus 0.1em}\fi\noindent\textbf{#1}\hspace{0.15em}}
+
+\begin{document}
+\raggedright
+\fontsize{8.6pt}{10.8pt}\selectfont
+
+\twocolumn[\Hone{线性代数 · 错题二刷（114 题全量分类版）}]
+
+\Htwo{模块一：行列式（20 题）}
+
+\Qn{1-1}【2015 数一 · 第 13 题】\Note{爪形行列式展开递推放空}
+
+$n$ 阶行列式
+
+$$
+\begin{vmatrix}
+2 & 0 & \cdots & 0 & 2\\
+-1 & 2 & \cdots & 0 & 2\\
+\vdots & \vdots & & \vdots & \vdots\\
+0 & 0 & \cdots & 2 & 2\\
+0 & 0 & \cdots & -1 & 2
+\end{vmatrix}
+= \underline{\quad}.
+$$
+
+\Qn{1-2}【2025 李林六套卷（五）· 第 15 题】\Note{矩阵变换全对，最后立方算成 6}
+
+设 3 阶行列式 $|A|=1$，将 $A$ 的第 1 列加到第 2 列得 $B$，$B^{*}$ 是 $B$ 的伴随矩阵，则行列式 $\left|A^{-1}+B^{*}\right|=\underline{\quad\quad}$.
+
+\Qn{1-3}【1000题基础篇 · 1.1】\Note{三次方程韦达定理与对称行列式行和秒杀}
+
+设 $a, b, c$ 是方程 $x^3 - 2x + 4 = 0$ 的三个不同的根，则行列式 
+$$\left| \begin{array}{ccc} a & b & c \\ b & c & a \\ c & a & b \end{array} \right|$$
+的值等于（ ）.
+(A) 1 \qquad (B) 0 \qquad (C) -1 \qquad (D) -2
+
+\Qn{1-4}【1000题基础篇 · 1.3】\Note{行列式本质定义法提取指定高次项系数}
+
+设 
+$$D = \begin{vmatrix} 5x & 1 & 2 & 3 \\ x & x & 1 & 2 \\ 1 & 2 & x & 3 \\ x & 1 & 2 & 2x \end{vmatrix}$$
+则 $D$ 的展开式中 $x^3$ 的系数与 $x^4$ 的系数分别为（ ）.
+(A) -5, 10 \qquad (B) -5, -10 \qquad (C) 5, -10 \qquad (D) 5, 10
+
+\Qn{1-5}【1000题基础篇 · 1.6】\Note{三对角行列式按行展开降阶与等差递推数列}
+
+设 $n$ 阶行列式 
+$$D_n = \begin{vmatrix} 2 & 1 & 0 & \cdots & 0 \\ 1 & 2 & 1 & \cdots & 0 \\ 0 & 1 & 2 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 2 \end{vmatrix}_{n \times n}$$
+则下列结论正确的是（ ）.
+(A) $\{D_n\}$ 为等比数列 \qquad (B) $\{D_n\}$ 为等差数列
+(C) $D_n$ 为范德蒙德行列式 \qquad (D) $D_n = n$
+
+\Qn{1-6}【1000题基础篇 · 1.8】\Note{四阶行列式按行可加性合并与消元计算}
+
+计算行列式之差：
+$$\left| \begin{array}{cccc} 2 & 1 & 0 & -1 \\ -1 & 2 & -5 & 3 \\ 3 & 0 & a & b \\ 1 & -3 & 5 & 0 \end{array} \right| - \left| \begin{array}{cccc} 2 & 1 & 0 & -1 \\ -1 & 2 & -5 & 3 \\ 3 & 0 & a & b \\ 1 & -1 & 1 & 0 \end{array} \right|$$
+
+\Qn{1-7}【强化40题 · 1.7】\Note{正交阵行列式对称性与公因子提取秒杀}
+
+设 $A$ 是 $n$ 阶方阵，满足 $A A^{\mathrm{T}} = E$ 且 $|A| = -1$。则行列式 $|A + E| = \underline{\qquad\qquad}$。
+
+\Qn{1-8}【强化40题 · 1.9】\Note{主对角代数余子式之和与伴随阵的迹}
+
+设 $A$ 是 3 阶可逆矩阵，$A^{-1}$ 的特征值为 $3, 2, 1$，则 $|A|$ 的主对角线代数余子式之和 $A_{11} + A_{22} + A_{33} =$ （ ）。
+(A) $\frac{1}{6}$ \qquad (B) $\frac{1}{3}$ \qquad (C) $\frac{1}{2}$ \qquad (D) 1
+
+\Qn{1-9}【强化40题 · 1.10】\Note{多项式特定项求值与 2×2 分块行列式手残}
+
+多项式 $f(x) = \begin{vmatrix} 1 & x & -1 & x^2 + 1 \\ x & 1 & x^2 + 1 & -1 \\ -1 & x^2 + 1 & 1 & x \\ x^2 + 1 & -1 & x & 1 \end{vmatrix}$ 的常数项是 $\underline{\qquad\qquad}$。
+
+\Qn{1-10}【严选题·行列式 错题一】\Note{分块对称行列式计算暴毙}
+
+计算 4 阶行列式：
+$$
+D = \begin{vmatrix}
+a & 0 & -1 & 1 \\
+0 & a & 1 & -1 \\
+-1 & 1 & a & 0 \\
+1 & -1 & 0 & a
+\end{vmatrix}
+$$
+
+\Qn{1-11}【严选题·行列式 错题二】\Note{正交矩阵行列式恒等式（严禁民科特例法）}
+
+设 $A$ 是 $n$ 阶方阵，且 $A A^T = E$，$|A| < 0$，求 $|A + E|$。
+
+\Qn{1-12}【严选题·行列式 错题三】\Note{和差逆矩阵的行列式因式分解}
+
+设 $A, B$ 为 3 阶矩阵，且 $|A| = 3$，$|B| = 2$，$|A^{-1} + B| = 2$，求 $|A + B^{-1}|$。
+
+\Qn{1-13}【严选题·行列式 错题四】\Note{伴随矩阵与初等矩阵的标量乘法大坑}
+
+设 $A$ 为 3 阶矩阵，$|A| = 3$，$A^*$ 为 $A$ 的伴随矩阵，若交换 $A$ 的第 1 行与第 2 行得矩阵 $B$，求 $|B A^*|$。
+
+\Qn{1-14}【严选题·行列式 错题五】\Note{四阶方程组相容性与行列式（弃坑白卷耻辱题）}
+
+已知非齐次线性方程组：
+$$
+\begin{cases}
+a x_1 + x_3 = 1 \\
+x_1 + a x_2 + x_3 = 0 \\
+x_1 + 2 x_2 + a x_3 = 0 \\
+a x_1 + b x_2 = 2
+\end{cases}
+$$
+有解，且 $\begin{vmatrix} a & 0 & 1 \\ 1 & a & 1 \\ 1 & 2 & a \end{vmatrix} = 4$，求 $\begin{vmatrix} 1 & a & 1 \\ 1 & 2 & a \\ a & b & 0 \end{vmatrix}$。
+
+\Qn{1-15}【严选题·行列式 错题十三】\Note{行列式加法拆分与舒尔补（临阵弃坑白卷）}
+
+设 $A$ 为 $n$ 阶矩阵，$\alpha, \beta$ 为 $n$ 维列向量。若 $|A| = a$，$\begin{vmatrix} A & \alpha \\ \beta^T & b \end{vmatrix} = 0$，求 $\begin{vmatrix} A & \alpha \\ \beta^T & c \end{vmatrix}$。
+
+\Qn{1-16}【严选题·行列式 错题十四】\Note{伴随矩阵主对角代数余子式之和（伴随矩阵的迹）}
+
+设 $A$ 是 3 阶可逆矩阵，$A^{-1}$ 的特征值为 $3, 2, 1$，则 $|A|$ 的代数余子式之和 $A_{11} + A_{22} + A_{33} =$（ ）
+A. $\frac{1}{6}$　　B. $\frac{1}{3}$　　C. $\frac{1}{2}$　　D. $1$
+
+\Qn{1-17}【严选题·行列式 错题十五】\Note{稀疏矩阵所有代数余子式求和（审题眼瞎惨案）}
+
+设 $A = \begin{pmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 2 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & n-1 \\ n & 0 & 0 & \cdots & 0 \end{pmatrix}_{n \times n}$，则 $|A|$ 的所有代数余子式的和为 \bk。
+
+\Qn{1-18}【严选题·行列式 错题十六】\Note{四阶多项式行列式特定次数项展开系数（漏项漏乘）}
+
+$f(x) = \begin{vmatrix} x & x & 1 & 2x \\ 1 & x & 2 & -1 \\ 2 & 1 & x & 1 \\ 2 & -1 & 1 & x \end{vmatrix}$ 中 $x^3$ 项的系数为 \bk。
+
+\Qn{1-19}【严选题·行列式 错题十七】\Note{四阶行列式消元求常数项（初等变换符号算崩）}
+
+多项式 $f(x) = \begin{vmatrix} 1 & x & -1 & x^2 + 1 \\ x & 1 & x^2 + 1 & -1 \\ -1 & x^2 + 1 & 1 & x \\ x^2 + 1 & -1 & x & 1 \end{vmatrix}$ 的常数项是 \bk。
+
+\Qn{1-20}【严选题·行列式 错题十八】\Note{行和为 0 的矩阵其伴随矩阵各列共线推余子式与代数余子式关系（漏看选项选 A 暴毙惨案）}
+
+设四阶矩阵 $A=(a_{ij})_{4\times 4}$ 满足 $\sum_{j=1}^{4}a_{ij}=0\ (i=1,2,3,4)$，$M_{ij}$ 与 $A_{ij}$ 分别为元素 $a_{ij}$ 的余子式和代数余子式，下列四个式子中必成立的有（\quad）个。
+① $M_{21}+M_{22}+M_{23}+M_{24}=0$
+② $A_{21}+A_{22}+A_{23}+A_{24}=0$
+③ $M_{21}=M_{22}=M_{23}=M_{24}$
+④ $A_{21}=A_{22}=A_{23}=A_{24}$
+
+A. 1　　B. 2　　C. 3　　D. 4
+
+\Htwo{模块二：逆、伴随、初等变换与分块（19 题）}
+
+\Qn{2-1}【2013 数一 · 第 13 题】\Note{漏看元素与代数余子式的转置结构}
+
+设 $A=(a_{ij})$ 是 3 阶非零矩阵，$|A|$ 为 $A$ 的行列式，$A_{ij}$ 为 $a_{ij}$ 的代数余子式。若 $a_{ij}+A_{ij}=0\ (i,j=1,2,3)$，则 $|A|=$ \bk.
+
+\Qn{2-2}【2011 数一 · 第 6 题】\Note{伴随矩阵秩三段式没背}
+
+设 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 是 4 阶矩阵，$A^*$ 为伴随矩阵。若 $(1,0,1,0)^T$ 是 $Ax=0$ 的一个基础解系，则 $A^*x=0$ 的基础解系可为（\quad）
+
+(A) $\alpha_1,\alpha_3$
+(B) $\alpha_1,\alpha_2$
+(C) $\alpha_1,\alpha_2,\alpha_3$
+(D) $\alpha_2,\alpha_3,\alpha_4$
+
+\Qn{2-3}【1000题基础篇 · 2.2】\Note{二阶三角矩阵高次幂公式与奇偶次幂符号陷阱}
+
+设 $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}, B = \begin{bmatrix} -1 & 1 \\ 0 & -1 \end{bmatrix}$，则 $A^9 - B^9 = \underline{\qquad\qquad}$。
+
+\Qn{2-4}【1000题基础篇 · 2.4 \& 2.17】\Note{矩阵多项式因式分解、幂零矩阵与定义法求逆}
+
+1. \textbf{（2.4）} 设 $B = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}$，$A = E + B + B^2 + B^3$，则 $A^{-1} = \underline{\qquad\qquad}$。
+2. \textbf{（2.17）} 设 $A$ 是 $n$ 阶矩阵，满足 $(A - E)^5 = O$，则 $A^{-1} = \underline{\qquad\qquad}$。
+
+\Qn{2-5}【1000题基础篇 · 2.6 \& 2.7】\Note{分块矩阵伴随矩阵公式、符号陷阱与常数提取阶数}
+
+1. \textbf{（2.6）} 设 $A, B$ 都是 3 阶矩阵，$|A| = -3, |B| = 4$，$C = \begin{bmatrix} 2A^* & (AB)^* \\ O & B^{-1} \end{bmatrix}$，则 $|C| = \underline{\qquad\qquad}$。
+2. \textbf{（2.7）} 设 $A, B$ 是 $n$ 阶矩阵，则分块矩阵 $C = \begin{bmatrix} O & A \\ B & O \end{bmatrix}$ 的伴随矩阵 $C^* = (\quad)$。
+(A) $\begin{bmatrix} O & |A|A^* \\ |B|B^* & O \end{bmatrix}$ \qquad (B) $\begin{bmatrix} O & (-1)^n |A|B^* \\ (-1)^n |B|A^* & O \end{bmatrix}$
+(C) $\begin{bmatrix} O & |B|A^* \\ |A|B^* & O \end{bmatrix}$ \qquad (D) $\begin{bmatrix} O & (-1)^n |B|B^* \\ (-1)^n |A|A^* & O \end{bmatrix}$
+
+\Qn{2-6}【1000题基础篇 · 2.12】\Note{初等矩阵左乘顺序与连续初等变换识别}
+
+设 $A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}, B = \begin{bmatrix} a_{21} & a_{22} & a_{23} \\ a_{11} & a_{12} & a_{13} \\ a_{31}+a_{11} & a_{32}+a_{12} & a_{33}+a_{13} \end{bmatrix}$，$P_1 = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}, P_2 = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$，则（ ）。
+(A) $A P_1^9 P_2^T = B$ \qquad (B) $A P_2^T P_1^9 = B$ \qquad (C) $P_1^9 P_2^T A = B$ \qquad (D) $P_2^T P_1^9 A = B$
+
+\Qn{2-7}【1000题基础篇 · 2.13】\Note{初等变换矩阵方程反解与初等矩阵求逆}
+
+将 3 阶方阵 $A$ 的第 1 行的 2 倍加到第 2 行得到 $B$，将 3 阶方阵 $C$ 的第 3 列的 -3 倍加到第 1 列得到 $D$。若 $BD = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$，则 $AC = (\quad)$。
+
+\Qn{2-8}【1000题基础篇 · 2.16】\Note{正交矩阵行模长有界性与区间交集夹逼解参数}
+
+设 2 阶正交矩阵 $A$ 的主对角线元素满足 $a_{11} + 2 = a_{22}$，则 $A = \underline{\qquad\qquad}$。
+
+\Qn{2-9}【强化40题 · 2.16】\Note{元素级余子式转化矩阵方程与数乘行列式阶数陷阱}
+
+设 $A = (a_{ij})$ 是 3 阶非零矩阵，$A_{ij}$ 为 $a_{ij}$ 的代数余子式。若 $a_{ij} + A_{ij} = 0 \; (i,j=1,2,3)$，则 $|A| = \underline{\qquad\qquad}$。
+
+\Qn{2-10}【强化40题 · 2.19】\Note{奇数阶伴随与原阵等式辨析（严禁凭感觉选 $\pm 1$）}
+
+设 $n$ 为大于等于 3 的奇数，$n$ 阶非零矩阵 $A$ 满足 $A = A^*$，则下列说法正确的是（ ）。
+(A) $A = -A^{-1}$ \qquad (B) $A^{\mathrm{T}} = -A^*$ \qquad (C) $A^{-1} = A^*$ \qquad (D) $|A| = 1$ 或 $|A| = -1$
+
+\Qn{2-11}【强化40题 · 4.34】\Note{初等矩阵左行右列乘法顺序与行变换合成}
+
+设 $A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}, B = \begin{pmatrix} a_{21} & a_{22} & a_{23} \\ a_{11} & a_{12} & a_{13} \\ a_{31}+a_{11} & a_{32}+a_{12} & a_{33}+a_{13} \end{pmatrix}$，记 $P_1 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, P_2 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix}$，则必有（ ）。
+(A) $A P_1 P_2 = B$ \qquad (B) $A P_2 P_1 = B$ \qquad (C) $P_1 P_2 A = B$ \qquad (D) $P_2 P_1 A = B$
+
+\Qn{2-12}【强化40题 · 4.35】\Note{初等对换矩阵伴随的变号陷阱}
+
+设 $A$ 为 $n (n \ge 2)$ 阶可逆矩阵，交换 $A$ 的第 1 行与第 2 行得到矩阵 $B$，则（ ）。
+(A) 交换 $A^*$ 的第 1 列与第 2 列得 $B^*$ \qquad 
+(B) 交换 $A^*$ 的第 1 行与第 2 行得 $B^*$
+(C) 交换 $A^*$ 的第 1 列与第 2 列得 $-B^*$ \qquad 
+(D) 交换 $A^*$ 的第 1 行与第 2 行得 $-B^*$
+
+\Qn{2-13}【强化40题 · 4.36】\Note{副对角分块伴随求逆位置对调与行列式计算}
+
+设 $A, B$ 为 2 阶矩阵，且 $|A| = 2, |B| = 3$，则分块矩阵 $\begin{pmatrix} O & A \\ B & O \end{pmatrix}^* =$ （ ）。
+(A) $\begin{pmatrix} O & 3B^* \\ 2A^* & O \end{pmatrix}$ \qquad 
+(B) $\begin{pmatrix} O & 2B^* \\ 3A^* & O \end{pmatrix}$ \qquad 
+(C) $\begin{pmatrix} O & 3A^* \\ 2B^* & O \end{pmatrix}$ \qquad 
+(D) $\begin{pmatrix} O & -3B^* \\ -2A^* & O \end{pmatrix}$
+
+\Qn{2-14}【严选题·矩阵 错题一】\Note{【\#043 / 2.1.1-3】［2022 数一］抽象逆符号翻车：提取负号当夜宵吃了}
+
+已知矩阵 $A$ 和 $E-A$ 均可逆，某矩阵 $B$ 满足：
+$$
+[E - (E-A)^{-1}] B = A
+$$
+则 $B - A =$ \bk。
+
+\Qn{2-15}【严选题·矩阵 错题二】\Note{【\#046 / 2.1.2-6】［1997 数三］分块矩阵违章运算：分块内强行提取标量犯下数学重罪}
+
+设 $A$ 为 $n$ 阶非奇异矩阵，$\alpha$ 为 $n$ 维列向量，$b$ 为常数。记分块矩阵：
+$$
+P = \begin{bmatrix} E & 0 \\ -\alpha^T A^* & |A| \end{bmatrix}, \quad Q = \begin{bmatrix} A & \alpha \\ \alpha^T & b \end{bmatrix}
+$$
+其中 $A^*$ 是 $A$ 的伴随矩阵，$E$ 为 $n$ 阶单位矩阵。
+1. 计算并化简 $PQ$；
+2. 证明：矩阵 $Q$ 可逆的充分必要条件是 $\alpha^T A^{-1} \alpha \neq b$。
+
+\Qn{2-16}【严选题·行列式 错题十一】\Note{三块副对角分块矩阵符号法则（胡乱意淫乘积）}
+
+设 $A$ 为 $m$ 阶矩阵，$B$ 为 $n$ 阶矩阵，$C$ 为 $l$ 阶矩阵，$D = \begin{pmatrix} O & O & A \\ O & B & O \\ C & O & O \end{pmatrix}$。若 $|A| = a$，$|B| = b$，$|C| = c$，求 $|D|$。
+
+\Qn{2-17}【严选题·行列式 错题十二】\Note{分块矩阵求行列式与二阶伴随提取（常数漏方次惨案）}
+
+设 $A$ 为 2 阶矩阵，$B = 2 \begin{pmatrix} (2A)^{-1} - (2A)^* & O \\ O & A \end{pmatrix}$。若 $|A| = -1$，求 $|B|$。
+
+\Qn{2-18}【B2a3】\Note{伴随元素判定 + 特征值除零}
+
+设 $A$ 为 3 阶实对称矩阵，$A$ 的各行元素之和均为 0，若 $A$ 的全部非零特征值为 1, 6，则下列命题中，正确的个数为（ ）
+
+① $A^*$ 的全部元素均不为 0.  
+② $(A^*)^* \neq O$.  
+③ 6 是 $A^*$ 的唯一非零特征值.  
+④ $A^*x = 0$ 与 $Ax = 0$ 有非零公共解.  
+
+(A) 1  
+(B) 2  
+(C) 3  
+(D) 4
+
+\Qn{2-19}【5】\Note{矩阵与数混淆}
+
+设 $A$ 是 2 阶矩阵，有特征值 $\lambda_{1} = 1, \lambda_{2} = 2$，$f(x) = x^{2} - 3x + 3$，则 $f(A) = $ \bk。
+
+\Htwo{模块三：矩阵的秩与秩不等式（7 题）}
+
+\Qn{3-1}【2023 数一 · 第 5 题】\Note{分块矩阵秩的不等式链}
+
+已知 $n$ 阶矩阵 $A,B,C$ 满足 $ABC=O$，$E$ 为 $n$ 阶单位矩阵。记矩阵
+
+$$
+\begin{bmatrix}O&A\\BC&E\end{bmatrix},\quad
+\begin{bmatrix}AB&C\\O&E\end{bmatrix},\quad
+\begin{bmatrix}E&AB\\AB&O\end{bmatrix}
+$$
+
+的秩分别为 $r_1,r_2,r_3$，则（\quad）
+
+(A) $r_1\leqslant r_2\leqslant r_3$
+(B) $r_1\leqslant r_3\leqslant r_2$
+(C) $r_3\leqslant r_1\leqslant r_2$
+(D) $r_2\leqslant r_1\leqslant r_3$
+
+\Qn{3-2}【第一次月考 · 第 8 题】\Note{范德蒙德秩 + 同解定理}
+
+设矩阵
+
+$$
+A=\begin{pmatrix}
+1 & 1 & 1 & 1\\
+a & b & c & d\\
+a^2 & b^2 & c^2 & d^2
+\end{pmatrix}_{3\times 4}
+$$
+
+其中 $a,b,c,d$ 为互异的实数，则下列结论必定成立的是（\quad）
+
+(A) $AX=\boldsymbol{0}$ 只有零解
+(B) $A^{\mathrm{T}}X=\boldsymbol{0}$ 有非零解
+(C) $A^{\mathrm{T}}AX=\boldsymbol{0}$ 有非零解
+(D) $AA^{\mathrm{T}}X=\boldsymbol{0}$ 有非零解
+
+\Qn{3-3}【2025 李林六套卷（二）· 第 5 题】\Note{幂零方向没看出来}
+
+设 $A$ 是 3 阶矩阵，3 维列向量 $\alpha$ 不是方程组 $A^{2}X=0$ 的解，$A\alpha$ 是方程组 $A^{2}X=0$ 的解，则正确的是（\quad）
+
+(A) $\alpha,A\alpha$ 线性相关
+(B) $\alpha,A^{2}\alpha$ 线性相关
+(C) $A\alpha,A^{2}\alpha$ 线性相关
+(D) $A\alpha,A^{2}\alpha$ 线性无关
+
+\Qn{3-4}【1000题基础篇 · 1.7】\Note{矩阵秩与不可逆判定、目标导向展开与行变换变号}
+
+已知 $A, B$ 均为 4 阶矩阵，$r(AA^T) = 3$，$|AB| = \begin{vmatrix} 2 & a & 0 & -a \\ -a & 2 & -5 & b \\ b & 0 & b & -2 \\ 0 & -2 & 4 & 0 \end{vmatrix}$，且 $\begin{vmatrix} 2 & a & -a \\ -a & 2 & b \\ b & 0 & -2 \end{vmatrix} = 5$，则 
+$$\begin{vmatrix} -a & -5 & b \\ 2 & 0 & -a \\ b & b & -2 \end{vmatrix} = \underline{\qquad\qquad}。$$
+
+\Qn{3-5}【1000题基础篇 · 2.19】\Note{乘积为零降秩与伴随矩阵秩三段式判定}
+
+设 $A$ 是 4 阶矩阵，满足 $A^2 = O$，则 $r(A^*) = \underline{\qquad\qquad}$。
+
+\Qn{3-6}【强化40题 · 3.25】\Note{分块矩阵初等变换消元的左右乘不可交换陷阱}
+
+设 $A, B$ 为 $n$ 阶矩阵，则下列分块矩阵的秩\textbf{不一定等于} $2r(A)$ 的是（ ）。
+(A) $r\begin{pmatrix} A & O \\ O & A^{\mathrm{T}}A \end{pmatrix}$ \qquad 
+(B) $r\begin{pmatrix} A & AB \\ O & A^{\mathrm{T}} \end{pmatrix}$ \qquad 
+(C) $r\begin{pmatrix} A & BA \\ O & AA^{\mathrm{T}} \end{pmatrix}$ \qquad 
+(D) $r\begin{pmatrix} A & O \\ BA & A^{\mathrm{T}} \end{pmatrix}$
+
+\Qn{3-7}【强化40题 · 3.28】\Note{单位向量定义混淆与秩一摄动单位阵的秩}
+
+设 $\alpha$ 为 3 维单位列向量，$E$ 为 3 阶单位矩阵，则矩阵 $E - \alpha\alpha^{\mathrm{T}}$ 的秩为 $\underline{\qquad\qquad}$。
+
+\Htwo{模块四：向量组：相关、表出、等价、极大无关组（10 题）}
+
+\Qn{4-1}【2026 数一 · 第 6 题】\Note{像空间包含不能反推}
+
+设 $A,B$ 为 $n$ 阶矩阵，$\beta$ 是 $n$ 维列向量，若 $A$ 的列向量组可由 $B$ 的列向量组表示，则（\quad）
+
+(A) 当 $Ax=\beta$ 有解时，$Bx=\beta$ 有解
+(B) 当 $A^{\mathrm{T}}x=\beta$ 有解时，$B^{\mathrm{T}}x=\beta$ 有解
+(C) 当 $Bx=\beta$ 有解时，$Ax=\beta$ 有解
+(D) 当 $B^{\mathrm{T}}x=\beta$ 有解时，$A^{\mathrm{T}}x=\beta$ 有解
+
+\Qn{4-2}【2026 数一 · 第 21 题】\Note{满秩分解 + 高次幂降维}
+
+已知向量组
+
+$$
+\alpha_1=\begin{pmatrix}1\\0\\-1\\-1\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}1\\-1\\0\\-2\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}0\\-1\\1\\-1\end{pmatrix},\quad
+\alpha_4=\begin{pmatrix}0\\1\\-1\\1\end{pmatrix},
+$$
+
+记 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，$G=(\alpha_1,\alpha_2)$.
+
+（1）证明：$\alpha_1,\alpha_2$ 是 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的极大线性无关组；
+
+（2）求矩阵 $H$ 使得 $A=GH$，并求 $A^{10}$.
+
+\Qn{4-3}【2022 数一 · 第 7 题】\Note{向量组等价的端点讨论}
+
+设 $\boldsymbol{\alpha}_{1}=(\lambda,1,1)^{\mathrm{T}},\boldsymbol{\alpha}_{2}=(1,\lambda,1)^{\mathrm{T}},\boldsymbol{\alpha}_{3}=(1,1,\lambda)^{\mathrm{T}},\boldsymbol{\alpha}_{4}=(1,\lambda,\lambda^{2})^{\mathrm{T}}$。若向量组 $\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\boldsymbol{\alpha}_{3}$ 与 $\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\boldsymbol{\alpha}_{4}$ 等价，则 $\lambda$ 的取值范围是（\quad）
+
+(A) $\{0,1\}$
+(B) $\{\lambda\mid\lambda\in\mathbf{R},\lambda\neq-2\}$
+(C) $\{\lambda\mid\lambda\in\mathbf{R},\lambda\neq-1,\lambda\neq-2\}$
+(D) $\{\lambda\mid\lambda\in\mathbf{R},\lambda\neq-1\}$
+
+\Qn{4-4}【2014 数一 · 第 6 题】\Note{反例想不到零向量}
+
+设 $\alpha_{1},\alpha_{2},\alpha_{3}$ 均为 3 维向量，则对任意常数 $k,l$，向量组 $\alpha_{1}+k\alpha_{3},\ \alpha_{2}+l\alpha_{3}$ 线性无关是向量组 $\alpha_{1},\alpha_{2},\alpha_{3}$ 线性无关的（\quad）
+
+(A) 必要非充分条件
+(B) 充分非必要条件
+(C) 充分必要条件
+(D) 既非充分也非必要条件
+
+\Qn{4-5}【2024 数一 · 第 6 题】\Note{漏读「任意两个均线性无关」}
+
+设向量 $\alpha_{1}=\begin{pmatrix}a\\1\\-1\\1\end{pmatrix},\quad\alpha_{2}=\begin{pmatrix}1\\1\\b\\a\end{pmatrix},\quad\alpha_{3}=\begin{pmatrix}1\\a\\-1\\1\end{pmatrix}$ ，若 $\alpha_{1},\alpha_{2},\alpha_{3}$ 线性相关，且其中任意两个向量均线性无关，则
+(A) $a=1, b \neq -1$
+(B) $a = 1, b = -1$
+(C) $a \neq -2, b = 2$
+(D) $a = -2, b = 2$
+
+\Qn{4-6}【2025 李林六套卷（四）· 第 7 题】\Note{线性表示判定，勾了不存在的选项}
+
+设 $\alpha_1=(1,2,1)^{\mathrm{T}}$，$\alpha_2=(2,3,a)^{\mathrm{T}}$，$\alpha_3=(1,a+2,-2)^{\mathrm{T}}$，$\beta_1=(1,3,4)^{\mathrm{T}}$，$\beta_2=(0,1,2)^{\mathrm{T}}$。若 $\beta_1$ 可由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，$\beta_2$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，则 $a=$
+A. $-1$.
+B. $3$.
+C. $1$.
+D. $-3$.
+
+\Qn{4-7}【1000题基础篇 · 3.3】\Note{线性表出全非零系数下的子向量组线性无关性}
+
+设 $a_{1}, a_{2}, \cdots, a_{n}$ 是 $n$ 个 $n$ 维线性无关向量，$a_{n+1} = \sum_{i=1}^n k_i a_i$，其中 $k_i$ 全不为 0。下列结论：
+- ① $a_{2}, a_{3}, \cdots, a_{n+1}$ 线性相关；
+- ② $a_{1}, a_{3}, \cdots, a_{n+1}$ 线性相关；
+- ③ $a_{1}, a_{2}, a_{4}, \cdots, a_{n+1}$ 线性相关.
+正确的个数为（ ）。
+(A) 0 \qquad (B) 1 \qquad (C) 2 \qquad (D) 3
+
+\Qn{4-8}【1000题基础篇 · 3.8】\Note{抽象向量组线性无关的充要/必要条件判定}
+
+已知向量组 $\alpha, \beta, \gamma$ 线性无关，则 $k \neq 1$ 是向量组 $\alpha + k\beta, \beta + k\gamma, \alpha - \gamma$ 线性无关的（ ）。
+(A) 充分必要条件 \qquad (B) 充分非必要条件
+(C) 必要非充分条件 \qquad (D) 既非充分又非必要条件
+
+\Qn{4-9}【1000题基础篇 · 3.12】\Note{两向量组等价判定与合并矩阵行变换卡参数}
+
+已知 $\alpha_1 = [1,2,-3]^T, \alpha_2 = [3,0,-3]^T, \alpha_3 = [9,6,-15]^T$ 与 $\beta_1 = [0,1,-1]^T, \beta_2 = [3,a,1]^T, \beta_3 = [1,1,b]^T$ 等价，则 $a, b = (\quad)$。
+(A) $-4, 2$ \qquad (B) $4, -2$ \qquad (C) $-4, -2$ \qquad (D) $4, 2$
+
+\Qn{4-10}【1000题基础篇 · 3.14】\Note{向量组线性表示判定与增广矩阵秩的参数讨论}
+
+设 $\alpha_1 = [1,0,-1]^T, \alpha_2 = [a,1,1]^T, \alpha_3 = [2,1,1]^T$ \textbf{不可由} $\beta_1 = [1,1,2]^T, \beta_2 = [2,3,7]^T, \beta_3 = [a,0,-a]^T$ 线性表示，则 $a$ 的取值范围为 \bk。
+
+\Htwo{模块五：内积、施密特正交化与正交矩阵（4 题）}
+
+\Qn{5-1}【2021 数一 · 第 6 题】\Note{施密特公式分母记错}
+
+已知 $\alpha_{1}=\begin{pmatrix}1\\0\\1\end{pmatrix},\alpha_{2}=\begin{pmatrix}1\\2\\1\end{pmatrix},\alpha_{3}=\begin{pmatrix}3\\1\\2\end{pmatrix},\beta_{1}=\alpha_{1},\beta_{2}=\alpha_{2}-k\beta_{1},\beta_{3}=\alpha_{3}-l_{1}\beta_{1}-l_{2}\beta_{2}$，若 $\beta_{1},\beta_{2},\beta_{3}$ 两两正交，则 $l_{1},l_{2}$ 依次为（\quad）.
+
+(A) $\dfrac{5}{2},\dfrac{1}{2}$
+(B) $-\dfrac{5}{2},\dfrac{1}{2}$
+(C) $\dfrac{5}{2},-\dfrac{1}{2}$
+(D) $-\dfrac{5}{2},-\dfrac{1}{2}$
+
+\Qn{5-2}【1000题基础篇 · 3.13】\Note{施密特正交化过程与正交分解系数}
+
+设 $\alpha_1 = [1,1,0]^T, \alpha_2 = [1,0,1]^T, \alpha_3 = [-1,0,0]^T$，记 $\beta_1 = \alpha_1, \beta_2 = \alpha_2 - k_1\beta_1, \beta_3 = \alpha_3 - k_2\beta_1 - k_3\beta_2$ 为正交组，则 $k_1, k_2, k_3$ 依次为（ ）。
+
+\Qn{5-3}【强化40题 · 4.39】\Note{正交矩阵四大核心命题与逆和通分因式分解}
+
+若矩阵 $A, B$ 为 $n$ 阶正交矩阵，则下列命题中正确命题的个数为（ ）。
+① $|A| = \pm 1$
+② 若 $A$ 存在实特征值，则必为 $\pm 1$
+③ $AB$ 也是正交矩阵
+④ 若 $|A| = -|B|$，则 $A+B$ 必不可逆
+(A) 1 \qquad (B) 2 \qquad (C) 3 \qquad (D) 4
+
+\Qn{5-4}【严选题·行列式 错题十】\Note{正交矩阵和的行列式为0证明（临门一脚太监案）}
+
+证明：
+(1) 设 $A$ 为 $n$ 阶正交矩阵，且 $|A| < 0$，则 $|A + E| = 0$；
+(2) 设 $A, B$ 为 $n$ 阶正交矩阵，且 $|A| + |B| = 0$，则 $|A + B| = 0$。
+
+\Htwo{模块六：线性方程组：解的结构与几何意义（13 题）}
+
+\Qn{6-1}【2019 数一 · 第 6 题】\Note{三平面位置与秩的对应}
+
+如图所示，有 3 张平面两两相交，交线相互平行，它们的方程 $a_{i1}x+a_{i2}y+a_{i3}z=d_i\ (i=1,2,3)$ 组成的线性方程组的系数矩阵和增广矩阵分别记为 $A,\overline{A}$，则（\quad）
+
+(A) $r(A)=2,\ r(\overline{A})=3$
+(B) $r(A)=2,\ r(\overline{A})=2$
+(C) $r(A)=1,\ r(\overline{A})=2$
+(D) $r(A)=1,\ r(\overline{A})=1$
+
+\Qn{6-2}【2019 数一 · 第 13 题】\Note{由线性关系直接写基础解系}
+
+设 $A=(\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\boldsymbol{\alpha}_{3})$ 为 3 阶矩阵。若 $\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2}$ 线性无关，且 $\boldsymbol{\alpha}_{3}=-\boldsymbol{\alpha}_{1}+2\boldsymbol{\alpha}_{2}$，则线性方程组 $Ax=0$ 的通解为 \bk.
+
+\Qn{6-3}【2023 数一 · 第 15 题】\Note{法方程可逆，两边左乘}
+
+已知向量
+
+$$
+\alpha_{1}=\begin{pmatrix}1\\0\\1\\1\end{pmatrix},\quad
+\alpha_{2}=\begin{pmatrix}-1\\-1\\0\\1\end{pmatrix},\quad
+\alpha_{3}=\begin{pmatrix}0\\1\\-1\\1\end{pmatrix},\quad
+\beta=\begin{pmatrix}1\\1\\1\\-1\end{pmatrix},
+$$
+
+$\gamma=k_{1}\alpha_{1}+k_{2}\alpha_{2}+k_{3}\alpha_{3}$。若 $\gamma^{\mathrm{T}}\alpha_{i}=\beta^{\mathrm{T}}\alpha_{i}\ (i=1,2,3)$，则 $k_{1}^{2}+k_{2}^{2}+k_{3}^{2}=$ \bk.
+
+\Qn{6-4}【2025 李林六套卷（一）· 第 15 题】\Note{通解代入二次型}
+
+设 $A$ 是 2 阶矩阵，线性方程组 $AX=\begin{bmatrix}3\\2\end{bmatrix}$ 的通解为 $k(-2,1)^{\mathrm{T}}+(3,-4)^{\mathrm{T}}$。若 $\boldsymbol{\beta}=(5,-10)^{\mathrm{T}}$，则 $\boldsymbol{\beta}^{\mathrm{T}}A\boldsymbol{\beta}=$ \bk.
+
+\Qn{6-5}【2025 数一 · 第 6 题】\Note{解集维数与几何图形}
+
+设 $\alpha_{1}, \alpha_{2}, \alpha_{3}, \alpha_{4}$ 是 $n$ 维列向量，$\alpha_{1}, \alpha_{2}$ 线性无关，$\alpha_{1}, \alpha_{2}, \alpha_{3}$ 线性相关，且 $\alpha_{1} + \alpha_{2} + \alpha_{4} = 0$. 在空间直角坐标系 $O\text{-}xyz$ 中，关于 $x, y, z$ 的方程组 $x\alpha_{1} + y\alpha_{2} + z\alpha_{3} = \alpha_{4}$ 的几何图形是（ ）
+(A) 过原点的一个平面.
+(B) 过原点的一条直线.
+(C) 不过原点的一个平面.
+(D) 不过原点的一条直线.
+
+\Qn{6-6}【2025 李林六套卷（四）· 第 6 题】\Note{行向量组等价推出同解}
+
+设方程组 $AX=0$ 的基础解系为 $(1,3,-2)^{\mathrm{T}}$，$(2,-1,3)^{\mathrm{T}}$，矩阵 $B$ 的行向量组与 $A$ 的行向量组等价，且 $B\alpha=0$，其中 $\alpha=(2,a,-2a-4)^{\mathrm{T}}$，则 $a=$
+A. $6$.
+B. $-6$.
+C. $1$.
+D. $-1$.
+
+\Qn{6-7}【1000题基础篇 · 4.6】\Note{伴随矩阵全零与解向量个数范围（填空上限陷阱）}
+
+设 $A$ 为 $n (n \ge 2)$ 阶方阵，$A^*$ 为其伴随矩阵。若对任一 $n$ 维列向量 $\alpha$，均有 $A^*\alpha = 0$，则齐次方程 $Ax=0$ 基础解系所含解向量个数 $k$ 必定满足 \bk。
+
+\Qn{6-8}【1000题基础篇 · 4.7】\Note{非齐次无关解个数卡秩、行变换卡参数与 $A^TAx=0$ 充要同解证明}
+
+已知非齐次线性方程组
+$$\left\{ \begin{aligned} x_1 + x_2 + x_3 + x_4 &= -1 \\ 4x_1 + 3x_2 + 5x_3 - x_4 &= -1 \\ ax_1 + x_2 + 3x_3 + bx_4 &= 1 \end{aligned} \right.$$
+有 3 个线性无关解，系数矩阵记为 $A$。求：
+1. $a, b$ 的值；
+2. 该方程组的通解；
+3. 齐次线性方程组 $A^TAx = 0$ 的通解。
+
+\Qn{6-9}【1000题基础篇 · 4.8】\Note{初等行变换保列不保行与同解方程组行等价本质辨析}
+
+设 $A = [\alpha_1, \cdots, \alpha_n]$ 经初等行变换得 $B = [\beta_1, \cdots, \beta_n]$，则 $A$ 与 $B$（ ）。
+(A) 对应的任何部分行向量组具有相同的线性相关性
+(B) 对应的任何部分列向量组具有相同的线性相关性
+(C) 对应的任何 $k$ 阶子式同时为零或同时不为零
+(D) 对应的非齐次线性方程组 $Ax = b$ 和 $Bx = b$ 是同解方程组
+
+\Qn{6-10}【1000题基础篇 · 4.9】\Note{幂零矩阵秩减半与非齐次方程线性无关解最大个数公式}
+
+设 $A$ 是 3 阶非零矩阵，满足 $A^2 = O$，若非齐次线性方程组 $Ax = b$ 有解，则其线性无关的解向量的个数为（ ）。
+(A) 1 \qquad (B) 2 \qquad (C) 3 \qquad (D) 4
+
+\Qn{6-11}【1000题基础篇 · 4.12】\Note{列向量组等价与齐次方程同解判定}
+
+设 3 维列向量组 $\alpha_1, \alpha_2, \alpha_3$ 与 $\beta_1, \beta_2, \beta_3$ 等价，记 $A = [\alpha_1, \alpha_2, \alpha_3], B = [\beta_1, \beta_2, \beta_3]$，则下列结论：
+- ① $Ax = 0$ 与 $Bx = 0$ 同解；
+- ② $A^T x = 0$ 与 $B^T x = 0$ 同解；
+- ③ $\begin{bmatrix} A \\ B \end{bmatrix} x = 0$ 与 $Ax = 0$ 同解；
+- ④ $\begin{bmatrix} A^T \\ B^T \end{bmatrix} x = 0$ 与 $A^T x = 0$ 同解。
+所有正确结论的序号是（ ）。
+(A) ①② \qquad (B) ①③ \qquad (C) ②④ \qquad (D) ①②③④
+
+\Qn{6-12}【1000题基础篇 · 4.15】\Note{三平面无公共交点（线性方程组无解条件）}
+
+设平面 $\pi_1: x + ay = a, \pi_2: ax + z = 1, \pi_3: ay + z = 1$。已知这三个平面没有公共交点，则 $a = \underline{\qquad\qquad}$。
+
+\Qn{6-13}【1000题基础篇 · 4.16】\Note{空间三平面交于一条直线与几何代数对应（秩为 2）}
+
+在空间直角坐标系中，三张平面 $\pi_1: ax + y - z = 1, \pi_2: x + y + bz = a, \pi_3: x + ay - z = 1$ 的位置关系为\textbf{两两相交于同一条直线}（且三平面互不重合），则（ ）。
+(A) $a = -2, b = 2$ \qquad (B) $a \neq -2, b = 2$
+(C) $a = 1, b = -1$ \qquad (D) $a = 1, b \neq -1$
+
+\Htwo{模块七：矩阵方程与抽象矩阵等式（3 题）}
+
+\Qn{7-1}【2013 数一 · 第 20 题】\Note{矩阵方程展开成线性方程组}
+
+设 $A=\begin{pmatrix}1&a\\1&0\end{pmatrix}$，$B=\begin{pmatrix}0&1\\1&b\end{pmatrix}$。当 $a,b$ 为何值时，存在矩阵 $C$ 使得 $AC-CA=B$，并求所有矩阵 $C$.
+
+\Qn{7-2}【2014 数一 · 第 20 题】\Note{按列拆解 + 基础解系}
+
+设 $A=\begin{pmatrix}1&-2&3&-4\\0&1&-1&1\\1&2&0&-3\end{pmatrix}$，$E$ 为 3 阶单位矩阵。
+
+（Ⅰ）求方程组 $Ax=0$ 的一个基础解系；
+
+（Ⅱ）求满足 $AB=E$ 的所有矩阵 $B$.
+
+\Qn{7-3}【2018 数一 · 第 21 题】\Note{等价不是相似}
+
+已知 a 是常数, 且矩阵 $A = \begin{pmatrix} 1 & 2 & a \\ 1 & 3 & 0 \\ 2 & 7 & -a \end{pmatrix}$ 可经初等列变换化为矩阵 $B = \begin{pmatrix} 1 & a & 2 \\ 0 & 1 & 1 \\ -1 & 1 & 1 \end{pmatrix}$ .
+（Ⅰ）求 a;
+（Ⅱ）求满足 AP = B 的可逆矩阵 P.
+
+\Htwo{模块八：特征值、特征向量、相似与对角化、高次幂（24 题）}
+
+\Qn{8-1}【2026 数一 · 第 15 题】\Note{含参特征值比大小}
+
+设矩阵 $A=\begin{pmatrix}1&0&0\\2&a&2\\0&2&a\end{pmatrix}$，$B=\begin{pmatrix}a&-1&-1\\-1&2&1\\-1&-1&a\end{pmatrix}$，记 $m(X)$ 为 3 阶矩阵 $X$ 的实特征值中的最大值，若 $m(A)<m(B)$，则 $a$ 的取值范围为 \bk.
+
+\Qn{8-2}【2022 数一 · 第 5 题】\Note{可对角化：充分 vs 必要}
+
+下述四个条件中，3 阶矩阵 $A$ 可对角化的一个充分但不必要条件是（\quad）
+
+(A) $A$ 有 3 个互不相等的特征值。
+(B) $A$ 有 3 个线性无关的特征向量。
+(C) $A$ 有 3 个两两线性无关的特征向量。
+(D) $A$ 的属于不同特征值的特征向量正交。
+
+\Qn{8-3}【2025 李林六套卷（一）· 第 7 题】\Note{反对称阵实特征值只有 0}
+
+设 $n$ 阶非零实矩阵 $\mathbf{A}$ 满足 $\mathbf{A}^{\mathrm{T}}+\mathbf{A}=\mathbf{O}$，$\mathbf{X}$ 为 $n$ 维实列向量，则正确的是（\quad）
+
+(A) 方程组 $AX=X$ 有无穷多解。
+(B) 方程组 $AX=-X$ 有无穷多解。
+(C) 方程组 $AX=X$ 只有零解。
+(D) 方程组 $AX=-X$ 无解。
+
+\Qn{8-4}【2011 数一 · 第 21 题（Ⅰ）】\Note{实对称秩 2 反推特征向量}
+
+设 $A$ 为 3 阶实对称矩阵，秩为 2，且
+
+$$
+A\begin{pmatrix}1&1\\0&0\\-1&1\end{pmatrix}=\begin{pmatrix}-1&1\\0&0\\1&1\end{pmatrix}.
+$$
+
+求 $A$ 的全部特征值与特征向量。
+
+\Qn{8-5}【2014 数一 · 第 21 题】\Note{证相似别硬算}
+
+证明 $n$ 阶矩阵
+
+$$
+\begin{pmatrix}1&1&\cdots&1\\1&1&\cdots&1\\\vdots&\vdots&&\vdots\\1&1&\cdots&1\end{pmatrix}
+\quad\text{与}\quad
+\begin{pmatrix}0&\cdots&0&1\\0&\cdots&0&2\\\vdots&&\vdots&\vdots\\0&\cdots&0&n\end{pmatrix}
+$$
+
+相似。
+
+\Qn{8-6}【2016 数一 · 第 21 题】\Note{高次幂 + 矩阵交换律}
+
+已知矩阵 $A = \begin{pmatrix} 0 & -1 & 1 \\ 2 & -3 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ .
+(I) 求 $A^{99}$ .
+（II）设 3 阶矩阵 $B=(\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\boldsymbol{\alpha}_{3})$ 满足 $B^{2}=BA.$ 记 $B^{100}=(\boldsymbol{\beta}_{1},\boldsymbol{\beta}_{2},\boldsymbol{\beta}_{3})$ ，将 $\boldsymbol{\beta}_{1},\boldsymbol{\beta}_{2},\boldsymbol{\beta}_{3}$ 分别表示为 $\boldsymbol{\alpha}_{1},\boldsymbol{\alpha}_{2},\boldsymbol{\alpha}_{3}$ 的线性组合.
+
+\Qn{8-7}【2025 数一 · 第 21 题】\Note{重根 + 幂零}
+
+设矩阵 $A = \begin{pmatrix} 0 & -1 & 2 \\ -1 & 0 & 2 \\ -1 & -1 & a \end{pmatrix}$，已知 $1$ 是 $A$ 的特征多项式的重根.
+(1) 求 $a$ 的值；
+(2) 求所有满足 $A\alpha = \alpha + \beta$，$A^2\alpha = \alpha + 2\beta$ 的非零列向量 $\alpha, \beta$.
+
+\Qn{8-8}【文登月考（三）· 第 6 题】\Note{迹 + 几何重数定参}
+
+设 $A = \begin{pmatrix} 0 & -1 & a+2 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$，$B = \begin{pmatrix} 0 & 0 & 1 \\ 0 & b & 0 \\ 1 & 0 & 0 \end{pmatrix}$，且 $A$ 与 $B$ 相似，则（　　）
+(A) $a=0, b=-1$
+(B) $a=0, b=1$
+(C) $a=-2, b=-1$
+(D) $a=-2, b=1$
+
+\Qn{8-9}【2018 数一 · 第 5 题】\Note{相似判据看秩}
+
+下列矩阵中, 与矩阵 $\begin{pmatrix}1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}$ 相似的为 ( )
+(A) $\begin{pmatrix}1 & 1 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}$ .
+(B) $\begin{pmatrix}1 & 0 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}$ .
+(C) $\begin{pmatrix}1 & 1 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{pmatrix}$ .
+(D) $\begin{pmatrix}1 & 0 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 1\end{pmatrix}$ .
+
+\Qn{8-10}【2020 数一 · 第 21 题】\Note{右乘列语义 + 漏 k 非零}
+
+设 $A$ 为 2 阶矩阵，$P=(\alpha,A\alpha)$，其中 $\alpha$ 是非零向量且不是 $A$ 的特征向量。
+(Ⅰ) 证明 $P$ 为可逆矩阵；
+(Ⅱ) 若 $A^{2}\alpha+A\alpha-6\alpha=0$，求 $P^{-1}AP$，并判断 $A$ 是否相似于对角矩阵。
+
+\Qn{8-11}【2024 数一 · 第 21 题】\Note{初值下标错位}
+
+已知数列 $\\{x_{n}\\} ,\\{y_{n}\\} ,\\{z_{n}\\}$ 满足 $x_0 = -1,y_0 = 0,z_0 = 2$ ，且
+$$\begin{cases} x_{n} = -2x_{n - 1} + 2z_{n - 1} \\ y_{n} = -2y_{n - 1} - 2z_{n - 1} \\ z_{n} = -6x_{n - 1} - 3y_{n - 1} + 3z_{n - 1} \end{cases}$$
+记 $\boldsymbol{\alpha}_{n}=\begin{pmatrix}x_{n}\\ y_{n}\\ z_{n}\end{pmatrix}$ ，写出满足 $\boldsymbol{\alpha}_{n}=A\boldsymbol{\alpha}_{n-1}$ 的矩阵 A，并求 $A^{n}$ 及 $x_{n},y_{n},z_{n}(n=1,2,\dots)$ .
+
+\Qn{8-12}【2025 李林六套卷（四）· 第 5 题】\Note{相似 + 伴随的迹}
+
+设 3 维列向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，$A=(a_{ij})_{3\times3}$ 满足 $A\alpha_1=\alpha_1$，$A\alpha_2=\alpha_2+\alpha_3$，$A\alpha_3=\alpha_1+\alpha_3$，$A_{ij}$ 是 $a_{ij}$ 的代数余子式，则 $A_{11}+A_{22}+A_{33}=$
+A. $1$.
+B. $2$.
+C. $3$.
+D. $4$.
+
+\Qn{8-13}【1000题基础篇 · 4.11】\Note{矩阵行和特征值与基展开求 $A\beta$}
+
+已知 $A$ 是 3 阶矩阵，$A$ 的每行元素之和为 3，且齐次线性方程组 $Ax = 0$ 有通解 $k_1 [1, 2, -2]^T + k_2 [2, 1, 2]^T$。记 $\alpha = [1, 1, 1]^T$。
+1. 证明：对任意 3 维列向量 $\beta$，向量 $A\beta$ 和 $\alpha$ 线性相关；
+2. 若 $\beta = [3, 6, -3]^T$，求 $A\beta$。
+
+\Qn{8-14}【强化40题 · 4.37】\Note{$AB$ 与 $BA$ 的非零特征值同构律与方程求解}
+
+设 $A$ 为 $3 \times 2$ 矩阵，$B$ 为 $2 \times 3$ 矩阵，满足 $AB = \begin{pmatrix} 8 & 2 & -2 \\ 2 & 5 & 4 \\ -2 & 4 & 5 \end{pmatrix}$，则 $2 \times 2$ 矩阵 $BA =$ $\underline{\qquad\qquad}$。
+
+\Qn{8-15}【严选题·行列式 错题六】\Note{特征向量线性无关展开（民科公因式惨案）}
+
+设 2 阶矩阵 $A$ 有两个不同特征值，$\alpha_1, \alpha_2$ 是 $A$ 的线性无关的特征向量，且满足 $A^2(\alpha_1 + \alpha_2) = \alpha_1 + \alpha_2$，求 $|A|$。
+
+\Qn{8-16}【严选题·行列式 错题七】\Note{特征值符号混淆与多项式代入崩溃}
+
+设 $A$ 是 3 阶方阵，且满足 $|A - E| = |A + 2E| = |2A + 3E| = 0$，求 $|2A^* - 3E|$。
+
+\Qn{8-17}【严选题·行列式 错题八】\Note{实对称矩阵秩与特征值重数映射}
+
+设 $n$ 阶实对称矩阵 $A$ 满足 $A^4 + 2A^3 + A^2 + 2A = O$，且 $r(A) = r$，求 $|A + 3E|$。
+
+\Qn{8-18}【严选题·行列式 错题九】\Note{正交投影矩阵特征值与伴随矩阵行列式}
+
+设 $\alpha_1, \alpha_2, \dots, \alpha_k \ (k > 1)$ 是 $n$ 维正交单位实列向量组，$A = \sum_{i=1}^k \alpha_i \alpha_i^T$，$E$ 是 $n$ 阶单位矩阵，求行列式 $|(A + E)^*|$。
+
+\Qn{8-19}【27】\Note{谱分解秒求高次幂}
+
+设 $A$ 是 3 阶实对称矩阵，已知 $A$ 的每行元素之和为 3，且有二重特征值 $\lambda_1 = \lambda_2 = 1$。
+求 $A$ 的全部特征值、特征向量，并求 $A^n$。
+
+\Qn{8-20}【19P】\Note{过渡矩阵按列拆，别搭桥}
+
+设 $A = \begin{pmatrix} -2 & -2 & 1 \\ 2 & x & -2 \\ 0 & 0 & -2 \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & y \end{pmatrix}$ 相似。
+
+(Ⅰ) 求 $x, y$ 的值；
+(Ⅱ) 求可逆矩阵 $P$，使得 $P^{-1}AP = B$。
+
+\Qn{8-21}【全对】\Note{全对称阵列和相等的坑}
+
+设 $A = \begin{pmatrix} 1 & 2 & 2 \\ 2 & 1 & 2 \\ 2 & 2 & 1 \end{pmatrix}$，求：
+(Ⅰ) $A$ 的全部特征值和特征向量。
+
+\Qn{8-22}【11】\Note{充要条件倒置}
+
+$\lambda = -1$ 是 $A$ 的特征值的\textbf{充分必要条件}为（\quad）
+(A) $A^2 = E$ 　(B) $r(A + E) < n$ 　(C) $A$ 中每行元素之和为 -1 　(D) $A = -E$
+
+\Qn{8-23}【12】\Note{零向量当特征向量}
+
+设 $n$ 阶矩阵 $A$ 有特征值 $\lambda_{1}=1, \lambda_{2}=-1$，对应的特征向量为 $\alpha_{1}, \alpha_{2}$，$k$ 为任意常数，则下列选项中正确的是（\quad）
+(A) $k\alpha_{1}$ 必是 $A$ 的特征向量
+(B) $\alpha_{1}-\alpha_{2}$ 必是 $A$ 的特征向量
+(C) $\alpha_{1}+\alpha_{2}$ 必是 $A$ 的特征向量
+(D) $\alpha_{1}+\alpha_{2}$ 必是 $A^{2}$ 的特征向量
+
+\Qn{8-24}【10】\Note{实对称特征值必实数靠猜}
+
+设 $A$ 是 3 阶实对称矩阵，满足 $A + A^2 + \frac{1}{2} A^3 = O$，则 $r(A) = $ \bk。
+
+\Htwo{模块九：二次型：标准形、规范形、惯性指数与正定（10 题）}
+
+\Qn{9-1}【2021 数一 · 第 21 题】\Note{正交对角化 + 正定开方}
+
+已知 $A=\begin{pmatrix}a&1&-1\\1&a&-1\\-1&-1&a\end{pmatrix}$.
+
+（Ⅰ）求正交矩阵 $P$，使得 $P^{\mathrm{T}}AP$ 为对角矩阵；
+
+（Ⅱ）求正定矩阵 $C$，使得 $C^{2}=(a+3)E-A$.
+
+\Qn{9-2}【2013 数一 · 第 21 题】\Note{外积型二次型}
+
+设二次型
+
+$$
+f(x_{1},x_{2},x_{3})=2(a_{1}x_{1}+a_{2}x_{2}+a_{3}x_{3})^{2}+(b_{1}x_{1}+b_{2}x_{2}+b_{3}x_{3})^{2},
+$$
+
+记 $\boldsymbol{\alpha}=(a_1,a_2,a_3)^{\mathrm{T}}$，$\boldsymbol{\beta}=(b_1,b_2,b_3)^{\mathrm{T}}$.
+
+（Ⅰ）证明二次型 $f$ 对应的矩阵为 $2\boldsymbol{\alpha}\boldsymbol{\alpha}^{\mathrm{T}}+\boldsymbol{\beta}\boldsymbol{\beta}^{\mathrm{T}}$；
+
+（Ⅱ）若 $\boldsymbol{\alpha},\boldsymbol{\beta}$ 正交且均为单位向量，证明 $f$ 在正交变换下的标准形为 $2y_{1}^{2}+y_{2}^{2}$.
+
+\Qn{9-3}【第一次月考 · 第 10 题】\Note{正定充要条件辨析}
+
+$n$ 阶实对称矩阵 $A$ 正定的充分必要条件是（\quad）
+
+(A) 二次型 $\boldsymbol{x}^{\mathrm{T}}A\boldsymbol{x}$ 的负惯性指数为零
+(B) 存在可逆矩阵 $P$ 使 $P^{-1}AP=E$
+(C) 存在 $n$ 阶矩阵 $C$ 使 $A=C^{-1}C$
+(D) $A$ 的逆矩阵 $A^{-1}$ 与 $E$ 合同
+
+\Qn{9-4}【2014 数一 · 第 13 题】\Note{负惯性指数反解参数}
+
+设二次型 $f(x_{1},x_{2},x_{3})=x_{1}^{2}-x_{2}^{2}+2ax_{1}x_{3}+4x_{2}x_{3}$ 的负惯性指数为 1，则 $a$ 的取值范围是 \bk.
+
+\Qn{9-5}【2022 数一 · 第 21 题】\Note{求和型二次型的矩阵}
+
+已知二次型 $f(x_{1},x_{2},x_{3})=\sum_{i=1}^{3}\sum_{j=1}^{3}ijx_{i}x_{j}$。
+（I）写出 $f(x_{1},x_{2},x_{3})$ 对应的矩阵；
+（II）求正交变换 $x = Qy$ 将 $f(x_{1}, x_{2}, x_{3})$ 化为标准形；
+（III）求 $f(x_{1}, x_{2}, x_{3}) = 0$ 的解。
+
+\Qn{9-6}【2023 数一 · 第 21 题】\Note{可逆变换 vs 正交变换}
+
+已知二次型：
+$$f(x_1, x_2, x_3) = x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1 x_2 - 2x_1 x_3$$
+$$g(y_1, y_2, y_3) = y_1^2 + y_2^2 + y_3^2 + 2y_2 y_3$$
+(1) 求可逆变换 $x = Py$ 将 $f$ 化成 $g$；
+(2) 是否存在正交变换 $x = Qy$ 将 $f$ 化成 $g$？
+
+\Qn{9-7}【文登月考（三）· 第 21 题】\Note{伴随矩阵条件反推}
+
+二次型 $f(x_1, x_2, x_3) = x^T Ax$，$A$ 为三阶实对称矩阵．若二次型经正交变换 $x = Qy$ 变为标准形 $-y_1^2 - y_2^2 + 2y_3^2$，$A^*$ 为 $A$ 的伴随矩阵，且满足 $A^* \alpha = \alpha$，$\alpha = \begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}$．
+(I) 求正交矩阵 $Q$ 及 $f(x_1, x_2, x_3)$；
+(II) 用可逆线性变换将二次型化为规范形．
+
+\Qn{9-8}【2018 数一 · 第 20 题】\Note{参数退化时规范形掉项}
+
+设实二次型 $f(x_{1},x_{2},x_{3})=(x_{1}-x_{2}+x_{3})^{2}+(x_{2}+x_{3})^{2}+(x_{1}+ax_{3})^{2}$ ，其中a是参数.
+(I) 求 $f(x_{1},x_{2},x_{3})=0$ 的解；
+(Ⅱ) 求 $f(x_{1},x_{2},x_{3})$ 的规范形.
+
+\Qn{9-9}【2020 数一 · 第 20 题】\Note{搭桥矩阵方向写反}
+
+设二次型 $f(x_{1},x_{2})=x_{1}^{2}-4x_{1}x_{2}+4x_{2}^{2}$ 经正交变换 $\binom{x_1}{x_2}=Q\binom{y_1}{y_2}$ 化为二次型 $g(y_{1},y_{2})=ay_{1}^{2}+4y_{1}y_{2}+by_{2}^{2}$，其中 $a\geqslant b$。
+(Ⅰ) 求 $a,b$ 的值；(Ⅱ) 求正交矩阵 $Q$。
+
+\Qn{9-10}【2025 李林六套卷（五）· 第 7 题】\Note{正定判据方向写反}
+
+设 $A$ 是 2 阶实对称矩阵，若对任意的 2 维非零列向量 $X$，都有 $\left|X^{\mathrm{T}}AX\right|<\left|X^{\mathrm{T}}X\right|$，$X_{1},X_{2}$ 均为 2 维列向量，则二次型
+$$\begin{bmatrix}X_{1}\\ X_{2}\end{bmatrix}^{\mathrm{T}}\begin{bmatrix}A+E & O\\ O & E-A\end{bmatrix}\begin{bmatrix}X_{1}\\ X_{2}\end{bmatrix}$$
+的规范形为
+A. $y_{1}^{2}+y_{2}^{2}-y_{3}^{2}-y_{4}^{2}$.
+B. $y_{1}^{2}+y_{2}^{2}+y_{3}^{2}-y_{4}^{2}$.
+C. $y_{1}^{2}+y_{2}^{2}+y_{3}^{2}+y_{4}^{2}$.
+D. $-y_{1}^{2}-y_{2}^{2}-y_{3}^{2}-y_{4}^{2}$.
+
+\Htwo{模块十：基变换与坐标变换（4 题）}
+
+\Qn{10-1}【2015 数一 · 第 20 题】\Note{坐标相同，解齐次方程}
+
+设向量组 $\alpha_{1},\alpha_{2},\alpha_{3}$ 为 $\mathbb{R}^{3}$ 的一个基，$\beta_{1}=2\alpha_{1}+2k\alpha_{3}$，$\beta_{2}=2\alpha_{2}$，$\beta_{3}=\alpha_{1}+(k+1)\alpha_{3}$.
+
+（Ⅰ）证明向量组 $\beta_{1},\beta_{2},\beta_{3}$ 为 $\mathbb{R}^{3}$ 的一个基；
+
+（Ⅱ）当 $k$ 为何值时，存在非零向量 $\xi$ 在基 $\alpha_{1},\alpha_{2},\alpha_{3}$ 与基 $\beta_{1},\beta_{2},\beta_{3}$ 下的坐标相同，并求所有的 $\xi$.
+
+\Qn{10-2}【2027 李林六套卷（一）· 第 15 题】\Note{过渡矩阵 + 非零限制}
+
+设向量空间 $\mathbb{R}^3$ 的两组基分别为
+(I) $\alpha_{1},\alpha_{2},\alpha_{3};$
+(II) $\beta_{1} = 2\alpha_{1} + 2a\alpha_{3}, \beta_{2} = 2\alpha_{2}, \beta_{3} = \alpha_{1} + (a + 1)\alpha_{3}$ （ $a$ 为常数），则在基 (I) 与基 (II) 下有相同坐标的全体非零向量 $\gamma =$ \bk。
+
+\Qn{10-3}【2025 李林六套卷（四）· 第 15 题】\Note{坐标算完没还原成向量}
+
+设 $\alpha_1=(1,1,1)^{\mathrm{T}}$，$\alpha_2=(1,0,-1)^{\mathrm{T}}$，$\alpha_3=(1,0,1)^{\mathrm{T}}$ 与 $\beta_1=(1,2,1)^{\mathrm{T}}$，$\beta_2=(3,3,3)^{\mathrm{T}}$，$\beta_3=(2,4,3)^{\mathrm{T}}$ 是 $\mathbf{R}^3$ 的两组基，则在两组基下有相同坐标的向量为 \bk
+
+\Qn{10-4}【1000题基础篇 · 3.15】\Note{两组基的过渡矩阵（双矩阵初等行变换法）}
+
+设 $\mathbb{R}^3$ 中的两个基 $\alpha_1 = [1,0,1]^T, \alpha_2 = [2,1,0]^T, \alpha_3 = [1,1,1]^T$ 与 $\beta_1 = [1,2,-1]^T, \beta_2 = [2,2,-1]^T, \beta_3 = [2,-1,-1]^T$。由基 $\alpha$ 到基 $\beta$ 的过渡矩阵为 \bk。
+
+\end{document}
