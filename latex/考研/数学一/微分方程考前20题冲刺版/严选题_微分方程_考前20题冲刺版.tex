@@ -141,31 +141,4 @@ x^{2}\frac{\partial^{2}g}{\partial x^{2}}+xy\frac{\partial^{2}g}{\partial x\part
 \]
 其中 $D_t = \{(x,y) \mid 0 \leqslant y \leqslant t - x,\ 0 \leqslant x \leqslant t\}\ (0 < t \leqslant 1)$。求 $f(x)$ 的表达式。
 
-\newpage
-
-\Htwo{考前极速核对（核心破题眼）}
-
-\begin{enumerate}[leftmargin=1.8em, itemsep=0.35em, parsep=0pt]
-  \item \textbf{B}：$2\lambda+\mu=1,\ \lambda-2\mu=0$。
-  \item \textbf{$y = \mathrm{e}^{3x}-\mathrm{e}^x-x\mathrm{e}^{2x}$}：做差得齐次特解 $\mathrm{e}^{3x},\ \mathrm{e}^x$，再代初值。
-  \item \textbf{A}：两解之差 $2\sqrt{1+x^2}$ 是齐次解，先求 $p(x) = -\dfrac{x}{1+x^2}$，再把 $(1+x^2)^2$ 当整体特解代入算 $q(x)$。
-  \item \textbf{$x+y-\arctan(x+y)=1$}：令 $u=x+y$，$u'=1+\dfrac{1}{u^2}$，分离变量积分。
-  \item \textbf{$y=\sqrt{3\mathrm{e}^x-2}$}：令 $u=y^2$，$u'-u=2$。
-  \item \textbf{$y=\dfrac{x}{x\ln x+1}$}：伯努利 $\alpha=2$，同除 $x^2 y^2$ 令 $u=y^{-1}$。
-  \item \textbf{$y+\sqrt{x^2+y^2}=Cx^2$}（分 $x>0$ 与 $x<0$ 讨论符号）：齐次令 $u=y/x$，注意 $\dfrac{\sqrt{x^2}}{x}=\mathrm{sgn}(x)$。
-  \item \textbf{$f(x)=2\cos x+\sin x+x^2-2$}，通解 $\dfrac{1}{2}x^2y^2+y(2x-2\sin x+\cos x)=C$。
-  \item \textbf{C}：特征根 $2\pm 2\mathrm{i}$，故 $\mathrm{e}^{2x}$ 处 $k=0$，$\mathrm{e}^{2x}\cos 2x$ 处 $k=1$。
-  \item \textbf{$y = C_1\mathrm{e}^x + C_2\mathrm{e}^{2x} - (x^2+2x)\mathrm{e}^x$}：$r=1$ 是单根，特解设 $x(Ax+B)\mathrm{e}^x$。
-  \item \textbf{$y = C_1\mathrm{e}^x + \mathrm{e}^{-\frac{x}{2}}\left(C_2\cos\dfrac{\sqrt{3}}{2}x + C_3\sin\dfrac{\sqrt{3}}{2}x\right)$}。
-  \item \textbf{$y = -\dfrac{1}{2}x^2 - 2x - 4\ln(x-2) + 11$}：令 $p=y'$，化为伯努利 $x^2 p'-2xp=p^2$，令 $u=p^{-1}$ 得 $(x^2 u)'=-1$，代入初值定 $p = -\dfrac{x^2}{x-2}$ 后多项式除法积分。
-  \item \textbf{$y = \sqrt{x+1}$}：$(yy')'=0 \implies yy' = C_1 = \dfrac{1}{2}$。
-  \item \textbf{$y = x^2$}：$D^2-4=0 \implies C_1 x^2 + C_2 x^{-2}$。
-  \item \textbf{(1) $y''-y=\sin x$；(2) $y=\mathrm{e}^x-\mathrm{e}^{-x}-\dfrac{1}{2}\sin x$}。
-  \item \textbf{(1) $y = C\mathrm{e}^{-x}+x-1$；(2)} 写出 $y(x) = \mathrm{e}^{-x}\left[y(0)+\displaystyle\int_0^x\mathrm{e}^t f(t)\mathrm{d}t\right]$，令 $y(T)=y(0)$ 定唯一初值 $\dfrac{\int_0^T\mathrm{e}^t f(t)\mathrm{d}t}{\mathrm{e}^T-1}$。
-  \item \textbf{C}：所有特征根实部必须严格小于 $0$，即 $-2a > 0$ 且 $a+2 > 0$。
-  \item \textbf{$f(x) = -\dfrac{1}{2}(\mathrm{e}^x + \mathrm{e}^{-x}) = -\cosh x$}：左边令 $u=x-t$，求一次导得 $f(x)=\displaystyle\int_0^x f(t)\mathrm{d}t - \mathrm{e}^{-x}$（得初值 $f(0)=-1$），再求导化为一阶线性 $f'-f=\mathrm{e}^{-x}$。
-  \item \textbf{$f(u) = \ln u - \dfrac{1}{u} + 2$}：化为 $(u^2 f'(u))'=1$，$f(1)=1,\ f'(1)=2$。
-  \item \textbf{$f(x) = \mathrm{e}^{-\frac{1}{2}x^2}$}：左边先对 $y$ 积，化为 $tf(t)-\displaystyle\int_0^t f(x)\mathrm{d}x = \dfrac{1}{2}t^2 f(t)$，再对 $t$ 求导。
-\end{enumerate}
-
 \end{document}

@@ -1,0 +1,154 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.65cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{1.12}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{3.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.06em}\hangindent=1.4em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.15em}\begingroup
+  \setlength{\tabcolsep}{0.5em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-6\tabcolsep}\divide\optColW by 4 \addtolength{\optColW}{-0.35em}%
+  \ifdim\optMax>\optColW
+    \setlength{\optColW}{\linewidth}%
+    \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.35em}%
+    \ifdim\optMax>\optColW
+      \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+    \else
+      \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+    \fi
+  \else
+    \begin{tabularx}{\linewidth}{@{}XXXX@{}}#1&#2&#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\par\addvspace{0.3em}\begin{center}{\LARGE\bfseries #1}\end{center}\addvspace{0.1em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.9em plus 0.5em}\fi\noindent{\large\bfseries #1}\par\vspace{0.08em}\nobreak\hrule height 0.7pt\nobreak\vspace{0.35em}\nobreak\justheadingtrue}
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.55em plus 0.4em}\fi\noindent\textbf{【#1】}{\small［#2］}\hspace{0.25em}}
+
+\begin{document}
+
+\Hone{多元函数微分学 $\cdot$ 严选题考前 20 题冲刺版}
+\begin{center}\small
+精准覆盖数一考纲全部核心题型（不含场论），刷完直接对答案。
+\end{center}
+\vspace{0.3em}
+
+\Htwo{一、概念、重极限与可微性（3 题）}
+
+\Q{1}{2024 数二 $\cdot$ 偏导连续性与可微性判断}
+已知函数 $f(x,y)=\begin{cases}(x^{2}+y^{2})\sin\dfrac{1}{xy},&xy\neq0,\\ 0,&xy=0,\end{cases}$ 则在点 $(0,0)$ 处（\quad）
+\opts{(A) $\dfrac{\partial f(x,y)}{\partial x}$ 连续，$f(x,y)$ 可微}{(B) $\dfrac{\partial f(x,y)}{\partial x}$ 连续，$f(x,y)$ 不可微}{(C) $\dfrac{\partial f(x,y)}{\partial x}$ 不连续，$f(x,y)$ 可微}{(D) $\dfrac{\partial f(x,y)}{\partial x}$ 不连续，$f(x,y)$ 不可微}
+
+\Q{2}{2012 数一 $\cdot$ 重极限与可微定义}
+如果函数 $f(x,y)$ 在点 $(0,0)$ 处连续，那么下列命题正确的是（\quad）
+\opts{(A) 若极限 $\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{|x|+|y|}$ 存在，则 $f(x,y)$ 在点 $(0,0)$ 处可微}{(B) 若极限 $\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{x^{2}+y^{2}}$ 存在，则 $f(x,y)$ 在点 $(0,0)$ 处可微}{(C) 若 $f(x,y)$ 在点 $(0,0)$ 处可微，则极限 $\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{|x|+|y|}$ 存在}{(D) 若 $f(x,y)$ 在点 $(0,0)$ 处可微，则极限 $\lim_{(x,y)\to(0,0)}\dfrac{f(x,y)}{x^{2}+y^{2}}$ 存在}
+
+\Q{3}{2003 数一 $\cdot$ 已知重极限判极值}
+已知函数 $f(x,y)$ 在点 $(0,0)$ 的某个邻域内连续，且 $\lim_{\substack{x\to0\\ y\to0}}\dfrac{f(x,y)-xy}{(x^{2}+y^{2})^{2}}=1$，则（\quad）
+\opts{(A) 点 $(0,0)$ 不是 $f(x,y)$ 的极值点}{(B) 点 $(0,0)$ 是 $f(x,y)$ 的极大值点}{(C) 点 $(0,0)$ 是 $f(x,y)$ 的极小值点}{(D) 根据所给条件无法判别点 $(0,0)$ 是否为 $f(x,y)$ 的极值点}
+
+\Htwo{二、偏导数存在性与变限积分偏导（3 题）}
+
+\Q{4}{2023 数三 $\cdot$ 带绝对值的偏导存在性}
+已知函数 $f(x, y) = \ln(y + |x\sin y|)$，则（\quad）
+\opts{(A) $\left.\dfrac{\partial f}{\partial x}\right|_{(0,1)}$ 不存在，$\left.\dfrac{\partial f}{\partial y}\right|_{(0,1)}$ 存在}{(B) $\left.\dfrac{\partial f}{\partial x}\right|_{(0,1)}$ 存在，$\left.\dfrac{\partial f}{\partial y}\right|_{(0,1)}$ 不存在}{(C) $\left.\dfrac{\partial f}{\partial x}\right|_{(0,1)}, \left.\dfrac{\partial f}{\partial y}\right|_{(0,1)}$ 均存在}{(D) $\left.\dfrac{\partial f}{\partial x}\right|_{(0,1)}, \left.\dfrac{\partial f}{\partial y}\right|_{(0,1)}$ 均不存在}
+
+\Q{5}{2020 数一 $\cdot$ 含参变限积分二阶混合偏导}
+设函数 $f(x,y)=\displaystyle\int_{0}^{xy}\mathrm{e}^{xt^{2}}\mathrm{d}t$，则 $\left.\dfrac{\partial^{2}f}{\partial x\partial y}\right|_{(1,1)}=$ \bk .
+
+\Q{6}{2022 数二三 $\cdot$ 变限积分一阶与二阶偏导关系}
+已知 $f(t)$ 连续，令 $F(x,y)=\displaystyle\int_{0}^{x-y}(x-y-t)f(t)\mathrm{d}t$，则（\quad）
+\opts{(A) $\dfrac{\partial F}{\partial x}=\dfrac{\partial F}{\partial y},\ \dfrac{\partial^{2}F}{\partial x^{2}}=\dfrac{\partial^{2}F}{\partial y^{2}}$}{(B) $\dfrac{\partial F}{\partial x}=\dfrac{\partial F}{\partial y},\ \dfrac{\partial^{2}F}{\partial x^{2}}=-\dfrac{\partial^{2}F}{\partial y^{2}}$}{(C) $\dfrac{\partial F}{\partial x}=-\dfrac{\partial F}{\partial y},\ \dfrac{\partial^{2}F}{\partial x^{2}}=\dfrac{\partial^{2}F}{\partial y^{2}}$}{(D) $\dfrac{\partial F}{\partial x}=-\dfrac{\partial F}{\partial y},\ \dfrac{\partial^{2}F}{\partial x^{2}}=-\dfrac{\partial^{2}F}{\partial y^{2}}$}
+
+\Htwo{三、复合函数偏导与 PDE 变量代换（4 题）}
+
+\Q{7}{2022 数一 $\cdot$ 一元抽象复合与齐次结构}
+设 $f(u)$ 可导，$z = xyf\left(\dfrac{y}{x}\right)$，若 $x\dfrac{\partial z}{\partial x} + y\dfrac{\partial z}{\partial y} = y^{2}(\ln y - \ln x)$，则（\quad）
+\opts{(A) $f(1)=\dfrac{1}{2},\ f'(1)=0$}{(B) $f(1)=0,\ f'(1)=\dfrac{1}{2}$}{(C) $f(1)=\dfrac{1}{2},\ f'(1)=1$}{(D) $f(1)=0,\ f'(1)=1$}
+
+\Q{8}{2024 数一 $\cdot$ 二元抽象复合二阶导}
+设函数 $f(u,v)$ 具有 2 阶连续偏导数，且 $\mathrm{d}f\big|_{(1,1)}=3\mathrm{d}u+4\mathrm{d}v$。令 $y=f(\cos x,1+x^{2})$，则 $\left.\dfrac{\mathrm{d}^{2}y}{\mathrm{d}x^{2}}\right|_{x=0}=$ \bk .
+
+\Q{9}{2024 数二 $\cdot$ 二阶偏导反解原函数}
+函数 $f(u,v)$ 具有 2 阶连续偏导数，且函数 $g(x,y)=f(2x+y,3x-y)$ 满足 $\dfrac{\partial^{2}g}{\partial x^{2}}+\dfrac{\partial^{2}g}{\partial x\partial y}-6\dfrac{\partial^{2}g}{\partial y^{2}}=1$。\\
+(I) 求 $\dfrac{\partial^{2}f}{\partial u\partial v}$；\quad (II) 若 $\dfrac{\partial f(u,0)}{\partial u} = u\mathrm{e}^{-u},\ f(0,v) = \dfrac{1}{50}v^2 - 1$，求 $f(u,v)$ 的表达式。
+
+\Q{10}{2019 数二 $\cdot$ PDE 非线性变量代换}
+已知函数 $u(x,y)$ 满足 $2\dfrac{\partial^2u}{\partial x^2} - 2\dfrac{\partial^2u}{\partial y^2} + 3\dfrac{\partial u}{\partial x} + 3\dfrac{\partial u}{\partial y} = 0$，求 $a,b$ 的值使得在变换 $u(x,y) = v(x,y)\mathrm{e}^{ax + by}$ 之下，上述等式可化为函数 $v(x,y)$ 的不含一阶偏导数的等式。
+
+\Htwo{四、隐函数、全微分与偏积分（4 题）}
+
+\Q{11}{2005 数一 $\cdot$ 隐函数存在定理}
+设有三元方程 $xy - z\ln y + \mathrm{e}^{xz} = 1$，根据隐函数存在定理，存在点 $(0,1,1)$ 的一个邻域，在此邻域内该方程（\quad）
+\opts{(A) 只能确定一个具有连续偏导数的隐函数 $z = z(x,y)$}{(B) 可确定两个具有连续偏导数的隐函数 $y = y(x,z)$ 和 $z = z(x,y)$}{(C) 可确定两个具有连续偏导数的隐函数 $x = x(y,z)$ 和 $z = z(x,y)$}{(D) 可确定两个具有连续偏导数的隐函数 $x = x(y,z)$ 和 $y = y(x,z)$}
+
+\Q{12}{2025 数三 $\cdot$ 变限积分隐函数二阶偏导}
+已知函数 $z = z(x,y)$ 由 $z + \ln z - \displaystyle\int_{y}^{x}x\mathrm{e}^{-t^2}\mathrm{d}t = 1$ 确定，则 $\left.\dfrac{\partial^2z}{\partial x^2}\right|_{(1,1)} =$ \bk .
+
+\Q{13}{1999 数一 $\cdot$ 方程组确定隐函数求导}
+设 $y=y(x),\ z=z(x)$ 是由方程 $z=xf(x+y)$ 和 $F(x,y,z)=0$ 所确定的函数，其中 $f$ 和 $F$ 分别具有一阶连续导数和一阶连续偏导数，求 $\dfrac{\mathrm{d}z}{\mathrm{d}x}$。
+
+\Q{14}{2016 数一三 $\cdot$ 抽象隐函数求全微分}
+设函数 $f(u,v)$ 可微，$z=z(x,y)$ 由方程 $(x+1)z-y^{2}=x^{2}f(x-z,y)$ 确定，则 $\left.\mathrm{d}z\right|_{(0,1)}=$ \bk .
+
+\Htwo{五、无条件极值与隐函数极值（3 题）}
+
+\Q{15}{2023 数一 $\cdot$ $AC-B^2=0$ 定义法判极值}
+求函数 $f(x,y)=(y-x^{2})(y-x^{3})$ 的极值。
+
+\Q{16}{2025 数二 $\cdot$ 已知全微分偏积分与极值}
+设函数 $f(x,y)$ 可微且满足 $\mathrm{d}f(x,y) = -2x\mathrm{e}^{-y}\mathrm{d}x + \mathrm{e}^{-y}(x^2 - y - 1)\mathrm{d}y$，$f(0,0) = 2$，求 $f(x,y)$，并求 $f(x,y)$ 的极值。
+
+\Q{17}{2004 数一 $\cdot$ 多元隐函数极值}
+设 $z = z(x, y)$ 是由 $x^{2} - 6xy + 10y^{2} - 2yz - z^{2} + 18 = 0$ 确定的函数，求 $z = z(x, y)$ 的极值点和极值。
+
+\Htwo{六、条件极值、闭区域最值与不等式（3 题）}
+
+\Q{18}{2021 数一 $\cdot$ 双约束条件极值}
+已知曲线 $C: \begin{cases} x^2 + 2y^2 - z = 6, \\ 4x + 2y + z = 30, \end{cases}$ 求 $C$ 上的点到 $xOy$ 坐标面距离的最大值。
+
+\Q{19}{2007 数一 $\cdot$ 闭区域最值}
+求函数 $f(x,y) = x^{2} + 2y^{2} - x^{2}y^{2}$ 在区域 $D = \{(x,y) \mid x^{2} + y^{2} \leqslant 4,\ y \geqslant 0\}$ 上的最大值和最小值。
+
+\Q{20}{2022 数一 $\cdot$ 无界区域最值与不等式参数}
+当 $x \geqslant 0,\ y \geqslant 0$ 时，$x^2 + y^2 \leqslant k\mathrm{e}^{x + y}$ 恒成立，则 $k$ 的取值范围是 \bk .
+
+\end{document}
