@@ -1,0 +1,171 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.65cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=5000
+\raggedbottom
+\newif\ifjustheading
+\justheadingfalse
+
+\linespread{1.12}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+
+\newcommand{\bk}{\underline{\hspace{3.5em}}}
+
+\newlength{\optA}\newlength{\optB}\newlength{\optC}\newlength{\optD}
+\newlength{\optMax}\newlength{\optColW}
+\newcommand{\optline}[1]{\par\addvspace{0.06em}\hangindent=1.4em\hangafter=1\noindent #1\par}
+\newcommand{\opts}[4]{%
+  \par\addvspace{0.15em}\begingroup
+  \setlength{\tabcolsep}{0.5em}%
+  \settowidth{\optA}{#1}\settowidth{\optB}{#2}\settowidth{\optC}{#3}\settowidth{\optD}{#4}%
+  \setlength{\optMax}{\optA}%
+  \ifdim\optB>\optMax\setlength{\optMax}{\optB}\fi
+  \ifdim\optC>\optMax\setlength{\optMax}{\optC}\fi
+  \ifdim\optD>\optMax\setlength{\optMax}{\optD}\fi
+  \setlength{\optColW}{\linewidth}%
+  \addtolength{\optColW}{-6\tabcolsep}\divide\optColW by 4 \addtolength{\optColW}{-0.35em}%
+  \ifdim\optMax>\optColW
+    \setlength{\optColW}{\linewidth}%
+    \addtolength{\optColW}{-2\tabcolsep}\divide\optColW by 2 \addtolength{\optColW}{-0.35em}%
+    \ifdim\optMax>\optColW
+      \optline{#1}\optline{#2}\optline{#3}\optline{#4}%
+    \else
+      \begin{tabularx}{\linewidth}{@{}XX@{}}#1&#2\\#3&#4\end{tabularx}\par
+    \fi
+  \else
+    \begin{tabularx}{\linewidth}{@{}XXXX@{}}#1&#2&#3&#4\end{tabularx}\par
+  \fi
+  \endgroup
+}
+
+\newcommand{\Hone}[1]{\par\addvspace{0.3em}\begin{center}{\LARGE\bfseries #1}\end{center}\addvspace{0.1em}}
+\newcommand{\Htwo}[1]{\par\ifjustheading\global\justheadingfalse\else\penalty-300\addvspace{0.9em plus 0.5em}\fi\noindent{\large\bfseries #1}\par\vspace{0.08em}\nobreak\hrule height 0.7pt\nobreak\vspace{0.35em}\nobreak\justheadingtrue}
+\newcommand{\Q}[2]{\par\ifjustheading\global\justheadingfalse\nobreak\else\addvspace{0.55em plus 0.4em}\fi\noindent\textbf{【#1】}{\small［#2］}\hspace{0.25em}}
+
+\begin{document}
+
+\Hone{微分方程 $\cdot$ 严选题考前 20 题冲刺版}
+\begin{center}\small
+从 90 道严选题中剔除重复与低效题，精准覆盖数一考纲全部题型及 2024--2026 最新命题风向。\\
+\textbf{闭卷手撕，做完再翻末页核对破题眼。}
+\end{center}
+
+\Htwo{一、解的结构与逆问题（3 题）}
+
+\Q{1 $\cdot$ 6.1.1-2}{26数二}设 $y_{1}(x), y_{2}(x)$ 是某 2 阶非齐次线性微分方程的两个特解。若常数 $\lambda, \mu$ 使得 $2\lambda y_{1}(x) + \mu y_{2}(x)$ 是该方程的解，$\lambda y_{1}(x) - 2\mu y_{2}(x)$ 是该方程对应的齐次方程的解，则（　）。
+\opts{A. $\lambda = \frac{1}{5}, \mu = \frac{2}{5}$}{B. $\lambda = \frac{2}{5}, \mu = \frac{1}{5}$}{C. $\lambda = \frac{1}{4}, \mu = \frac{1}{2}$}{D. $\lambda = \frac{1}{2}, \mu = \frac{1}{4}$}
+
+\Q{2 $\cdot$ 6.1.2-5}{13数一/二}已知 $y_{1} = \mathrm{e}^{3x} - x\mathrm{e}^{2x},\ y_{2} = \mathrm{e}^{x} - x\mathrm{e}^{2x},\ y_{3} = -x\mathrm{e}^{2x}$ 是某二阶常系数非齐次线性微分方程的三个解，则该方程满足条件 $y\big|_{x=0} = 0,\ y'\big|_{x=0} = 1$ 的解为 $y =$ \bk。
+
+\Q{3 $\cdot$ 6.3.1-50}{16数一}若 $y=(1+x^{2})^{2}-\sqrt{1+x^{2}}$，$y=(1+x^{2})^{2}+\sqrt{1+x^{2}}$ 是微分方程 $y'+p(x)y=q(x)$ 的两个解，则 $q(x)=$（　）。
+\opts{A. $3x(1+x^{2})$}{B. $-3x(1+x^{2})$}{C. $\frac{x}{1+x^{2}}$}{D. $-\frac{x}{1+x^{2}}$}
+
+\Htwo{二、一阶微分方程核心套路（5 题）}
+
+\Q{4 $\cdot$ 6.2.1-8}{24数一/二}（线性组合换元）微分方程 $y'=\dfrac{1}{(x+y)^{2}}$ 满足条件 $y(1)=0$ 的解为 \bk。
+
+\Q{5 $\cdot$ 6.2.1-11}{19数一}（$yy'$ 凑微分）微分方程 $2yy' - y^2 - 2 = 0$ 满足条件 $y(0) = 1$ 的特解 $y =$ \bk。
+
+\Q{6 $\cdot$ 6.2.1-17}{93数一}（伯努利方程）求微分方程 $x^{2}y' + xy = y^{2}$ 满足初始条件 $y(1) = 1$ 的特解。
+
+\Q{7 $\cdot$ 6.2.1-22}{96数三}（含根号齐次，注意符号）求微分方程 $\dfrac{\mathrm{d}y}{\mathrm{d}x} = \dfrac{y - \sqrt{x^2 + y^2}}{x}$ 的通解。
+
+\Q{8 $\cdot$ 6.2.1-24}{94数一}（全微分方程 + 待定函数）设 $f(x)$ 具有二阶连续导数，$f(0)=0,\ f'(0)=1$，且
+\[
+[xy(x+y)-f(x)y]\mathrm{d}x+[f'(x)+x^{2}y]\mathrm{d}y=0
+\]
+为一全微分方程，求 $f(x)$ 及此全微分方程的通解。
+
+\Htwo{三、高阶常系数与特解结构（3 题）}
+
+\Q{9 $\cdot$ 6.2.2-29}{17数二}（只设不求 + 复根碰撞）微分方程 $y'' - 4y' + 8y = \mathrm{e}^{2x}(1 + \cos 2x)$ 的特解可设为 $y^{*} =$（　）。
+\opts{A. $A\mathrm{e}^{2x} + \mathrm{e}^{2x}(B\cos 2x + C\sin 2x)$}{B. $Ax\mathrm{e}^{2x} + \mathrm{e}^{2x}(B\cos 2x + C\sin 2x)$}{C. $A\mathrm{e}^{2x} + x\mathrm{e}^{2x}(B\cos 2x + C\sin 2x)$}{D. $Ax\mathrm{e}^{2x} + x\mathrm{e}^{2x}(B\cos 2x + C\sin 2x)$}
+
+\Q{10 $\cdot$ 6.2.2-33}{10数一}（常系数非齐次计算）求微分方程 $y'' - 3y' + 2y = 2x\mathrm{e}^{x}$ 的通解。
+
+\Q{11 $\cdot$ 6.2.3-48}{21数二}（高阶常系数齐次）微分方程 $y''' - y = 0$ 的通解为 \bk。
+
+\Htwo{四、可降阶、欧拉方程与变量代换（4 题）}
+
+\Q{12 $\cdot$ 6.2.2-39}{26数二}（不显含 $y$ 型）求微分方程 $x^{2}y''-2xy'-(y')^{2}=0\ (x>2)$ 满足 $y\big|_{x=3}=\dfrac{1}{2},\ y'\big|_{x=3}=-9$ 的解。
+
+\Q{13 $\cdot$ 6.2.2-40}{02数一/二}（不显含 $x$ 型）微分方程 $yy'' + y'^{2} = 0$ 满足初始条件 $y\big|_{x=0} = 1,\ y'\big|_{x=0} = \dfrac{1}{2}$ 的特解是 \bk。
+
+\Q{14 $\cdot$ 6.2.2-41}{21数一}（欧拉方程）欧拉方程 $x^{2}y'' + xy' - 4y = 0$ 满足条件 $y(1) = 1,\ y'(1) = 2$ 的解为 \bk。
+
+\Q{15 $\cdot$ 6.2.2-43}{03数一/二}（反函数换元）设函数 $y=y(x)$ 在 $(-\infty,+\infty)$ 内具有二阶导数，且 $y'\neq 0$，$x=x(y)$ 是 $y=y(x)$ 的反函数。\\
+(1) 试将 $x = x(y)$ 所满足的微分方程 $\dfrac{\mathrm{d}^2x}{\mathrm{d}y^2} + (y + \sin x)\left(\dfrac{\mathrm{d}x}{\mathrm{d}y}\right)^3 = 0$ 变换为 $y = y(x)$ 满足的微分方程；\\
+(2) 求变换后的微分方程满足初始条件 $y(0) = 0,\ y'(0) = \dfrac{3}{2}$ 的解。
+
+\Htwo{五、解的性质综合与压轴建模（5 题）}
+
+\Q{16 $\cdot$ 6.4.1-59}{18数一}（周期解存在唯一性）已知微分方程 $y' + y = f(x)$，其中 $f(x)$ 是 $\mathbb{R}$ 上的连续函数。\\
+(1) 若 $f(x)=x$，求方程的通解；\\
+(2) 若 $f(x)$ 是周期为 $T$ 的函数，证明：方程存在唯一的以 $T$ 为周期的解。
+
+\Q{17 $\cdot$ 6.4.6-69}{25数二}（反常积分收敛定参数）如果对微分方程 $y'' - 2ay' + (a + 2)y = 0$ 任一解 $y(x)$，反常积分 $\int_{0}^{+\infty}y(x)\mathrm{d}x$ 均收敛，则 $a$ 的取值范围为（　）。
+\opts{A. $(-2,-1]$}{B. $(-\infty,-1]$}{C. $(-2,0)$}{D. $(-\infty,0)$}
+
+\Q{18 $\cdot$ 6.5.5-82}{16数三}（变限积分剥离核）设函数 $f(x)$ 连续，且满足 $\displaystyle\int_0^x f(x - t)\mathrm{d}t = \int_0^x (x - t)f(t)\mathrm{d}t + \mathrm{e}^{-x} - 1$，求 $f(x)$。
+
+\Q{19 $\cdot$ 6.5.7-86}{25数一}（多元偏导转常微分方程）已知函数 $f(u)$ 在区间 $(0,+\infty)$ 内具有 2 阶导数，记 $g(x,y)=f\left(\dfrac{x}{y}\right)$，若 $g(x,y)$ 满足：
+\[
+x^{2}\frac{\partial^{2}g}{\partial x^{2}}+xy\frac{\partial^{2}g}{\partial x\partial y}+y^{2}\frac{\partial^{2}g}{\partial y^{2}}=1
+\]
+且 $g(x,x)=1$，$\left.\dfrac{\partial g}{\partial x}\right|_{(x,x)}=\dfrac{2}{x}$，求 $f(u)$。
+
+\Q{20 $\cdot$ 6.5.8-88}{11数三}（变区域二重积分转微分方程）设函数 $f(x)$ 在区间 $[0,1]$ 上具有连续导数，$f(0) = 1$，且满足：
+\[
+\iint_{D_t} f'(x + y)\,\mathrm{d}x\,\mathrm{d}y = \iint_{D_t} f(t)\,\mathrm{d}x\,\mathrm{d}y
+\]
+其中 $D_t = \{(x,y) \mid 0 \leqslant y \leqslant t - x,\ 0 \leqslant x \leqslant t\}\ (0 < t \leqslant 1)$。求 $f(x)$ 的表达式。
+
+\newpage
+
+\Htwo{考前极速核对（核心破题眼）}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.35em, parsep=0pt]
+  \item \textbf{B}：$2\lambda+\mu=1,\ \lambda-2\mu=0$。
+  \item \textbf{$y = \mathrm{e}^{3x}-\mathrm{e}^x-x\mathrm{e}^{2x}$}：做差得齐次特解 $\mathrm{e}^{3x},\ \mathrm{e}^x$，再代初值。
+  \item \textbf{A}：两解之差 $2\sqrt{1+x^2}$ 是齐次解，先求 $p(x) = -\dfrac{x}{1+x^2}$，再把 $(1+x^2)^2$ 当整体特解代入算 $q(x)$。
+  \item \textbf{$x+y-\arctan(x+y)=1$}：令 $u=x+y$，$u'=1+\dfrac{1}{u^2}$，分离变量积分。
+  \item \textbf{$y=\sqrt{3\mathrm{e}^x-2}$}：令 $u=y^2$，$u'-u=2$。
+  \item \textbf{$y=\dfrac{x}{x\ln x+1}$}：伯努利 $\alpha=2$，同除 $x^2 y^2$ 令 $u=y^{-1}$。
+  \item \textbf{$y+\sqrt{x^2+y^2}=Cx^2$}（分 $x>0$ 与 $x<0$ 讨论符号）：齐次令 $u=y/x$，注意 $\dfrac{\sqrt{x^2}}{x}=\mathrm{sgn}(x)$。
+  \item \textbf{$f(x)=2\cos x+\sin x+x^2-2$}，通解 $\dfrac{1}{2}x^2y^2+y(2x-2\sin x+\cos x)=C$。
+  \item \textbf{C}：特征根 $2\pm 2\mathrm{i}$，故 $\mathrm{e}^{2x}$ 处 $k=0$，$\mathrm{e}^{2x}\cos 2x$ 处 $k=1$。
+  \item \textbf{$y = C_1\mathrm{e}^x + C_2\mathrm{e}^{2x} - (x^2+2x)\mathrm{e}^x$}：$r=1$ 是单根，特解设 $x(Ax+B)\mathrm{e}^x$。
+  \item \textbf{$y = C_1\mathrm{e}^x + \mathrm{e}^{-\frac{x}{2}}\left(C_2\cos\dfrac{\sqrt{3}}{2}x + C_3\sin\dfrac{\sqrt{3}}{2}x\right)$}。
+  \item \textbf{$y = -\dfrac{1}{2}x^2 - 2x - 4\ln(x-2) + 11$}：令 $p=y'$，化为伯努利 $x^2 p'-2xp=p^2$，令 $u=p^{-1}$ 得 $(x^2 u)'=-1$，代入初值定 $p = -\dfrac{x^2}{x-2}$ 后多项式除法积分。
+  \item \textbf{$y = \sqrt{x+1}$}：$(yy')'=0 \implies yy' = C_1 = \dfrac{1}{2}$。
+  \item \textbf{$y = x^2$}：$D^2-4=0 \implies C_1 x^2 + C_2 x^{-2}$。
+  \item \textbf{(1) $y''-y=\sin x$；(2) $y=\mathrm{e}^x-\mathrm{e}^{-x}-\dfrac{1}{2}\sin x$}。
+  \item \textbf{(1) $y = C\mathrm{e}^{-x}+x-1$；(2)} 写出 $y(x) = \mathrm{e}^{-x}\left[y(0)+\displaystyle\int_0^x\mathrm{e}^t f(t)\mathrm{d}t\right]$，令 $y(T)=y(0)$ 定唯一初值 $\dfrac{\int_0^T\mathrm{e}^t f(t)\mathrm{d}t}{\mathrm{e}^T-1}$。
+  \item \textbf{C}：所有特征根实部必须严格小于 $0$，即 $-2a > 0$ 且 $a+2 > 0$。
+  \item \textbf{$f(x) = -\dfrac{1}{2}(\mathrm{e}^x + \mathrm{e}^{-x}) = -\cosh x$}：左边令 $u=x-t$，求一次导得 $f(x)=\displaystyle\int_0^x f(t)\mathrm{d}t - \mathrm{e}^{-x}$（得初值 $f(0)=-1$），再求导化为一阶线性 $f'-f=\mathrm{e}^{-x}$。
+  \item \textbf{$f(u) = \ln u - \dfrac{1}{u} + 2$}：化为 $(u^2 f'(u))'=1$，$f(1)=1,\ f'(1)=2$。
+  \item \textbf{$f(x) = \mathrm{e}^{-\frac{1}{2}x^2}$}：左边先对 $y$ 积，化为 $tf(t)-\displaystyle\int_0^t f(x)\mathrm{d}x = \dfrac{1}{2}t^2 f(t)$，再对 $t$ 求导。
+\end{enumerate}
+
+\end{document}

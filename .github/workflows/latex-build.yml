@@ -23,6 +23,7 @@ jobs:
             latex/考研/数学一/错题二刷-线代-分类编号本/错题二刷_线代_分类编号本.tex
             latex/考研/英语一/主题词默写模板/2027考研英语_主题词终极默写纸.tex
             latex/考研/英语一/主题词默写模板/2027考研英语_主题词终极默写纸V2_三类终极版.tex
+            latex/考研/数学一/微分方程考前20题冲刺版/严选题_微分方程_考前20题冲刺版.tex
           compiler: latexmk
           latexmk_use_xelatex: true
           latexmk_shell_escape: true
